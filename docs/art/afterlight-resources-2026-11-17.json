@@ -1,0 +1,513 @@
+{
+  "id": "afterlight-resources-2026-11-17",
+  "sceneVersion": 4,
+  "status": "review",
+  "fileCount": 100,
+  "totalBytes": 33621547,
+  "sourceImages": 6,
+  "heroFrames": 24,
+  "npcFrames": 8,
+  "scope": "GPT source art, runtime assets and code, previews, raw QA logs and reports. Reference game extraction images are not included.",
+  "files": [
+    {
+      "path": "samples/afterlight-scene/GENERATION.md",
+      "bytes": 8286,
+      "sha256": "0326b02b70688dcebdb45ac7ea399dd9782f1c7b669095aa1e9188c4a4e60dbb"
+    },
+    {
+      "path": "samples/afterlight-scene/README.md",
+      "bytes": 2849,
+      "sha256": "140bf185490dca300e98829579b7f5b7bf3d7327e322df5a4af2f82b62cccd56"
+    },
+    {
+      "path": "samples/afterlight-scene/REPORT.md",
+      "bytes": 6142,
+      "sha256": "7d2bf5e07300e3af8a4a6960fbe13a04b5a16a6e6a2ccc685a6050dd549df8f5"
+    },
+    {
+      "path": "samples/afterlight-scene/VISUAL_DESIGN.md",
+      "bytes": 2808,
+      "sha256": "26638ac2c86aba63229aff572e309bc7506eb547602838cd3adf7a4d2840d4d7"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/architecture.png",
+      "bytes": 2003327,
+      "sha256": "c321db1b9f60b26a555bb82c0c7f9a6a6c2deb920d33ecfa5c479493597eca95"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/city.webp",
+      "bytes": 154260,
+      "sha256": "4e505b7df2d54a05b85c91763e39516427f1517048e6c470aa63a1b2952923f0"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/enemy/00.png",
+      "bytes": 9976,
+      "sha256": "f671279e1b5434c84aaa3a12cb3391837fec94731e4395f8ffcdfc7a6f8ac9b8"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/enemy/01.png",
+      "bytes": 10801,
+      "sha256": "9e6639d263df1cd34958d2f9683e0601d2d4dce63106f185923e1131b2fbede9"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/enemy/02.png",
+      "bytes": 8430,
+      "sha256": "935e7e1d3682e54c014a00913e7d9ceb07afaa5249b2e7e94e9e0dabf19531d4"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/enemy/03.png",
+      "bytes": 10270,
+      "sha256": "aa96c90f6a54db00126af97fd7dcad096cf9035a345def5fd266e4f95300b54c"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/enemy/04.png",
+      "bytes": 12023,
+      "sha256": "b784ba00c2c0945608198db52a157661ab06e4e509212cfefee71167219a019c"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/enemy/05.png",
+      "bytes": 12003,
+      "sha256": "b74e4fef5e4db9f10d9a33d88b2bb679bb557fedae47af49f3015944d55455da"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/enemy/06.png",
+      "bytes": 10959,
+      "sha256": "1ebbea90467b0b241cb3cfdc4d5f83a11c969d6bcd3f9796e2e1f4ffcabf2ef2"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/enemy/07.png",
+      "bytes": 9872,
+      "sha256": "44917ed6f425006f2ee4abf90e96d39d07a4c21d31ae7e7cedeb0aecccde6e5f"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/enemy.png",
+      "bytes": 80816,
+      "sha256": "bfc46c08de122617e05e9856306fd2ca671bfef52c4739ad1e447a288cbdbccf"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/environment.webp",
+      "bytes": 430278,
+      "sha256": "7cffcb15d1c7ac0f9d6ffccdc98c9ad491aa80d1182108269ad9e7738c0e8206"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/foreground.png",
+      "bytes": 124543,
+      "sha256": "047a0fbe7cdf29b4e179bed55b2c27c2cad086d4724b935932f32d432c4f7730"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero/00.png",
+      "bytes": 7037,
+      "sha256": "9c9eea0ec0e4bedc11d2d4942cb9e36a92c15d4535cf5764d0efb5cebf74dbcb"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero/01.png",
+      "bytes": 6068,
+      "sha256": "a21c165ee223cf87b9aac86e158ec67c1ecc519ec17eb08718bb2eaeba7d400f"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero/02.png",
+      "bytes": 6681,
+      "sha256": "2e509bae66e9f39ca725e89e2c2ee5d0a448fd7c13cb6163bf10b0a3ca6843de"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero/03.png",
+      "bytes": 6143,
+      "sha256": "3c3a2333b78826015c55e53c884367693e759a288da8ef2e489a664ced934ab4"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero/04.png",
+      "bytes": 5572,
+      "sha256": "8da24beafbe0e095081796a414b5369d3fdda3b2a33ed9f648677ba915e60dfc"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero/05.png",
+      "bytes": 5612,
+      "sha256": "c0c0301f87271bbec567b3a39c017d2fecd804416665408b51d583ec235ef9a6"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero/06.png",
+      "bytes": 6364,
+      "sha256": "a7c6e8285a2b003d81396d3074df2d04bf0ebfff3209ad4ca46b12146198af60"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero/07.png",
+      "bytes": 6805,
+      "sha256": "f3b07c8f6286420b0b7f04c4d3bec51199d81e91cb30efcc221b2748f85d68cf"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero/08.png",
+      "bytes": 7124,
+      "sha256": "36b8f8d87dbf3b7bb70bbc9236fe05da0f53926b7a4173bffc26fd437f4b40a1"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero/09.png",
+      "bytes": 6881,
+      "sha256": "e4291bf53604346937c5d2b4bae8e5e99a37e22fe692e909b4bdc3ed8684ba6b"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero/10.png",
+      "bytes": 6336,
+      "sha256": "db09e4ca75bb8288d005b49ca41c3095b2febd4cc7d84a330a5f51a25846e042"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero/11.png",
+      "bytes": 6526,
+      "sha256": "c6a7c7619b6e7f65e9393293454cc3188232c65b2021009b1e22fb23b6015add"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero/12.png",
+      "bytes": 7128,
+      "sha256": "00e4741cc817625b35fcfaff0510579a2a3dc250809cdbf9c3f7a3fd1871f6fd"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero/13.png",
+      "bytes": 7803,
+      "sha256": "8cabe5a0b63b36e1b8c4387f405a30c897c802876af67d9626ca98ac5528bd99"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero/14.png",
+      "bytes": 7866,
+      "sha256": "7f7934eda8d36be12c304e6bc23d85215248f8a820532073504ca7c51f63d830"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero/15.png",
+      "bytes": 7404,
+      "sha256": "00d508a8de42e7086e1ca89297f019e13a1cbda8c6be372b4f2198c389e47e47"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero/16.png",
+      "bytes": 7527,
+      "sha256": "680fdc26a3f8c0349373b2cf3b0f143ce1d02fbf6d284bfad4d6dbe7b97146ba"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero/17.png",
+      "bytes": 6962,
+      "sha256": "ac45acc3f84415b717e0635af223ac8de4372ff5e1436340a34cccf53c18b0fb"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero/18.png",
+      "bytes": 6551,
+      "sha256": "86caec3b74b7679ce3dcc29810a4172cc589a4f54031970c6207b3a9b32e5e74"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero/19.png",
+      "bytes": 6450,
+      "sha256": "9b0fb2fd91cc5071167dabfae3756ce63eb528e6b85411f237ac7926f3c1389f"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero/20.png",
+      "bytes": 7602,
+      "sha256": "6d332b2e808f218b6cb7535074be2b6155460020e880da4083be54c55ef48426"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero/21.png",
+      "bytes": 7942,
+      "sha256": "c36082300090344068ce6fc8d7a062662ee921a6f4a65a7fc36aaba6d1863c2a"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero/22.png",
+      "bytes": 7206,
+      "sha256": "27be79815a612deaf7a6c2fdb915df8cc693f2d18e5d3cd4b1b406f4d8ca0e68"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero/23.png",
+      "bytes": 7430,
+      "sha256": "5c852e63b75dacca422a627363a1cbad55ecb576d39c6948b096b8856f434027"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/hero.png",
+      "bytes": 148802,
+      "sha256": "154c47f63a8ef5eeb6c66022641d3773cbc91bfc5212ac39fb483a5a1f9458b6"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/source/architecture.png",
+      "bytes": 2991709,
+      "sha256": "7b5def716bf0e79d92369916e7c17aef847789c034380153efc8ea50f03ba4f4"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/source/city.png",
+      "bytes": 1977282,
+      "sha256": "9136052f2108e968af0cb2069cbff5d5f133e8bab31af8fdeeced20f41ca0cb8"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/source/enemy.png",
+      "bytes": 1154970,
+      "sha256": "b71df21c343f630665b81188cf92ad2333cbd5ebe8ee2093ce8ea5f8ad7736fc"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/source/environment.png",
+      "bytes": 2801869,
+      "sha256": "4aca4136652aab221db48960df10723236154d574e9fed6c7535291bf9da0a8d"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/source/foreground.png",
+      "bytes": 1357457,
+      "sha256": "08db486e6ad4b1060319da0baeb7b044a6183e2ed37a5c7361a281888436505d"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/source/hero.png",
+      "bytes": 2045394,
+      "sha256": "d9064109333f2c9c3b5d5e16199b08be8d0a61a0623adfed1e71ee4ed46acfc5"
+    },
+    {
+      "path": "samples/afterlight-scene/assets/sprites.json",
+      "bytes": 440,
+      "sha256": "e9690bbe9719052d659e5aeb6a8bc4f3eee31ff2aa1376706e13ad1bf88cca4a"
+    },
+    {
+      "path": "samples/afterlight-scene/cvd-pairs.json",
+      "bytes": 212,
+      "sha256": "643732ecfe78a13df94e7bc9cdf81bf080cdb61a217b14499686a19e3765fe2e"
+    },
+    {
+      "path": "samples/afterlight-scene/depth-backdrop.mjs",
+      "bytes": 5317,
+      "sha256": "a5c6ef72dff18370d92ab59f3261b468926a5250f2d4b95b9135b5f564619353"
+    },
+    {
+      "path": "samples/afterlight-scene/feel.json",
+      "bytes": 2979,
+      "sha256": "0a6623751bf83059ead573dae4cc71e0de317f9f25cfaa540e477f7df23c35ee"
+    },
+    {
+      "path": "samples/afterlight-scene/index.html",
+      "bytes": 3744,
+      "sha256": "60d6599c9d55aefe1438c3cb76c3fd5cdfe8e83473a9f78d63c08444a7674cb8"
+    },
+    {
+      "path": "samples/afterlight-scene/main.mjs",
+      "bytes": 14795,
+      "sha256": "3aabce08181e6b262b8dd73f386622d7093eef1217a2c64804b47edfb6102291"
+    },
+    {
+      "path": "samples/afterlight-scene/manifest.json",
+      "bytes": 10775,
+      "sha256": "2016901e857d183be45ed28506f068ffef106484d35a252af5d851838a4044ce"
+    },
+    {
+      "path": "samples/afterlight-scene/model.mjs",
+      "bytes": 4101,
+      "sha256": "c11f65aeaf8b22739833e3c8e62be7819df873a85d662a98b6589337e78ef55b"
+    },
+    {
+      "path": "samples/afterlight-scene/model.test.mjs",
+      "bytes": 2817,
+      "sha256": "fb0e9fd7fa58eb8a6997b5752749baf12e9d718db6095907585f7baa13c04de7"
+    },
+    {
+      "path": "samples/afterlight-scene/palette.json",
+      "bytes": 244,
+      "sha256": "ec65c467723a5de28598c193ed4c5ce28fde3560bea678ddf78c8b0834d8d0ef"
+    },
+    {
+      "path": "samples/afterlight-scene/prepare.py",
+      "bytes": 4069,
+      "sha256": "d085c8b2e24e87c651ab258f4981b241bd6485509d3db8de5062041b7dbf37dc"
+    },
+    {
+      "path": "samples/afterlight-scene/preview/afterlight.gif",
+      "bytes": 12686355,
+      "sha256": "62e8711988ddd1903f6d8ab1186d94629c4ea3633ba3ee210a85d836f4f372d5"
+    },
+    {
+      "path": "samples/afterlight-scene/preview/character-lighting.png",
+      "bytes": 105624,
+      "sha256": "5b76e20c0156429495fb1a5d594b42b22102fde8e81e4c58fc5a73adb8f6286f"
+    },
+    {
+      "path": "samples/afterlight-scene/preview/comparison.png",
+      "bytes": 797861,
+      "sha256": "6c49b9837230728dd9fcaab84dcb3b39e2f9354de379af98595399fb8f55c08f"
+    },
+    {
+      "path": "samples/afterlight-scene/preview/occlusion.png",
+      "bytes": 1426974,
+      "sha256": "e6665c8d329fda45e84772dac125530791977afdeca864518787561c42aa315a"
+    },
+    {
+      "path": "samples/afterlight-scene/preview/scene.png",
+      "bytes": 412421,
+      "sha256": "940f38a2da758895d205d1b10e10f706a85a0b4769ad6861bfddc9661daf8a1d"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/browser-result.json",
+      "bytes": 2899,
+      "sha256": "aca6970abda29a759a621170c9f95cfed1caca76373e28a455cec12882208064"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/build-stamp.json",
+      "bytes": 2644,
+      "sha256": "9098e8d0c18f835c950f24ad21cc5bf58b91b8b5682386eb1ba0185c9a3d0928"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/capture-browser.mjs",
+      "bytes": 1653,
+      "sha256": "56dad1597624f5566966b41fb2bf1d7c0a0b4ffaf8c67fa6351eed2afe67ce4f"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/capture-v3.json",
+      "bytes": 410,
+      "sha256": "33dc829bdfd95a471aa4ded021acc816a44f0570f48aa83471c00c5a9581ea5d"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/capture.json",
+      "bytes": 410,
+      "sha256": "0a066212b92af51215d8a0f787bd202e6f553320c31a8510f8ab9c65bf30782e"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/checks.json",
+      "bytes": 561,
+      "sha256": "98db1fcbb1cfbe9c896f2f82e4c2a9a9fb34dfe12cd8be3a0cfa652641d8b1c0"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/cvd/cvd-report.md",
+      "bytes": 1845,
+      "sha256": "109129475ed9e89c54d4f564f010d24d1f425820676af63191dedd9c8caa42fa"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/cvd/cvd.json",
+      "bytes": 4868,
+      "sha256": "995b0c9477c17ead97e9c4e41fbd976d3fdae5e997819c24f5bb9cbfa24cef40"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/cvd.log",
+      "bytes": 1907,
+      "sha256": "76f6b1c2d7fc076fd587da86fcf1421aa3c9e71fba75f6ed4c7c1cdc0f432dae"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/enemy/sprite-qa.json",
+      "bytes": 627483,
+      "sha256": "a4c67fafc1cc39fbc3ddc6b187dd8be5b001148afa3f0c6d12273b14aba4fbef"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/enemy/sprite-qa.md",
+      "bytes": 3801,
+      "sha256": "1bbc1c74dbabbd211ef045fb5caba3c78eb98b5d01c877a47358d4838d32accf"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/enemy.log",
+      "bytes": 3870,
+      "sha256": "14819dee1314a9f36629315a4c7293c01a4bf6fdfde675ab539da45bfdf5304e"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/export-capture.py",
+      "bytes": 2154,
+      "sha256": "5741b13734cde47b2e48309554b9331f2502eac19139aa685483d82ef7b25713"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/feel.log",
+      "bytes": 1958,
+      "sha256": "c04cce8ac5275e65b4758fd509deae45673a22f89af7ed592cb575e3ed185488"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/flash/flash-report.md",
+      "bytes": 3036,
+      "sha256": "81eeea7e334ba56852e52b225ee6cd63bf669582b3e6be984b9de18ec95dd53e"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/flash/flash.json",
+      "bytes": 4107,
+      "sha256": "c2da228d1d8671f76b4154a1cf8244cd455d710f194e958f397049f6baf47a93"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/flash-before-actor-light/flash-report.md",
+      "bytes": 3022,
+      "sha256": "3be8b0a23d608ac0ebf9286807edc299befed8adf80bf501caba0d8fea099375"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/flash-before-actor-light/flash.json",
+      "bytes": 6142,
+      "sha256": "64aa03e22f593554dd92f675518edff3cc07b5b2ae4bcfc51be86b7d7cd53b7f"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/flash-v3/flash-report.md",
+      "bytes": 3036,
+      "sha256": "fae21bceaf624a3517cd0325f6985dc7f6e57cbdc38f73eadff7eb45eaa10b14"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/flash-v3/flash.json",
+      "bytes": 4581,
+      "sha256": "46c1599bd05c59c11506f7b53a87240e54138c09fe7284e06210c7456121f90d"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/hero/sprite-qa.json",
+      "bytes": 1879170,
+      "sha256": "62e0d94c9d6dbf2745f042ce036e96c7b7219c37ed5c1dceee30ee5fc2297446"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/hero/sprite-qa.md",
+      "bytes": 6302,
+      "sha256": "a504dea91af352fc1046520574ee193f60f564c5549bdfe4508c3c3d620a619c"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/hero.log",
+      "bytes": 6370,
+      "sha256": "32c0078530724ea424d6bcfe8166dc12d133ede7cd8d781dd68cac033fb04650"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/lighting-result.json",
+      "bytes": 3864,
+      "sha256": "b4f22487a1eb90f003ce3d4a68d770425cc2333c055e097326e75896ef91827a"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/model.log",
+      "bytes": 756,
+      "sha256": "c14ed33afced7eee81f135efc56452f18ccdb48a430b0bf4faf4a5b4b0719829"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/moving-result.json",
+      "bytes": 130,
+      "sha256": "dffde13e694bf2402095a83b5552c345858421b849bd8e05dbc44ac8d3c9fd67"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/occlusion-result.json",
+      "bytes": 2438,
+      "sha256": "b536b9d5216043b11a0af862f94279bfb3e8ebd5743c47e7fa2bc3dfa9f05fee"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/package-check.json",
+      "bytes": 142,
+      "sha256": "6ca8ee05cb6deb4f42201f057aeb9bb8675c7fb223c710ed0bb3baf7209479a8"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/package-check.mjs",
+      "bytes": 1270,
+      "sha256": "83684be54136c8747166d1f9f49143d2d037a31faf9a4ac750fac79f818f0ff0"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/resource-index.mjs",
+      "bytes": 935,
+      "sha256": "920907d9ec4118c59876066064328fad95b54fcabe7407e9e700832fea22372c"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/run-checks.mjs",
+      "bytes": 1069,
+      "sha256": "f4e42390ebf75a7e58475c39e80506e9d2ea8f17d177facb3038309ebcc36642"
+    },
+    {
+      "path": "samples/afterlight-scene/qa/stamp.mjs",
+      "bytes": 1298,
+      "sha256": "d12d55ace199b4fb7b4a5f6609ac455de1c44e7bc74017113f380256099ef967"
+    },
+    {
+      "path": "samples/afterlight-scene/renderer.mjs",
+      "bytes": 5519,
+      "sha256": "2212cf58391437fc3bff5c7aad2ffece2d2caec635e2088e3c578a9540c55803"
+    },
+    {
+      "path": "samples/afterlight-scene/server.mjs",
+      "bytes": 1080,
+      "sha256": "52a3254ab3d168da6091190e1018703e16a5c51354a761f6e1d0240b0cd0d514"
+    },
+    {
+      "path": "samples/afterlight-scene/sprite-lighting.mjs",
+      "bytes": 5291,
+      "sha256": "aa756ea7a6a15f82ec59ab510edfc6758f3f3b4c4b0896beff6334f33de2c4b9"
+    },
+    {
+      "path": "samples/afterlight-scene/style.css",
+      "bytes": 6652,
+      "sha256": "b228eb5beee2af3a5821801fc328afef057141be710355ce4760a99102588c1f"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+✔ walk/run displacement follows config and respects world bounds (3.4871ms)
+✔ one swing damages a target only once; outside/facing-away targets are untouched (0.2969ms)
+✔ buffered tap starts the next attack after recovery (0.1491ms)
+✔ dodge has cooldown and prevents damage during the active window (0.1456ms)
+✔ enemy telegraphs before dealing damage and respects invulnerability (0.6062ms)
+✔ power requires both cleared guards and proximity; reset creates fresh state (0.2006ms)
+✔ attack texture switches sharply at the active contact time (0.1246ms)
+✔ dead guards cannot attack and terminal state freezes movement (0.1642ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 543.9036

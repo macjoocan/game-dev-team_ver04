@@ -1,0 +1,147 @@
+{
+  "fps": 60,
+  "pace": {
+    "actionIntervalMs": 520,
+    "turnBasedGame": false
+  },
+  "reducedMotion": {
+    "declared": true,
+    "disables": [
+      "flash",
+      "chromaticAberration",
+      "rain",
+      "fogAnimation"
+    ],
+    "scales": {
+      "shake": 0,
+      "particles": 0,
+      "zoomPunch": 0
+    }
+  },
+  "events": {
+    "hit_light": {
+      "class": "hit",
+      "weight": 1,
+      "hitStopFrames": 4,
+      "shake": {
+        "amplitudePx": 2.5,
+        "durationMs": 105,
+        "decay": "expo"
+      },
+      "flash": {
+        "durationMs": 0,
+        "intensity": 0
+      },
+      "damageNumberDelayMs": 0,
+      "sound": "sfx_hit"
+    },
+    "hit_heavy": {
+      "class": "hit",
+      "weight": 3,
+      "hitStopFrames": 6,
+      "shake": {
+        "amplitudePx": 4,
+        "durationMs": 140,
+        "decay": "expo"
+      },
+      "flash": {
+        "durationMs": 0,
+        "intensity": 0
+      },
+      "damageNumberDelayMs": 0,
+      "sound": "sfx_hit"
+    }
+  },
+  "game": {
+    "worldWidth": 1350,
+    "ground": 448,
+    "startX": 170,
+    "walkSpeed": 116,
+    "runSpeed": 215,
+    "dodgeSpeed": 365,
+    "dodgeDuration": 0.32,
+    "dodgeCooldown": 0.65,
+    "attackDuration": 0.52,
+    "attackActive": 0.19,
+    "attackRange": 112,
+    "attackBuffer": 0.22,
+    "attackDamage": 1,
+    "health": 5,
+    "enemyHealth": 3,
+    "enemySpeed": 36,
+    "enemyRange": 73,
+    "enemyWindup": 0.65,
+    "enemyRecovery": 1.15,
+    "enemyDamage": 1,
+    "hurtInvulnerable": 1.05,
+    "powerX": 1230,
+    "interactRange": 100
+  },
+  "render": {
+    "width": 960,
+    "height": 540,
+    "backgroundY": -190,
+    "cameraEase": 4.4,
+    "cameraLookAhead": 80,
+    "bloomThreshold": 0.62,
+    "bloomStrength": 0.43,
+    "fogStrength": 0.052,
+    "vignette": 0.3,
+    "reflection": 0.22,
+    "rainCount": 80,
+    "walkFps": 9,
+    "runFps": 13,
+    "letterbox": 20,
+    "foregroundParallax": 1.18,
+    "occludedActorAlpha": 0.46,
+    "depthScale": 0.62,
+    "reliefStrength": 4.2,
+    "lightStrength": 0.65,
+    "pointerDepthPx": 14
+  },
+  "_note": "Prototype tuning values, not measurements from REPLACED. Runtime reads this file.",
+  "lighting": {
+    "ambient": [
+      0.62,
+      0.74,
+      0.9
+    ],
+    "normalStrength": 4.5,
+    "rimStrength": 0.65,
+    "lights": [
+      {
+        "x": 1225,
+        "y": 189,
+        "radius": 490,
+        "strength": 1.85,
+        "color": [
+          1,
+          0.68,
+          0.34
+        ]
+      },
+      {
+        "x": 391,
+        "y": 208,
+        "radius": 350,
+        "strength": 1.15,
+        "color": [
+          1,
+          0.72,
+          0.43
+        ]
+      },
+      {
+        "x": 1020,
+        "y": -116,
+        "radius": 740,
+        "strength": 0.8,
+        "color": [
+          1,
+          0.7,
+          0.39
+        ]
+      }
+    ]
+  }
+}

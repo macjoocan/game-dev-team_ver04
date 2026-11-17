@@ -1,0 +1,6 @@
+import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {execFileSync} from 'node:child_process';
+const root='samples/afterlight-scene';const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const files=fs.readdirSync(root).filter(n=>/\.(mjs|json|html|css|py)$/.test(n)&&n!=='manifest.json');
+const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.json'),'utf8'));manifest.version=Number(process.argv[2]||manifest.version);manifest.runtime=files.map(n=>({path:n,sha256:hash(path.join(root,n))}));fs.writeFileSync(path.join(root,'manifest.json'),JSON.stringify(manifest,null,2));
+const build={createdAt:new Date().toISOString(),baseCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),workingTree:'Pre-publication snapshot; publication commit is identified by Git history',manifestSha256:hash(path.join(root,'manifest.json')),runtime:manifest.runtime,previews:fs.readdirSync(path.join(root,'preview')).map(n=>({path:'preview/'+n,sha256:hash(path.join(root,'preview',n))}))};
+fs.writeFileSync(path.join(root,'qa/build-stamp.json'),JSON.stringify(build,null,2));console.log(JSON.stringify({baseCommit:build.baseCommit,files:files.length,assets:manifest.assets.length,previews:build.previews.length}));

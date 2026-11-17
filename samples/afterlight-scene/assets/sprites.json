@@ -1,0 +1,32 @@
+{
+  "hero": {
+    "cols": 6,
+    "rows": 4,
+    "cell": [
+      160,
+      144
+    ],
+    "pivot": [
+      80,
+      132
+    ],
+    "frames": 24,
+    "scale": 0.46788990825688076,
+    "paletteMax": 64
+  },
+  "enemy": {
+    "cols": 4,
+    "rows": 2,
+    "cell": [
+      160,
+      144
+    ],
+    "pivot": [
+      80,
+      132
+    ],
+    "frames": 8,
+    "scale": 0.3008130081300813,
+    "paletteMax": 64
+  }
+}

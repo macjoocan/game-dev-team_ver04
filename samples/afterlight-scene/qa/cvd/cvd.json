@@ -1,0 +1,195 @@
+{
+  "palette": "samples/afterlight-scene/palette.json",
+  "verdict": "충족",
+  "pairs": [
+    {
+      "a": "ui.background",
+      "b": "ui.text",
+      "why": "본문과 배경",
+      "hexA": "#080e12",
+      "hexB": "#dfdfd5",
+      "worst": {
+        "type": "achromatopsia",
+        "deltaE": 84.87727715180462,
+        "contrast": 14.46885489589671,
+        "simA": "#0d0d0d",
+        "simB": "#dedede",
+        "ok": true
+      },
+      "ok": true,
+      "failsNormal": false,
+      "failsCommon": false,
+      "failsRareOnly": false,
+      "failing": [],
+      "severity": 0,
+      "rows": [
+        {
+          "type": "normal",
+          "deltaE": 85.2172659320508,
+          "contrast": 14.468854895896708,
+          "simA": "#080e12",
+          "simB": "#dfdfd5",
+          "ok": true
+        },
+        {
+          "type": "protanopia",
+          "deltaE": 84.88403110629686,
+          "contrast": 14.361972022944832,
+          "simA": "#0c0e12",
+          "simB": "#e1ded4",
+          "ok": true
+        },
+        {
+          "type": "deuteranopia",
+          "deltaE": 85.4256178101851,
+          "contrast": 14.533117822529594,
+          "simA": "#0b0d12",
+          "simB": "#e1dfd5",
+          "ok": true
+        },
+        {
+          "type": "tritanopia",
+          "deltaE": 84.88955097487131,
+          "contrast": 14.437271502932438,
+          "simA": "#050f0f",
+          "simB": "#e1dedc",
+          "ok": true
+        },
+        {
+          "type": "achromatopsia",
+          "deltaE": 84.87727715180462,
+          "contrast": 14.46885489589671,
+          "simA": "#0d0d0d",
+          "simB": "#dedede",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "a": "ui.background",
+      "b": "ui.accent",
+      "why": "조작 버튼과 배경",
+      "hexA": "#080e12",
+      "hexB": "#e4b577",
+      "worst": {
+        "type": "achromatopsia",
+        "deltaE": 72.9045765838522,
+        "contrast": 10.329042434038776,
+        "simA": "#0d0d0d",
+        "simB": "#bdbdbd",
+        "ok": true
+      },
+      "ok": true,
+      "failsNormal": false,
+      "failsCommon": false,
+      "failsRareOnly": false,
+      "failing": [],
+      "severity": 0,
+      "rows": [
+        {
+          "type": "normal",
+          "deltaE": 84.09242747043724,
+          "contrast": 10.329042434038778,
+          "simA": "#080e12",
+          "simB": "#e4b577",
+          "ok": true
+        },
+        {
+          "type": "protanopia",
+          "deltaE": 80.51744329267754,
+          "contrast": 9.553877741074187,
+          "simA": "#0c0e12",
+          "simB": "#c6b672",
+          "ok": true
+        },
+        {
+          "type": "deuteranopia",
+          "deltaE": 85.48627531785574,
+          "contrast": 10.823102427171296,
+          "simA": "#0b0d12",
+          "simB": "#d1c278",
+          "ok": true
+        },
+        {
+          "type": "tritanopia",
+          "deltaE": 79.72067626667955,
+          "contrast": 10.226133661026358,
+          "simA": "#050f0f",
+          "simB": "#f4a9a6",
+          "ok": true
+        },
+        {
+          "type": "achromatopsia",
+          "deltaE": 72.9045765838522,
+          "contrast": 10.329042434038776,
+          "simA": "#0d0d0d",
+          "simB": "#bdbdbd",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "a": "ui.background",
+      "b": "ui.muted",
+      "why": "보조 설명과 배경",
+      "hexA": "#080e12",
+      "hexB": "#809095",
+      "worst": {
+        "type": "deuteranopia",
+        "deltaE": 54.7764208949105,
+        "contrast": 5.795468534311027,
+        "simA": "#0b0d12",
+        "simB": "#898c95",
+        "ok": true
+      },
+      "ok": true,
+      "failsNormal": false,
+      "failsCommon": false,
+      "failsRareOnly": false,
+      "failing": [],
+      "severity": 0,
+      "rows": [
+        {
+          "type": "normal",
+          "deltaE": 55.16203559786866,
+          "contrast": 5.861241551633345,
+          "simA": "#080e12",
+          "simB": "#809095",
+          "ok": true
+        },
+        {
+          "type": "protanopia",
+          "deltaE": 55.43379561109789,
+          "contrast": 5.9615946938106354,
+          "simA": "#0c0e12",
+          "simB": "#8d8f95",
+          "ok": true
+        },
+        {
+          "type": "deuteranopia",
+          "deltaE": 54.7764208949105,
+          "contrast": 5.795468534311027,
+          "simA": "#0b0d12",
+          "simB": "#898c95",
+          "ok": true
+        },
+        {
+          "type": "tritanopia",
+          "deltaE": 55.33421900109166,
+          "contrast": 5.86640072537622,
+          "simA": "#050f0f",
+          "simB": "#7a9291",
+          "ok": true
+        },
+        {
+          "type": "achromatopsia",
+          "deltaE": 55.003041218999556,
+          "contrast": 5.861241551633345,
+          "simA": "#0d0d0d",
+          "simB": "#8d8d8d",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

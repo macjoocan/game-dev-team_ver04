@@ -1,0 +1,35 @@
+{
+  "createdAt": "2026-11-17T11:34:41.530Z",
+  "results": [
+    {
+      "id": "model",
+      "exitCode": 0,
+      "error": null,
+      "log": "model.log"
+    },
+    {
+      "id": "feel",
+      "exitCode": 0,
+      "error": null,
+      "log": "feel.log"
+    },
+    {
+      "id": "hero",
+      "exitCode": 1,
+      "error": null,
+      "log": "hero.log"
+    },
+    {
+      "id": "enemy",
+      "exitCode": 0,
+      "error": null,
+      "log": "enemy.log"
+    },
+    {
+      "id": "cvd",
+      "exitCode": 0,
+      "error": null,
+      "log": "cvd.log"
+    }
+  ]
+}

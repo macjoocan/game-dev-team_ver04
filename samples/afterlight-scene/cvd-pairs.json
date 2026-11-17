@@ -1,0 +1,1 @@
+{"pairs":[{"a":"ui.background","b":"ui.text","why":"본문과 배경"},{"a":"ui.background","b":"ui.accent","why":"조작 버튼과 배경"},{"a":"ui.background","b":"ui.muted","why":"보조 설명과 배경"}]}

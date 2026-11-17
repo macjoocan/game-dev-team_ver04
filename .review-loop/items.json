@@ -1991,6 +1991,54 @@
       "commit": "cdd14a6",
       "createdAt": "2026-11-13T12:17:54.181Z",
       "contentHash": "94efc3aaaa0d30396f8c683fb5305a7c98411eef3bd6db410083758101799274"
+    },
+    {
+      "key": "scene.afterlight@3",
+      "id": "scene.afterlight",
+      "version": 3,
+      "type": "game-scene",
+      "title": "AFTERLIGHT · 입체 공간과 전구 인물 조명",
+      "status": "review",
+      "preview": "samples/afterlight-scene/preview/afterlight.gif",
+      "comparePreview": "samples/afterlight-scene/preview/character-lighting.png",
+      "artifact": "samples/afterlight-scene",
+      "qa": "samples/afterlight-scene/REPORT.md",
+      "harness": "codex",
+      "commit": "ec5c4b9",
+      "createdAt": "2026-11-17T02:50:45.022Z",
+      "contentHash": "67390f3d2fcf12867d03363052e9e8610956f8c79b9b4c81a03b6bd466ce25b3"
+    },
+    {
+      "key": "scene.afterlight@4",
+      "id": "scene.afterlight",
+      "version": 4,
+      "type": "game-scene",
+      "title": "AFTERLIGHT · 기둥 고정과 인물 국소 투명 표시",
+      "status": "review",
+      "preview": "samples/afterlight-scene/preview/occlusion.png",
+      "comparePreview": null,
+      "artifact": "samples/afterlight-scene",
+      "qa": "samples/afterlight-scene/REPORT.md",
+      "harness": "codex",
+      "commit": "ec5c4b9",
+      "createdAt": "2026-11-17T03:12:07.579Z",
+      "contentHash": "3ce291a4adab0c24ea3e39379b0317d3f8fda0eac146fc83f8899c184e76d4ca"
+    },
+    {
+      "key": "scene.afterlight@5",
+      "id": "scene.afterlight",
+      "version": 5,
+      "type": "game-scene",
+      "title": "AFTERLIGHT v4 · 최종 리소스와 제작 노하우 공유",
+      "status": "review",
+      "preview": "samples/afterlight-scene/preview/afterlight.gif",
+      "comparePreview": "samples/afterlight-scene/preview/occlusion.png",
+      "artifact": "samples/afterlight-scene",
+      "qa": "samples/afterlight-scene/REPORT.md",
+      "harness": "codex",
+      "commit": "ec5c4b9",
+      "createdAt": "2026-11-17T11:35:26.756Z",
+      "contentHash": "95c072e31d577792355c6032e1b4303a2403ffba292ee25b08204584725d3c7b"
     }
   ]
 }

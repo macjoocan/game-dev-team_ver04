@@ -1,0 +1,5 @@
+{
+  "ui":{"background":"#080e12","text":"#dfdfd5","muted":"#809095","accent":"#e4b577"},
+  "scene":{"shadow":"#18313f","fog":"#4a5f63","lamp":"#e68c35"},
+  "_note":"UI and runtime effect colors. Generated images retain their sheet palettes."
+}

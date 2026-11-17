@@ -1,0 +1,20 @@
+{
+  "fps": 15,
+  "width": 640,
+  "height": 360,
+  "final": {
+    "won": true,
+    "kills": 2,
+    "hp": 5
+  },
+  "firstHit": 24,
+  "gl": [],
+  "frameCount": 192,
+  "gifBytes": 12741139,
+  "gifSize": [
+    480,
+    270
+  ],
+  "gifFps": 10,
+  "scope": "Full WebGL canvas captured at 15 fps. DOM UI excluded. Deterministic playback uses the same model and renderer. GIF is a reduced preview."
+}

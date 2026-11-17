@@ -1,0 +1,82 @@
+{
+  "createdAt": "2026-11-17T11:34:42.067Z",
+  "baseCommit": "ec5c4b9b21174be62cf93b85cdd5b42fff745b60",
+  "workingTree": "Pre-publication snapshot; publication commit is identified by Git history",
+  "manifestSha256": "2016901e857d183be45ed28506f068ffef106484d35a252af5d851838a4044ce",
+  "runtime": [
+    {
+      "path": "cvd-pairs.json",
+      "sha256": "643732ecfe78a13df94e7bc9cdf81bf080cdb61a217b14499686a19e3765fe2e"
+    },
+    {
+      "path": "depth-backdrop.mjs",
+      "sha256": "a5c6ef72dff18370d92ab59f3261b468926a5250f2d4b95b9135b5f564619353"
+    },
+    {
+      "path": "feel.json",
+      "sha256": "0a6623751bf83059ead573dae4cc71e0de317f9f25cfaa540e477f7df23c35ee"
+    },
+    {
+      "path": "index.html",
+      "sha256": "60d6599c9d55aefe1438c3cb76c3fd5cdfe8e83473a9f78d63c08444a7674cb8"
+    },
+    {
+      "path": "main.mjs",
+      "sha256": "3aabce08181e6b262b8dd73f386622d7093eef1217a2c64804b47edfb6102291"
+    },
+    {
+      "path": "model.mjs",
+      "sha256": "c11f65aeaf8b22739833e3c8e62be7819df873a85d662a98b6589337e78ef55b"
+    },
+    {
+      "path": "model.test.mjs",
+      "sha256": "fb0e9fd7fa58eb8a6997b5752749baf12e9d718db6095907585f7baa13c04de7"
+    },
+    {
+      "path": "palette.json",
+      "sha256": "ec65c467723a5de28598c193ed4c5ce28fde3560bea678ddf78c8b0834d8d0ef"
+    },
+    {
+      "path": "prepare.py",
+      "sha256": "d085c8b2e24e87c651ab258f4981b241bd6485509d3db8de5062041b7dbf37dc"
+    },
+    {
+      "path": "renderer.mjs",
+      "sha256": "2212cf58391437fc3bff5c7aad2ffece2d2caec635e2088e3c578a9540c55803"
+    },
+    {
+      "path": "server.mjs",
+      "sha256": "52a3254ab3d168da6091190e1018703e16a5c51354a761f6e1d0240b0cd0d514"
+    },
+    {
+      "path": "sprite-lighting.mjs",
+      "sha256": "aa756ea7a6a15f82ec59ab510edfc6758f3f3b4c4b0896beff6334f33de2c4b9"
+    },
+    {
+      "path": "style.css",
+      "sha256": "b228eb5beee2af3a5821801fc328afef057141be710355ce4760a99102588c1f"
+    }
+  ],
+  "previews": [
+    {
+      "path": "preview/afterlight.gif",
+      "sha256": "62e8711988ddd1903f6d8ab1186d94629c4ea3633ba3ee210a85d836f4f372d5"
+    },
+    {
+      "path": "preview/character-lighting.png",
+      "sha256": "5b76e20c0156429495fb1a5d594b42b22102fde8e81e4c58fc5a73adb8f6286f"
+    },
+    {
+      "path": "preview/comparison.png",
+      "sha256": "6c49b9837230728dd9fcaab84dcb3b39e2f9354de379af98595399fb8f55c08f"
+    },
+    {
+      "path": "preview/occlusion.png",
+      "sha256": "e6665c8d329fda45e84772dac125530791977afdeca864518787561c42aa315a"
+    },
+    {
+      "path": "preview/scene.png",
+      "sha256": "940f38a2da758895d205d1b10e10f706a85a0b4769ad6861bfddc9661daf8a1d"
+    }
+  ]
+}
