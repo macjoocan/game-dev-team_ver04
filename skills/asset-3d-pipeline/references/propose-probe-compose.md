@@ -201,6 +201,7 @@ python -I scripts/probe-metrics.py --rig-check w0.json --rig-check w3.json --key
 | 검사 통과 / 외형 승인 | **따로 적는다.** 자동 검사 통과는 사람의 외형 승인이 아니다 |
 
 기록된 교훈:
+- [2026-11-17 기존 캐릭터의 동작을 그대로 쓰는 새 외형 만들기](lessons/2026-11-17-new-look-on-existing-rig.md) — 시범 완료, 기존 뼈대에 메시를 묶고 기존 가중치를 옮김
 - [2026-10-31 체형이 다른 이족 캐릭터의 발 관통·손 파고듦 고치기](lessons/2026-10-31-biped-body-shape-foot-lock.md) — 시범 완료, 체형이 크게 다르면 동작 공유 안 함
 - [2026-10-30 네발 캐릭터의 발 미끄러짐·관통을 보행 생성기와 클립 기반 가중치로 고치기](lessons/2026-10-30-quadruped-gait-and-clip-weights.md) — 제안, 외형 확인 전
 - [2026-10-30 손 뼈를 고칠 때 게임 쪽 손 자세 값도 같이 맞추기](lessons/2026-10-30-hand-rig-code-driven-poses.md) — 완료, 새 뼈 + 변환한 값 채택

@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-04",
+  "version": "0.55.0",
+  "artInventoryBaseCommit": "faf479b1c276714e71d773c5ce4d27f31319f533",
+  "jointTest": {
+    "input": "synthetic GLB 2, single mesh/skin/primitive, 10 vertices, three joint influences",
+    "runtime": "Blender 5.3.0, Smooth Weights 2.5.1",
+    "result": {
+      "bones": [
+        "Forearm",
+        "Hand"
+      ],
+      "strength": 0.25,
+      "vertices": 10,
+      "selected": 6,
+      "changed": 6,
+      "max_delta": 0.1250000149011612,
+      "sourceUnchanged": true,
+      "onlySelectedPairChanged": true
+    }
+  },
+  "viewerTest": {
+    "input": "samples/motion-court/source-motion/AnimationLibrary_Godot_Standard.glb",
+    "runtime": "Chrome headless, local HTTP, external requests blocked",
+    "result": {
+      "loadedModels": 2,
+      "embeddedClips": 46,
+      "switchedTo": "A_TPose",
+      "pauseResume": true,
+      "moduleHTTP": 200,
+      "unicodeAndSpaceInstallPath": true,
+      "pageErrors": []
+    }
+  },
+  "artInventories": {
+    "docs/art/2d-resources-2026-11-13.json": {
+      "entries": 947,
+      "missingFromCommit": [],
+      "gitHashMismatch": [],
+      "localHashMismatch": []
+    },
+    "docs/art/afterlight-resources-2026-11-17.json": {
+      "entries": 100,
+      "missingFromCommit": [],
+      "gitHashMismatch": [],
+      "localHashMismatch": []
+    }
+  }
+}

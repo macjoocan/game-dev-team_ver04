@@ -32,3 +32,7 @@
 # Raw QA tables retain the tool's spacing and final blank lines.
 /samples/afterlight-scene/qa/*.log whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
 /samples/afterlight-scene/qa/**/*.md whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+
+# Preserve the published model-viewer bundle byte for byte.
+/skills/review-loop/scripts/vendor/model-viewer.min.js -text
+/plugins/game-dev-team/skills/review-loop/scripts/vendor/model-viewer.min.js -text

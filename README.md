@@ -1,5 +1,7 @@
 # game-dev-team
 
+v0.55.0에서는 기존 GLB의 손목 가중치를 보정하고 검수 보드에서 원본과 후보의 동작을 비교할 수 있다. Blender 모델을 여러 방향의 도트 스프라이트로 만드는 가이드 6개도 함께 설치된다. [아트 제작 이력과 재사용 노하우](https://github.com/macjoocan/game-dev-team_ver04/blob/main/docs/art/art-production-history-2026-12-04.md)
+
 v0.54.0은 스프라이트 공통 입력 검사, 잘림 경고와 모션 관찰을 추가한다. [2026-11-11 인수인계](docs/handoffs/2026-11-11.md)에 검사 결과와 새 은발 v3의 팔·다리 수정 기록이 있다. [전후 비교 화면](out/experiments/silver-gpt-qa-20261111/review.html)은 새 생성 없이 재생할 수 있다.
 
 은발 검사 액션 샘플 **은빛 잔향**은 [실행 안내](samples/silver-stage-01/README.md)에서 시작한다. GPT 아트, 연속 베기, 큰 검 궤적, 피격 반응, 달리기와 세 전투 구간을 연결했다. [2026-11-10 성과·기술 인수인계](docs/handoffs/2026-11-10.md)에 검사 결과와 남은 과제를 정리했다. [Unity Particle System 활용 검토](docs/art/unity-particle-vfx-research-2026-11-10.md)는 다음 엔진 연동을 위한 설계안이다.
@@ -44,7 +46,13 @@ Claude Code에서는 `CLAUDE.md`·`.claude/rules/`(path-scoped 규칙)·**에이
 전 에이전트가 **`memory: project`**(Claude Code) — 프로젝트별 메모리(`.claude/agent-memory/<agent>/`)에
 **일하는 방식·함정·교정**이 세션을 넘어 축적된다(상태값의 정본은 `docs/pipeline/state.json`).
 
-### 스킬 25개 (`skills/`)
+### 스킬 31개 (`skills/`)
+- **`pixel-art-3d-pipeline`** — 3D 모델에서 도트 스프라이트 시트까지의 제작 순서와 공통 규격.
+- **`pixel-art-modeling`** — 작은 화면에서도 구분되는 모델 형태와 실루엣.
+- **`pixel-art-camera-lighting`** — 정사영 카메라와 공통 조명 설정.
+- **`pixel-art-render-directions`** — 방향별 동작 프레임과 부위 구분용 마스크 렌더.
+- **`pixel-art-cleanup`** — 공통 팔레트 적용, 외곽선과 고립 픽셀 정리.
+- **`pixel-art-design-review`** — 방향과 프레임별로 겹침과 캐릭터 가독성 확인.
 - **`concept-discovery`** — 초기 아이디어·코어 규칙을 사람과 대화하며 유사 사례 검색·제안으로 다듬어 **코어 컨셉 확보**(0단계, 오케스트레이터 대화형).
 - **`setup-game-team`** — 게임 레포에 팀 규칙(`CLAUDE.md`/`AGENTS.md`)과 상태 파일·설정을 세팅. 진행 중 프로젝트 온보딩(중간 진입) 포함.
 - **`gdd-completeness-checker`** — 기획 문서를 **기획 게이트**로 검수(근거 없는 수치·공란·숨은 미결·정의 안 된 지표). designer/meta 소유.

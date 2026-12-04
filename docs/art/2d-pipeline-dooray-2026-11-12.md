@@ -1,5 +1,19 @@
 # GPT 기반 2D 제작과 은발 액션 성과
 
+## 전투 GIF 2종 다운로드 · 2026-11-17
+
+AFTERLIGHT 전투 씬과 적발 3등신 연속 공격을 ZIP으로 묶었습니다.
+압축을 풀면 아래 GIF 두 개를 볼 수 있습니다.
+
+| 파일 | 내용 |
+|---|---|
+| `afterlight.gif` | AFTERLIGHT v4 전투 씬. 입체 조명, 캐릭터·NPC 조명, 기둥 가림 처리 포함 |
+| `combo.gif` | 적발 3등신 캐릭터의 연속 베기 |
+
+[combat-gifs-20261117.zip](dooray://1387695619080878080/page-files/4467940501240479146)
+
+GIF 원본을 그대로 압축했습니다. 게임 실행 파일과 소스 코드는 포함하지 않았습니다.
+
 게시일: 2026-11-12  
 작업 범위: 2026-11-05~11-11  
 기준 코드: [cdd14a6](https://github.com/macjoocan/game-dev-team_ver04/commit/cdd14a658c801bfa3d07a2492c3a2ecb4adbb6b0) · 플러그인 소스 0.54.0
