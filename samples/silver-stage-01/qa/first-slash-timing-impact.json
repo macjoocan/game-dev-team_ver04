@@ -1,0 +1,53 @@
+{
+  "status": "review_required",
+  "source": "config.json",
+  "tracked": 1,
+  "changes": [
+    {
+      "requirementId": "stage01.slash1.impact",
+      "pointer": "/attacks/0/impactMs",
+      "before": 125,
+      "after": 145,
+      "targets": [
+        {
+          "area": "충돌 판정",
+          "path": "game.mjs",
+          "check": "첫 명중 시점과 같은 공격의 중복 피해를 확인한다.",
+          "linked": true
+        },
+        {
+          "area": "적 피격",
+          "path": "game.mjs",
+          "check": "첫 명중 직후 체력·경직·밀림이 함께 바뀌는지 확인한다.",
+          "linked": true
+        },
+        {
+          "area": "이펙트",
+          "path": "main.mjs",
+          "check": "칼 궤적과 명중 섬광을 첫 접촉 프레임과 맞춰 본다.",
+          "linked": true
+        },
+        {
+          "area": "소리",
+          "path": "main.mjs",
+          "check": "빗나갈 때 타격음이 없고 명중할 때 섬광과 함께 들리는지 확인한다.",
+          "linked": true
+        },
+        {
+          "area": "기준 GIF",
+          "path": "qa/first-slash-timing.gif",
+          "check": "첫 베기 자세가 넘어가는 시점을 기준 GIF와 나란히 보고 필요하면 다시 캡처한다.",
+          "linked": true
+        },
+        {
+          "area": "회귀 검사",
+          "path": "game.test.mjs",
+          "check": "명중·빗나감·연타 예약 사례를 다시 실행한다.",
+          "linked": true
+        }
+      ],
+      "qaCases": []
+    }
+  ],
+  "gaps": []
+}

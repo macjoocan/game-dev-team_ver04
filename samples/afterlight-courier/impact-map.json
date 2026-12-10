@@ -1,0 +1,16 @@
+{
+  "source": "../../out/rig-action-silver/impact-review/scenario.json",
+  "rules": [
+    {
+      "requirementId": "courier.slash1.contact-window",
+      "pointer": "/active/0",
+      "targets": [
+        {"area":"검날 충돌","path":"../../skills/asset-3d-pipeline/references/afterlight-weapon-grip/combat-replay.mjs","contains":"cfg.active","check":"검날이 목표 상자에 처음 닿은 틱과 두 베기의 명중 횟수를 비교한다."},
+        {"area":"피격 모션","path":"../../skills/asset-3d-pipeline/references/afterlight-weapon-grip/combat-view.mjs","contains":"(frame-contact.tick)/fps","check":"두 타격에서 각각 검이 닿은 뒤 표적이 반응하고, 연속 피격 자세가 자연스럽게 이어지는지 본다."},
+        {"area":"타격 이펙트","path":"../../skills/asset-3d-pipeline/references/afterlight-hit-review/scene.mjs","contains":"flash.position.fromArray","check":"첫 베기 검수 화면에서 섬광의 첫 프레임과 접촉 위치를 비교한다."},
+        {"area":"기준 GIF","path":"preview/first-slash.gif","check":"전신과 손목이 닿는 시점을 기존 첫 베기 GIF와 비교한다."},
+        {"area":"회귀 검사","path":"../../scripts/courier-replay.mjs","contains":"checks.followUp","check":"같은 입력의 재실행·연타 누락 대조군과 프레임별 측정값을 비교한다."}
+      ]
+    }
+  ]
+}

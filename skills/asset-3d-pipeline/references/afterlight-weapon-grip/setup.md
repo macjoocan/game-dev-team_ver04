@@ -77,3 +77,15 @@ py -3.12 -m venv .venv-weights
 ```
 
 가중치 전사 명령의 `--python`에는 이 환경의 Python 실행 파일을, `--reference`에는 내려받은 저자 코드 폴더를 준다. [은발 전령 비교 결과](../lessons/2026-12-04-afterlight-courier.md)
+
+## 이 PC에서 실행된 검사 확인
+
+저장소나 설치 번들 루트에서 패키지를 설치한 뒤 실행한다.
+
+```powershell
+node scripts/run-tests.mjs --motion --report out/motion-checks.json
+```
+
+결과에는 Three.js 장착 검사와 Blender 접지·리그 검사가 따로 나온다. 각 항목의 `passed`, `failed`, `skipped`는 사례 수다. 한 묶음에서 일부만 실행하면 `partial`로 표시한다. Blender 실행 파일이 없으면 해당 사례를 미실행으로 남긴다. Python을 찾지 못하면 그 검사는 측정 불가로 표시한다. `PYTHON_BIN`, `BLENDER_BIN`으로 실행 파일을 지정할 수 있다.
+
+모션 검사 종료 코드 0은 요청한 검사를 모두 실행해 통과한 경우다. 1은 검사 실패, 3은 미실행이나 환경 누락이다. 저장소 전체 검사는 선택 도구가 빠져도 나머지를 실행한다. 전체 검사에서도 미실행을 종료 코드에 반영하려면 `--require-all`을 쓴다. 검수용 모델이 있으면 실제 전투도 돌릴 수 있다. [3D 전투 재생 방법](combat-replay.md)

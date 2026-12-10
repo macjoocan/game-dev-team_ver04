@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "fps": 60,
+  "ticks": 140,
+  "startX": -0.55,
+  "speed": 1.5,
+  "followUp": {"clip": "Combo2Dot", "rate": 1, "active": [0.10, 0.32]},
+  "events": [
+    {"tick": 0, "action": "run", "value": true},
+    {"tick": 22, "action": "run", "value": false},
+    {"tick": 24, "action": "attack"},
+    {"tick": 48, "action": "equip", "value": "wide"},
+    {"tick": 52, "action": "attack"},
+    {"tick": 64, "action": "equip", "value": "paired"},
+    {"tick": 94, "action": "equip", "value": "short"}
+  ]
+}

@@ -1,0 +1,396 @@
+{
+  "status": "passed",
+  "revision": "b928981b1856f26ee27da180694f925e9c7b0cc6",
+  "workingTreeModified": true,
+  "browser": "158.0.8127.109",
+  "fps": 60,
+  "ticks": 140,
+  "repeatTraceSha256": "d6ac696816b28f7f8d2b2030bc3fcff49a84a047fd9c093e6969c334a538eacc",
+  "hashes": {
+    "/hand-bones/combat-replay.mjs": "72e9cb2735548013776c518d49fe6339aedd489b6067938239414c85f9971610",
+    "/hand-bones/hand-props.mjs": "8768b741ed9335ea943a6eb78623ab0ea16038d568885bb9301c5f0afc352661",
+    "/hand-bones/weapon-attachment.mjs": "faea991e1e83875e241ab8b159fa6057b2a75182db166bb87a3138a77b103d62",
+    "/hand-bones/combat-input.json": "9186c25473c3b0c6b1feadfa1d2c2decf6370ce64cca044a7a0e57264cac4836",
+    "/hand-bones/finger-grip.glb": "aef292f12fa4d680d9249fa9eb56654364e4a3eba198e6758fa282740071cced",
+    "/impact-review/follow-through.glb": "ca8985d95d18c93154881896a5e9dee248da483d389092711c857dcb768886eb",
+    "/impact-review/target.glb": "c6ef1e7692b90f1240df10c512795c4017a664939ed53033b314d27fe5a2a6a5",
+    "/impact-review/scenario.json": "b40cf85c6b2591e94bbfbfde6146bdf0b83628918554d7b46fdc1737a589aa17",
+    "/impact-review/swept-blade-contact.mjs": "5da3ba1480c43f5c7abe230755604ed3941c5d5bd3115c1609ddd369f72d41c8",
+    "/impact-review/original.glb": "fd929f2cbda0aafeeeb9517691464b57dbf027a2e6c13fa5b7ef37847b43ea1b",
+    "/impact-review/candidate.glb": "e7716ba3b127c7e3e903f2354b5ed420f6187e8458da033283d46739d111c9ed"
+  },
+  "checks": {
+    "repeat": true,
+    "attachments": true,
+    "followUp": true,
+    "swapDuringSlash": true,
+    "keyboardRecording": true,
+    "freshPage": true
+  },
+  "cases": {
+    "repeat": {
+      "ticks": 140,
+      "firstDifference": null,
+      "firstPoseDifference": null,
+      "lanes": [
+        {
+          "starts": [
+            {
+              "tick": 24,
+              "index": 1
+            },
+            {
+              "tick": 69,
+              "index": 2
+            }
+          ],
+          "hits": [
+            {
+              "tick": 42,
+              "attack": 1,
+              "point": [
+                0.88,
+                1.384208,
+                0.48
+              ]
+            },
+            {
+              "tick": 78,
+              "attack": 2,
+              "point": [
+                0.88,
+                0.83,
+                0.023286
+              ]
+            }
+          ],
+          "maxSocketDelta": 1.3562715261983271e-7,
+          "loadouts": [
+            {
+              "tick": 0,
+              "phase": "run",
+              "loadout": "paired"
+            },
+            {
+              "tick": 48,
+              "phase": "slash1",
+              "loadout": "wide"
+            },
+            {
+              "tick": 64,
+              "phase": "slash1",
+              "loadout": "paired"
+            },
+            {
+              "tick": 94,
+              "phase": "slash2",
+              "loadout": "short"
+            }
+          ]
+        },
+        {
+          "starts": [
+            {
+              "tick": 24,
+              "index": 1
+            },
+            {
+              "tick": 69,
+              "index": 2
+            }
+          ],
+          "hits": [
+            {
+              "tick": 42,
+              "attack": 1,
+              "point": [
+                0.88,
+                1.384208,
+                0.48
+              ]
+            },
+            {
+              "tick": 78,
+              "attack": 2,
+              "point": [
+                0.88,
+                0.83,
+                0.023286
+              ]
+            }
+          ],
+          "maxSocketDelta": 1.3562715261983271e-7,
+          "loadouts": [
+            {
+              "tick": 0,
+              "phase": "run",
+              "loadout": "paired"
+            },
+            {
+              "tick": 48,
+              "phase": "slash1",
+              "loadout": "wide"
+            },
+            {
+              "tick": 64,
+              "phase": "slash1",
+              "loadout": "paired"
+            },
+            {
+              "tick": 94,
+              "phase": "slash2",
+              "loadout": "short"
+            }
+          ]
+        }
+      ]
+    },
+    "rig": {
+      "ticks": 140,
+      "firstDifference": {
+        "tick": 26,
+        "fields": [
+          "fingers"
+        ]
+      },
+      "firstPoseDifference": {
+        "tick": 26,
+        "fields": [
+          "fingers"
+        ]
+      },
+      "lanes": [
+        {
+          "starts": [
+            {
+              "tick": 24,
+              "index": 1
+            },
+            {
+              "tick": 69,
+              "index": 2
+            }
+          ],
+          "hits": [
+            {
+              "tick": 42,
+              "attack": 1,
+              "point": [
+                0.88,
+                1.384208,
+                0.48
+              ]
+            },
+            {
+              "tick": 78,
+              "attack": 2,
+              "point": [
+                0.88,
+                0.83,
+                0.023286
+              ]
+            }
+          ],
+          "maxSocketDelta": 1.3562715261983271e-7,
+          "loadouts": [
+            {
+              "tick": 0,
+              "phase": "run",
+              "loadout": "paired"
+            },
+            {
+              "tick": 48,
+              "phase": "slash1",
+              "loadout": "wide"
+            },
+            {
+              "tick": 64,
+              "phase": "slash1",
+              "loadout": "paired"
+            },
+            {
+              "tick": 94,
+              "phase": "slash2",
+              "loadout": "short"
+            }
+          ]
+        },
+        {
+          "starts": [
+            {
+              "tick": 24,
+              "index": 1
+            },
+            {
+              "tick": 69,
+              "index": 2
+            }
+          ],
+          "hits": [
+            {
+              "tick": 42,
+              "attack": 1,
+              "point": [
+                0.88,
+                1.384208,
+                0.48
+              ]
+            },
+            {
+              "tick": 78,
+              "attack": 2,
+              "point": [
+                0.88,
+                0.83,
+                0.023286
+              ]
+            }
+          ],
+          "maxSocketDelta": 1.3562715261983271e-7,
+          "loadouts": [
+            {
+              "tick": 0,
+              "phase": "run",
+              "loadout": "paired"
+            },
+            {
+              "tick": 48,
+              "phase": "slash1",
+              "loadout": "wide"
+            },
+            {
+              "tick": 64,
+              "phase": "slash1",
+              "loadout": "paired"
+            },
+            {
+              "tick": 94,
+              "phase": "slash2",
+              "loadout": "short"
+            }
+          ]
+        }
+      ]
+    },
+    "queue": {
+      "ticks": 140,
+      "firstDifference": {
+        "tick": 52,
+        "fields": [
+          "queued"
+        ]
+      },
+      "firstPoseDifference": {
+        "tick": 69,
+        "fields": [
+          "phase",
+          "attacks",
+          "wrist",
+          "leftWrist",
+          "grip",
+          "fingers",
+          "blade"
+        ]
+      },
+      "lanes": [
+        {
+          "starts": [
+            {
+              "tick": 24,
+              "index": 1
+            },
+            {
+              "tick": 69,
+              "index": 2
+            }
+          ],
+          "hits": [
+            {
+              "tick": 42,
+              "attack": 1,
+              "point": [
+                0.88,
+                1.384208,
+                0.48
+              ]
+            },
+            {
+              "tick": 78,
+              "attack": 2,
+              "point": [
+                0.88,
+                0.83,
+                0.023286
+              ]
+            }
+          ],
+          "maxSocketDelta": 1.3562715261983271e-7,
+          "loadouts": [
+            {
+              "tick": 0,
+              "phase": "run",
+              "loadout": "paired"
+            },
+            {
+              "tick": 48,
+              "phase": "slash1",
+              "loadout": "wide"
+            },
+            {
+              "tick": 64,
+              "phase": "slash1",
+              "loadout": "paired"
+            },
+            {
+              "tick": 94,
+              "phase": "slash2",
+              "loadout": "short"
+            }
+          ]
+        },
+        {
+          "starts": [
+            {
+              "tick": 24,
+              "index": 1
+            }
+          ],
+          "hits": [
+            {
+              "tick": 42,
+              "attack": 1,
+              "point": [
+                0.88,
+                1.384208,
+                0.48
+              ]
+            }
+          ],
+          "maxSocketDelta": 1.3562715261983271e-7,
+          "loadouts": [
+            {
+              "tick": 0,
+              "phase": "run",
+              "loadout": "paired"
+            },
+            {
+              "tick": 48,
+              "phase": "slash1",
+              "loadout": "wide"
+            },
+            {
+              "tick": 64,
+              "phase": "slash1",
+              "loadout": "paired"
+            },
+            {
+              "tick": 94,
+              "phase": "idle",
+              "loadout": "short"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

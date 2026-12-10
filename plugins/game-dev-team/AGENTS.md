@@ -61,6 +61,10 @@ Claude Code 세션과 병행한다면 파일 소유권 계약을 먼저 확인�
 
 ## 검증 도구 (게이트 근거를 만드는 곳)
 
+- 다른 PC의 3D 검사는 `node scripts/run-tests.mjs --motion --report out/motion-checks.json`으로 실행한다. Three.js 장착과 Blender 접지의 통과·실패·미실행 수를 각각 확인한다.
+- 은발 전령의 달리기·연타·장비 교체는 `node scripts/courier-replay.mjs --review out/rig-action-silver`로 비교한다. 첫 상태 차이와 첫 자세 차이를 각각 기록한다. [재생·녹화 안내](skills/asset-3d-pipeline/references/afterlight-weapon-grip/combat-replay.md)
+- 기획 수치가 바뀌면 `skills/gdd-completeness-checker/scripts/trace-impact.mjs`로 영향표를 확인한다. 재검토 대상으로 나온 파일과 QA 사례를 바탕으로 해당 검사를 다시 실행한다. [영향표 사용법](skills/gdd-completeness-checker/references/qa-trace.md)
+
 **하네스를 처음부터 만들지 마라.** 스캐폴드가 계약만 프로젝트에 남기고 나머지를 다 가져간다.
 전부 종료 코드를 낸다: `0` 충족 / `1` 미달 / `3` 측정 불가.
 

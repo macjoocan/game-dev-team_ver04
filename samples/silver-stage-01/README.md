@@ -45,3 +45,14 @@ node --test game.test.mjs
 자동 검사 결과와 남은 공백은 [REPORT.md](REPORT.md)에 있다. 이 샘플은 사람 플레이 검수 전이다. 스프라이트의 형태 미달을 숨기거나 자동 검사 통과를 재미 승인으로 해석하지 않는다.
 
 큰 베기 이펙트·연타 연결·달리기를 반영한 최신 변경은 [REVISION-2.md](REVISION-2.md)에 있다. 달리기는 기존 걷기 프레임을 빠르게 재생하고 몸을 기울인 임시 모션이다.
+
+## 첫 베기 타이밍을 바꿀 때
+
+현재 첫 베기의 명중 기준은 공격 시작 후 125ms다. 변경안은 설정 파일의 복사본에 적는다. 저장소 루트에서 아래 명령을 실행하면 충돌 판정·적 피격·이펙트·소리·기준 GIF·회귀 검사 중 다시 볼 항목이 나온다. [영향표](impact-map.json) · [게임 화면에서 캡처한 첫 베기](qa/first-slash-timing.gif)
+
+```powershell
+node skills/gdd-completeness-checker/scripts/trace-impact.mjs samples/silver-stage-01/impact-map.json --before samples/silver-stage-01/config.json --after 변경안.json
+node --test samples/silver-stage-01/game.test.mjs
+```
+
+기준 GIF는 실제 스테이지를 초당 60프레임으로 진행해 두 프레임마다 캡처했다. 다시 만들 때는 Chrome과 Python의 Pillow가 필요하다. 저장소 루트에서 `node samples/silver-stage-01/capture-first-slash.mjs 새-비교.gif`를 실행한다.

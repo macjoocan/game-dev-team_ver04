@@ -53,6 +53,7 @@ Blender MCP가 붙어 있으면 모델링·머티리얼 세팅·리깅/애니메
 - [Toyxyz 베이크 도구](scripts/bake-toyxyz.py)는 같은 기준 자세와 뼈 매핑으로 회전 복사와 보정 후보를 만든다. 원본에서 디딘 구간을 한 번 정하고 두 후보의 같은 발끝을 잰다. 검사기 `--contact-reference`는 원본 검사 JSON을 받는다. `--embedded-world`는 클립에 월드 이동이 들어 있을 때 쓴다. 게임이 캐릭터를 이동시키면 `--stage-motion`으로 프레임별 이동·회전을 전달한다.
 - [동작 전환 도구](scripts/bake-motion-transition.py)는 재생 순서를 정한 JSON을 받아 기본 전환과 관성 보정 클립을 GLB에 추가한다. 도트 모션은 게임 표시 속도에서 `STEP`으로 비교한다. 베기 진입과 대기 복귀는 각각 판정한다. [은발 전령 실측과 후보 선택](references/lessons/2026-12-04-afterlight-courier.md)
 - [무기 교체 모듈](scripts/weapon-attachment.mjs)은 무기의 손잡이 기준점을 캐릭터의 장착 뼈에 맞춘다. 검과 방패를 함께 바꿀 수 있다. 손잡이 굵기가 바뀌면 그 규격의 손가락 자세를 고른다. [은발 전령의 검 두 자루와 방패로 확인하기](references/afterlight-weapon-grip/README.md)
+- 달리기·연타·무기 교체는 같은 입력으로 두 번 재생한다. 처음 갈리는 프레임에서 전신과 손을 함께 본다. [은발 전령 3D 전투 리플레이](references/afterlight-weapon-grip/combat-replay.md)
 
 ## 3D 모델로 도트 스프라이트 만들기
 

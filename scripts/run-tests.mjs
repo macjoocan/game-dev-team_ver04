@@ -1,103 +1,103 @@
 #!/usr/bin/env node
-// run-tests.mjs - test/ 의 테스트를 **전부** 찾아 돌린다.
-//
-//   node scripts/run-tests.mjs            # 전부
-//   node scripts/run-tests.mjs --list     # 무엇을 돌릴지만 출력
-//   node scripts/run-tests.mjs --node     # .mjs 만
-//   node scripts/run-tests.mjs --python   # .py 만
-//
-// 종료 코드: 0 전부 통과 · 1 하나라도 실패 · 2 사용법
-//
-// 왜 러너인가 — CI 가 파일 이름을 손으로 나열했고, 그 사이 test/ 에 4개가 더 생겼는데
-// **한 번도 안 돌았다**(REVIEW.md B-20). 통과하고 있었으니 아무도 몰랐다.
-// 처음엔 "워크플로가 각 파일을 덮는가"를 validate-plugin 이 텍스트로 검사하게 했는데
-// 두 번 연속 거짓 통과했다:
-//   1차 — 스텝 `name:` 에 남은 `(test/*.test.mjs)` 가 커버리지로 잡혔다
-//   2차 — `echo "FAIL: test/*.test.mjs ..."` 의 글롭이 잡혔다
-// 둘 다 "언급된 문자열"과 "파일을 고르는 문자열"을 구분하지 못해서다. 같은 규칙이 두 번
-// 깨지면 문구가 아니라 구조를 바꿔야 한다 — 그래서 **나열할 목록 자체를 없앴다.**
-// 디렉터리가 곧 목록이고, 새 테스트는 파일을 놓는 순간 포함된다.
-//
-// 의존성 없음(Node 내장만). python 테스트는 python3 가 있을 때만 돈다.
-
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const TEST_DIR = path.join(ROOT, 'test');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const motionDir = 'skills/asset-3d-pipeline/tests';
+const usage = 'node scripts/run-tests.mjs [--list] [--node | --python | --motion] [--require-all] [--report 결과.json]';
+let flags;
+try {
+  ({ values: flags } = parseArgs({ options: {
+    list: {type:'boolean'}, node: {type:'boolean'}, python: {type:'boolean'}, motion: {type:'boolean'},
+    'require-all': {type:'boolean'}, report: {type:'string'}, help: {type:'boolean',short:'h'},
+  }}));
+  if ([flags.node, flags.python, flags.motion].filter(Boolean).length > 1) throw Error('대상을 하나만 선택하세요.');
+} catch (error) { console.error(error.message, usage); process.exit(2); }
+if (flags.help) { console.log(usage); process.exit(0); }
 
-const argv = process.argv.slice(2);
-const has = (f) => argv.includes(f);
-if (has('-h') || has('--help')) {
-  console.log('usage: node scripts/run-tests.mjs [--list] [--node] [--python]');
-  process.exit(2);
-}
-
-if (!fs.existsSync(TEST_DIR)) {
-  console.error(`test/ 가 없다: ${path.relative(ROOT, TEST_DIR)}`);
-  process.exit(1);
-}
-
-const all = fs.readdirSync(TEST_DIR).sort();
-const nodeTests = all.filter((f) => /\.test\.(mjs|js)$/.test(f)).map((f) => `test/${f}`);
-const pyTests = all.filter((f) => /\.test\.py$/.test(f)).map((f) => `test/${f}`);
-
-// 빈 결과는 "테스트가 없다"가 아니라 "못 찾았다"일 수 있다. 조용히 통과시키지 않는다.
-if (!nodeTests.length && !pyTests.length) {
-  console.error(`FAIL: test/ 에 테스트 파일이 하나도 없다 (${all.length}개 파일을 봤다).`);
-  console.error('  이름 규칙은 *.test.mjs · *.test.js · *.test.py 다.');
-  process.exit(1);
-}
-
-const wantNode = !has('--python');
-const wantPy = !has('--node');
-
-console.log(`# 테스트 러너 — test/ 에서 발견: node ${nodeTests.length} · python ${pyTests.length}`);
-for (const f of [...(wantNode ? nodeTests : []), ...(wantPy ? pyTests : [])]) console.log(`  ${f}`);
-
-if (has('--list')) process.exit(0);
-
-let failed = 0;
-
-if (wantNode && nodeTests.length) {
-  console.log(`\n## node --test (${nodeTests.length})`);
-  const r = spawnSync(process.execPath, ['--test', ...nodeTests], {
-    cwd: ROOT,
-    stdio: 'inherit',
-  });
-  if (r.status !== 0) {
-    console.error(`FAIL: node 테스트 (exit ${r.status})`);
-    failed += 1;
+const jobs = [];
+if (flags.motion) {
+  jobs.push({id:'three-grip', type:'node', files:[motionDir+'/weapon-attachment.test.mjs']},
+            {id:'blender-contact', type:'python', files:[motionDir+'/rig-contact.py']});
+} else {
+  let files;
+  try { files = fs.readdirSync(path.join(root, 'test')).sort().map(name => 'test/'+name); }
+  catch { console.error('테스트 디렉터리를 읽을 수 없습니다.'); process.exit(3); }
+  const nodeFiles = files.filter(name => /\.test\.(mjs|js)$/.test(name));
+  if (!flags.python && nodeFiles.length) jobs.push({id:'node',type:'node',files:nodeFiles});
+  if (!flags.node) for (const file of files.filter(name => name.endsWith('.test.py'))) {
+    jobs.push({id:file,type:'python',files:[file]});
   }
 }
-
-if (wantPy && pyTests.length) {
-  console.log(`\n## python (${pyTests.length})`);
-  // python3 먼저, 없으면 python. 둘 다 없으면 **측정 불가**로 알리고 실패시킨다 —
-  // 조용히 건너뛰면 "python 테스트가 통과했다"고 오해하게 된다.
-  const exe = ['python3', 'python'].find(
-    (c) => spawnSync(c, ['--version'], { stdio: 'ignore' }).status === 0,
-  );
-  if (!exe) {
-    console.error('FAIL: python 을 찾지 못해 python 테스트를 돌리지 못했다 (측정 불가).');
-    console.error(`  건너뛴 파일: ${pyTests.join(' · ')}`);
-    failed += 1;
-  } else {
-    for (const f of pyTests) {
-      const r = spawnSync(exe, [f], { cwd: ROOT, stdio: 'inherit' });
-      if (r.status !== 0) {
-        console.error(`FAIL: ${f} (exit ${r.status})`);
-        failed += 1;
-      }
-    }
+if (!jobs.length) { console.error('실행할 테스트를 찾지 못했습니다.'); process.exit(3); }
+if (flags.list) { console.log(jobs.flatMap(job => job.files).join('\n')); process.exit(0); }
+const pyCandidates = process.env.PYTHON_BIN ? [process.env.PYTHON_BIN] : ['python3','python'];
+const python = jobs.some(job => job.type==='python') && pyCandidates.find(exe =>
+  spawnSync(exe, ['--version'], {stdio:'ignore'}).status === 0);
+const readCount = (log, regex) => Number(regex.exec(log)?.[1] ?? 0);
+async function run(job) {
+  const absent = reason => ({...job,status:'unavailable',reason,passed:0,failed:0,skipped:0});
+  if (job.files.some(file => !fs.existsSync(path.join(root,file)))) return absent('검사 파일 누락');
+  if (job.id === 'three-grip') {
+    try { createRequire(import.meta.url).resolve('three'); }
+    catch { return absent('Three.js 누락. 플러그인 루트에서 npm ci를 실행하세요.'); }
   }
+  const node = job.type==='node', exe = node ? process.execPath : python;
+  if (!exe) return absent('Python 실행 파일 누락');
+  const args = node ? ['--test','--test-reporter=tap',...job.files] : job.files;
+  console.log('\n'+job.id+' · '+job.files.length+'개 파일');
+  const env={...process.env,PYTHONIOENCODING:'utf-8',PYTHONDONTWRITEBYTECODE:'1'};
+  // This subprocess is a separate top-level run, including when a caller is itself a Node test.
+  if(node)delete env.NODE_TEST_CONTEXT;
+  const child = spawn(exe, args, {cwd:root, stdio:['ignore','pipe','pipe'],
+    env});
+  const tails=['',''];
+  for(const [i,stream] of [child.stdout,child.stderr].entries()){
+    stream.setEncoding('utf8');stream.on('data',chunk=>{
+      (i?process.stderr:process.stdout).write(chunk);
+      tails[i]=(tails[i]+chunk).slice(-131072);
+    });
+  }
+  let error;
+  child.on('error',e=>{error=e;});
+  const statusCode=await new Promise(resolve=>child.once('close',resolve));
+  const log=tails.join('\n'), r={status:statusCode,error};
+  const dep=/ModuleNotFoundError: No module named '(numpy|scipy|PIL|requests|bpy)'/.exec(log);
+  if(!node && r.status!==0 && dep && !/^Ran \d+ tests? in /m.test(log))return absent('Python 패키지 누락 '+dep[1]);
+  const skipped = node ? readCount(log,/^# skipped (\d+)\s*$/m)+readCount(log,/^# todo (\d+)\s*$/m) : readCount(log,/skipped=(\d+)/);
+  if (!node && r.status===77) return {...job,status:'skipped',reason:log.split(/\r?\n/).find(s=>s.startsWith('SKIP:')) || '선택 환경 없음',passed:0,failed:0,skipped,exit:77};
+  const failed = node ? readCount(log,/^# fail (\d+)$/m) :
+    readCount(log,/failures=(\d+)/)+readCount(log,/errors=(\d+)/);
+  const passed = node ? readCount(log,/^# pass (\d+)$/m) :
+    Math.max(0,readCount(log,/^Ran (\d+) tests? in /m)-skipped-failed);
+  let status='passed';
+  if(r.status!==0)status='failed';
+  else if(!passed && !skipped)status='unavailable';
+  else if(skipped)status=passed?'partial':'skipped';
+  return {...job,status,passed,failed,skipped,exit:r.status, ...(r.error ? {reason:r.error.message} :
+    status==='unavailable' ? {reason:'실행한 사례 수를 확인할 수 없습니다.'} : {}),
+    ...(log.match(/^Blender [\d.]+/m)?{runtime:log.match(/^Blender [\d.]+/m)[0]}:{})};
 }
-
-const total = (wantNode ? nodeTests.length : 0) + (wantPy ? pyTests.length : 0);
-if (failed) {
-  console.error(`\n# 결과: 실패 ${failed}건 / 대상 ${total}개`);
-  process.exit(1);
+const results = [];
+for(const job of jobs) results.push(await run(job));
+const total = key => results.reduce((n,r)=>n+r[key],0);
+const summary = '실행 통과 '+total('passed')+'사례 · 실패 '+total('failed')+'사례 · 건너뛴 사례 '+total('skipped')+
+  ' · 미실행 포함 검사 묶음 '+results.filter(r=>r.skipped>0 || ['unavailable','skipped'].includes(r.status)).length+
+  ' · 실패한 검사 묶음 '+results.filter(r=>r.status==='failed').length;
+console.log('\n'+summary);
+for (const r of results) console.log(r.id+'  '+r.status+'  '+(r.reason || ''));
+const revision = spawnSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).stdout?.trim() || null;
+const exit = results.some(r=>r.status==='failed') ? 1 : results.some(r=>r.status==='unavailable' ||
+  ((flags.motion || flags['require-all']) && ['partial','skipped'].includes(r.status))) ? 3 : 0;
+if (flags.report) {
+  const out = path.resolve(flags.report);
+  fs.mkdirSync(path.dirname(out),{recursive:true});
+  fs.writeFileSync(out,JSON.stringify({revision,node:process.version,python:python||null,exit,results,summary},null,2)+'\n');
 }
-console.log(`\n# 결과: ${total}개 전부 통과`);
+if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'\n'+summary+'\n\n'+
+  results.map(r=>'- '+r.id+' — '+r.status+(r.reason?' ('+r.reason+')':'')).join('\n')+'\n');
+process.exitCode=exit;

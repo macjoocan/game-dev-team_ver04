@@ -5,7 +5,9 @@
     "node": ">=20.6.0"
   },
   "scripts": {
-    "test:grip": "node --test skills/asset-3d-pipeline/tests/weapon-attachment.test.mjs"
+    "test:grip": "node --test skills/asset-3d-pipeline/tests/weapon-attachment.test.mjs",
+    "qa:motion": "node scripts/run-tests.mjs --motion",
+    "qa:courier": "node scripts/courier-replay.mjs"
   },
   "dependencies": {
     "three": "0.186.1"

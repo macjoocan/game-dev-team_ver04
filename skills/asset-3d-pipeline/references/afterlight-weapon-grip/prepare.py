@@ -72,11 +72,17 @@ def build(review_root):
     with TemporaryDirectory(prefix=".build-grips-", dir=destination) as temporary:
         stage = Path(temporary)
         IO["write_glb"](doc, data, stage / "finger-grip.glb")
-        for name in ("index.html", "viewer.html", "hand-view.mjs", "hand-props.mjs"):
+        for name in ("index.html", "viewer.html", "hand-view.mjs", "hand-props.mjs", "hand-crop.mjs",
+                     "combat.html", "combat-view.mjs", "combat-replay.mjs", "combat-input.json",
+                     "combat-phrasing.mjs", "combat-phrasing.json", "motion-source/courier-melee.glb"):
+            (stage / name).parent.mkdir(exist_ok=True)
             shutil.copyfile(HERE / name, stage / name)
         shutil.copyfile(SCRIPTS / "weapon-attachment.mjs", stage / "weapon-attachment.mjs")
-        for filename in stage.iterdir():
-            os.replace(filename, destination / filename.name)
+        for filename in stage.rglob("*"):
+            if filename.is_file():
+                target = destination / filename.relative_to(stage)
+                target.parent.mkdir(exist_ok=True)
+                os.replace(filename, target)
     return destination / "viewer.html"
 
 

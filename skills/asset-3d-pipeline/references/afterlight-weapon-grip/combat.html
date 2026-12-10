@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>은발 전령 전투 리플레이</title><link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"../impact-review/vendor/build/three.module.js","three/addons/":"../impact-review/vendor/examples/jsm/"}}</script>
+<style>
+:root{color-scheme:dark;font-family:system-ui,"Malgun Gothic",sans-serif;background:#131c20;color:#eef0df}*{box-sizing:border-box}main{max-width:1100px;margin:0 auto;padding:20px}h1{font-size:24px;margin:0}header,nav,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:#a5dbcf}label,output,p,button,select{font-size:14px}button,select{color:inherit;background:#263736;border:1px solid #576c65;border-radius:5px;padding:7px 12px}button:enabled,select{cursor:pointer}input{accent-color:#b0d6b6;flex:1;min-width:120px}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ffcc89}.controls{justify-content:flex-start;margin:16px 0}output{min-width:105px;font-variant-numeric:tabular-nums}.lanes{display:grid;grid-template-columns:1fr 1fr;gap:12px}article{border:1px solid #3d5151;border-radius:6px;overflow:hidden;min-width:0}h2{font-size:15px;margin:9px 12px}canvas{width:100%;height:auto;display:block;aspect-ratio:1.05}article p{margin:8px 12px;color:#d6e0d4;min-height:22px}#delta{color:#e6c590}#status{color:#b9ccc7}nav a{font-size:13px}@media(max-width:550px){main{padding:12px 8px}.lanes{gap:5px}h1{font-size:19px}h2,article p{font-size:12px;margin:6px}canvas{aspect-ratio:.74}}
+</style></head><body><main>
+<header><h1>은발 전령 전투 리플레이</h1><nav><a href="viewer.html">손가락 자세 보기</a></nav></header>
+<div class="controls"><label>비교 대상 <select id="mode">
+<option value="combo">수정 전 1타 + 수정 후 2타</option><option value="motion">두 타 모두 수정한 버전</option><option value="rig">손가락 보정 전과 후</option><option value="repeat">같은 모델 두 번 재생</option><option value="queue">둘째 입력을 놓친 경우</option>
+</select></label><button id="first" disabled>첫 차이</button><button id="pose" disabled>첫 자세 차이</button></div>
+<div class="lanes"><article><h2 id="a-title">기준</h2><canvas id="a" aria-label="기준 전신과 오른손"></canvas><p id="a-info"></p></article>
+<article><h2 id="b-title">비교</h2><canvas id="b" aria-label="비교 전신과 오른손"></canvas><p id="b-info"></p></article></div>
+<div class="controls"><button id="play" disabled>재생</button><label for="time">프레임</label><input type="range" id="time" min="0" max="0" value="0" disabled><output id="clock" for="time"></output></div>
+<p id="delta" aria-live="polite"></p><p id="status" role="status">모델과 입력을 읽는 중…</p>
+<details><summary>내 입력으로 비교</summary>
+<p>D 또는 →를 누르는 동안 달립니다. J로 베고, 1·2·3으로 기존 검·넓은 손잡이·짧은 검을 고릅니다. 녹화를 마치면 두 모델로 재생합니다.</p>
+<div class="controls"><button id="record" disabled>입력 녹화</button><button id="save" disabled>입력 JSON 저장</button><button id="reset" disabled>예제 입력 복원</button><output id="record-status" aria-live="polite"></output></div></details>
+</main><script type="module" src="./combat-view.mjs"></script></body></html>

@@ -12,10 +12,15 @@
 
 | 동작 | 화면 | 측정 |
 |---|---|---|
+| 수정 전 1타 + 수정 후 2타 | [선택 조합 영상](preview/combat-combo-v3.mp4) · [같은 입력의 비교 GIF](preview/combat-combo-v3.gif) | [원본 자세와 실제 명중 비교](qa/combat-combo-v3.md) |
+| 내려베기에서 가로베기로 잇기 | [이전·수정 전신 GIF](preview/combat-motion-v2.gif) · [수정본만 보기](preview/combat-motion-v2.mp4) | [동작 전환과 명중 검사](qa/combat-motion-v2.md) |
+| 달리기 중 연속 베기와 무기 교체 | [연타 비교 GIF](preview/combat-replay.gif) · [둘째 베기가 갈리는 69프레임](preview/combat-replay.png) | [140프레임 입력 비교 결과](qa/combat-replay.json) · [직접 녹화하고 비교하기](../../skills/asset-3d-pipeline/references/afterlight-weapon-grip/combat-replay.md) |
 | 첫 베기의 타격과 회수 | [첫 베기 GIF](preview/first-slash.gif) | [명중·빗나감 검사](qa/first-slash.json) |
 | 대기에서 베기로 전환 | [동작 전환 GIF](preview/transition.gif) | [프레임별 비교](qa/transition.json) |
 | 달리기와 구르기 | [달리기 GIF](preview/run.gif) · [구르기 GIF](preview/roll.gif) | [발 접지](qa/run-contact.json) · [리타깃 비교](qa/retarget-comparison.json) |
 | 손목 가중치 | [시험 소매 비교](preview/wrist-comparison.png) | [가중치 측정](qa/wrist-comparison.json) |
+
+첫 베기의 명중 허용 구간을 조정할 때는 검날 충돌·표적 피격·섬광·기준 GIF·회귀 검사를 다시 본다. 정본은 검수 폴더를 준비할 때 생성한 `impact-review/scenario.json`이다. 3D 검수 장면에는 타격음이 없으며, 소리까지 연결한 예제는 은빛 잔향 2D 스테이지에 있다. [전령의 영향표](impact-map.json) · [2D 타격음과 이펙트](../silver-stage-01/README.md#첫-베기-타이밍을-바꿀-때)
 
 ## 같은 GLB 만들기
 
