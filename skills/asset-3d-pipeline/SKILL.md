@@ -45,6 +45,15 @@ Blender MCP가 붙어 있으면 모델링·머티리얼 세팅·리깅/애니메
 
 게임에서 쓰는 체형·무기·연타 순서를 먼저 고정한다. 손목이 접히는 프레임에서 두 뼈의 가중치만 바꾼 후보를 원본과 비교한다. 무기가 몸을 통과하면 장착 위치와 공격 궤적도 따로 확인한다. [보정 도구와 인게임 비교 방법](references/combat-motion-review.md)
 
+베기가 닿은 뒤 손이 멈췄다가 튀면 손목 가중치와 모션을 각각 비교한다. 같은 입력으로 검 접촉, 피격 자세, 첫 이펙트가 나온 프레임을 기록한다. [은발 전령의 첫 베기 검수 화면 만들기](references/afterlight-hit-review/README.md)
+
+다른 캐릭터에는 원본의 아래팔·손 뼈를 지정한다. 검이 닿는 시점은 해당 게임의 충돌 함수로 구한다. [손목 선분 계측](scripts/wrist-strain.mjs) · [첫 접촉 계측](scripts/blade-contact-review.mjs)
+
+- 몸과 옷이 같은 기본 자세에 있으면 [가중치 전사 도구](scripts/transfer-skin-weights.py)로 최근접 표면과 신뢰도 기반 보정을 비교한다. 별도 Blender 파일에 저장한다.
+- [Toyxyz 베이크 도구](scripts/bake-toyxyz.py)는 같은 기준 자세와 뼈 매핑으로 회전 복사와 보정 후보를 만든다. 원본에서 디딘 구간을 한 번 정하고 두 후보의 같은 발끝을 잰다. 검사기 `--contact-reference`는 원본 검사 JSON을 받는다. `--embedded-world`는 클립에 월드 이동이 들어 있을 때 쓴다. 게임이 캐릭터를 이동시키면 `--stage-motion`으로 프레임별 이동·회전을 전달한다.
+- [동작 전환 도구](scripts/bake-motion-transition.py)는 재생 순서를 정한 JSON을 받아 기본 전환과 관성 보정 클립을 GLB에 추가한다. 도트 모션은 게임 표시 속도에서 `STEP`으로 비교한다. 베기 진입과 대기 복귀는 각각 판정한다. [은발 전령 실측과 후보 선택](references/lessons/2026-12-04-afterlight-courier.md)
+- [무기 교체 모듈](scripts/weapon-attachment.mjs)은 무기의 손잡이 기준점을 캐릭터의 장착 뼈에 맞춘다. 검과 방패를 함께 바꿀 수 있다. 손잡이 굵기가 바뀌면 그 규격의 손가락 자세를 고른다. [은발 전령의 검 두 자루와 방패로 확인하기](references/afterlight-weapon-grip/README.md)
+
 ## 3D 모델로 도트 스프라이트 만들기
 
 정사영 카메라와 조명을 고정하고, 모델을 돌려 방향별 프레임을 렌더한다. 팔레트와 부위 경계를 정리한 뒤 게임 크기에서 실루엣을 비교한다. [제작 순서와 단계별 스킬](../pixel-art-3d-pipeline/SKILL.md)

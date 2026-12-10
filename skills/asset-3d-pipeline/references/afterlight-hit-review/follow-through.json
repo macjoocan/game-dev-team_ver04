@@ -1,0 +1,15 @@
+{
+  "name": "AttackDot_FollowThrough",
+  "clip": "AttackDot",
+  "fps": 20,
+  "followThrough": {
+    "contactFrame": 12,
+    "returnFrame": 18,
+    "carryFraction": 0.12,
+    "maxCarryDegrees": {
+      "Spine02": 2, "Spine01": 2,
+      "LeftShoulder": 3, "LeftArm": 5, "LeftForeArm": 3, "LeftHand": 2,
+      "RightShoulder": 4, "RightArm": 6, "RightForeArm": 4, "RightHand": 0
+    }
+  }
+}

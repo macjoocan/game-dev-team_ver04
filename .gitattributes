@@ -22,6 +22,10 @@
 /plugins/game-dev-team/skills/sprite-pipeline/scripts/*.mjs -text
 /test/sprite-motion-qa.test.mjs -text
 
+# Keep the SHA-256 of the weapon module recorded by the browser review.
+/skills/asset-3d-pipeline/scripts/weapon-attachment.mjs text eol=lf
+/plugins/game-dev-team/skills/asset-3d-pipeline/scripts/weapon-attachment.mjs text eol=lf
+
 /out/day-handoff-20261111-slash/** -text
 
 /out/resource-reference-20261111/** -text

@@ -1,0 +1,31 @@
+{
+  "status": "pass",
+  "three": "186",
+  "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "fixture": "two locally generated skinned boxes and two permanent template skeletons, each actually rendered",
+  "baseline": {
+    "geometries": 2,
+    "textures": 2
+  },
+  "swaps": 40,
+  "minPairTextures": 4,
+  "maxPairTextures": 4,
+  "duringFailure": {
+    "geometries": 2,
+    "textures": 6
+  },
+  "afterFailure": {
+    "geometries": 2,
+    "textures": 4
+  },
+  "one": {
+    "geometries": 2,
+    "textures": 3
+  },
+  "finalMemory": {
+    "geometries": 2,
+    "textures": 2
+  },
+  "sharedDisposals": []
+}

@@ -37,6 +37,8 @@ THRESHOLDS = {
     "seam_pos_cm": ("반복 이음새 위치", "cm", 2.0, "max", "[확인 필요]"),
     # blender-rig-check.py (--rig-check). Fixed criteria: contact 0.5cm, trim 1 frame, regions by rest position.
     "rig_stance_off_cm": ("디딘 동안 발 높이 오차", "cm", None, "max", "[확인 필요]"),
+    "rig_anchor_drift_cm": ("접지 첫 위치에서 발 표식이 움직인 최대 거리", "cm", None, "max",
+                            "월드 이동과 접지 구간이 같은 후보끼리 비교"),
     "rig_foot_slip_cm": ("발 미끄러짐(디딘 구간 직선 이탈)", "cm", None, "max",
                          "판정 고정(네발 접지 0.5cm, 이족 발 속도. 양 끝 1프레임 제외). 기준값 [확인 필요]"),
     "rig_stretch_p99_mm": ("살 길이 변화 상위 1%", "mm", None, "max", "같은 메시끼리만 비교. 기준값 [확인 필요]"),
@@ -219,6 +221,7 @@ def unity_rows(d, keys):
 RIG_MAP = {
     "ground_penetration_cm": "ground_pen_cm", "ground_float_cm": "ground_float_cm",
     "rig_stance_off_cm": "stance_off_cm", "rig_foot_slip_cm": "slip_cm",
+    "rig_anchor_drift_cm": "anchor_drift_cm",
     "rig_stretch_p99_mm": "stretch_p99_mm", "rig_stretch_max_mm": "stretch_max_mm",
     "rig_leg_stretch_mm": "leg_stretch_mm", "rig_seam_split_mm": "seam_split_mm",
     "rig_hand_pen_cm": "hand_pen_cm", "rig_hand_pen_verts": "hand_pen_verts", "rig_loop_seam_cm": "loop_seam_cm",

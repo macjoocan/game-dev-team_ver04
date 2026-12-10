@@ -1,0 +1,40 @@
+{
+  "edgeCount": 33,
+  "sourceFps": 20,
+  "gameRate": 2,
+  "maxReturnStepCm": {
+    "original": 169.42745644718627,
+    "motion": 97.7096912248955
+  },
+  "at070Cm": {
+    "original": 169.42745644718627,
+    "motion": 53.77392897884098
+  },
+  "wristAt065": {
+    "original": {
+      "p01": 0.5729988414470636,
+      "p50": 1.6470763107395232,
+      "p99": 1.8698364951998319
+    },
+    "skin": {
+      "p01": 0.5536508949287264,
+      "p50": 1.5091463415560145,
+      "p99": 1.7619602262588931
+    }
+  },
+  "near": {
+    "frame": 12,
+    "clipTime": 0.6,
+    "gameTime": 0.3,
+    "point": [
+      0.8799999999999999,
+      1.3842080427955294,
+      0.48
+    ]
+  },
+  "reactionFrame": 13,
+  "effectFrame": 12,
+  "missCases": 3,
+  "exactReverseSeek": true,
+  "urlsAndPageErrors": []
+}

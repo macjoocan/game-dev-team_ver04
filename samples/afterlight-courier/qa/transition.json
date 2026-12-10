@@ -1,0 +1,242 @@
+{
+  "model": "AFTERLIGHT courier3d @3",
+  "right_hand_joint": "RightHand",
+  "source_sha256": "fd929f2cbda0aafeeeb9517691464b57dbf027a2e6c13fa5b7ef37847b43ea1b",
+  "candidate_sha256": "67c1f63782272b678ab99645b54132689181d7ebe4050f0ca495d68e459f1d29",
+  "source_animations": 6,
+  "candidate_animations": 8,
+  "original_binary_prefix_identical": true,
+  "original_clips_identical": true,
+  "original_skin_and_mesh_identical": true,
+  "frames": 38,
+  "fps": 20,
+  "output_interpolation": "STEP",
+  "units": "glTF metres, glTF Y up",
+  "segments": [
+    {
+      "clip": "Idle",
+      "first_output_frame": 0,
+      "source_speed": 1,
+      "first_unmodified_output_frame": 0,
+      "last_output_frame": 10,
+      "max_restored_joint_error_vs_native_mm": 9.39035788723857e-05,
+      "max_restored_matrix_element_error_vs_native": 1.1613637627971851e-07,
+      "max_restored_joint_delta_between_candidates_mm": 0.0,
+      "native_peak_wrist_speed_output_frame": 5,
+      "native_peak_wrist_speed_m_s": 0.07347838125162759,
+      "inertial_peak_wrist_speed_output_frame_within_clip": 5
+    },
+    {
+      "clip": "AttackDot",
+      "first_output_frame": 11,
+      "source_speed": 2,
+      "first_unmodified_output_frame": 13,
+      "last_output_frame": 25,
+      "max_restored_joint_error_vs_native_mm": 8.551920509372864e-05,
+      "max_restored_matrix_element_error_vs_native": 1.1751090372991158e-07,
+      "max_restored_joint_delta_between_candidates_mm": 0.0,
+      "native_peak_wrist_speed_output_frame": 17,
+      "native_peak_wrist_speed_m_s": 18.76820333714265,
+      "inertial_peak_wrist_speed_output_frame_within_clip": 17
+    },
+    {
+      "clip": "Idle",
+      "first_output_frame": 26,
+      "source_speed": 1,
+      "first_unmodified_output_frame": 26,
+      "last_output_frame": 37,
+      "max_restored_joint_error_vs_native_mm": 0.00010944703626217397,
+      "max_restored_matrix_element_error_vs_native": 1.1613637627971851e-07,
+      "max_restored_joint_delta_between_candidates_mm": 0.0,
+      "native_peak_wrist_speed_output_frame": 31,
+      "native_peak_wrist_speed_m_s": 0.07347838125162759,
+      "inertial_peak_wrist_speed_output_frame_within_clip": 31
+    }
+  ],
+  "switches": [
+    {
+      "output_frame": 11,
+      "seconds": 0.55,
+      "blend_frames": 2,
+      "cut": {
+        "wrist_first_step_cm": 2.481600380645142,
+        "wrist_velocity_change_at_switch_m_s": 0.5343569741594325,
+        "wrist_peak_velocity_change_through_restore_m_s": 5.7191360002145775
+      },
+      "inertial": {
+        "wrist_first_step_cm": 0.266629964095944,
+        "wrist_velocity_change_at_switch_m_s": 0.0010513427518261261,
+        "wrist_peak_velocity_change_through_restore_m_s": 5.723996586132404
+      }
+    },
+    {
+      "output_frame": 26,
+      "seconds": 1.3,
+      "blend_frames": 0,
+      "cut": {
+        "wrist_first_step_cm": 14.630107813621244,
+        "wrist_velocity_change_at_switch_m_s": 6.547498225878709,
+        "wrist_peak_velocity_change_through_restore_m_s": 6.547498225878709
+      },
+      "inertial": {
+        "wrist_first_step_cm": 14.630107813621244,
+        "wrist_velocity_change_at_switch_m_s": 6.547498225878709,
+        "wrist_peak_velocity_change_through_restore_m_s": 6.547498225878709
+      }
+    }
+  ],
+  "gameplay_events": "No game event log supplied; wrist speed peak is a pose observation.",
+  "world_y_up_root_net_xyz_m": null,
+  "step_max_midframe_joint_error_mm": 0.0,
+  "authored_pose_markers": {
+    "path": "C:\\00.SVN\\Multi\\web\\assets\\afterlight-character-3d\\v2-motion\\validation\\authored-poses.json",
+    "sha256": "c5bd23e847998ba3c47588efddece59baa9cd5d9c8fc8e145d9252bce503649e",
+    "poses": [
+      {
+        "authored_pose": "ready",
+        "source_clip": "AttackDot",
+        "source_time_s": 0.0,
+        "display_time_from_attack_s": 0.0,
+        "output_frame": 11,
+        "output_time_s": 0.55,
+        "max_joint_delta_vs_authored_pose_mm": 92.235311519845,
+        "max_matrix_element_delta_vs_authored_pose": 0.3981312113609545
+      },
+      {
+        "authored_pose": "draw",
+        "source_clip": "AttackDot",
+        "source_time_s": 0.2,
+        "display_time_from_attack_s": 0.1,
+        "output_frame": 13,
+        "output_time_s": 0.65,
+        "max_joint_delta_vs_authored_pose_mm": 6.690386361231794e-05,
+        "max_matrix_element_delta_vs_authored_pose": 1.0655649512747445e-07
+      },
+      {
+        "authored_pose": "anticipation",
+        "source_clip": "AttackDot",
+        "source_time_s": 0.4,
+        "display_time_from_attack_s": 0.2,
+        "output_frame": 15,
+        "output_time_s": 0.75,
+        "max_joint_delta_vs_authored_pose_mm": 6.576322612737086e-05,
+        "max_matrix_element_delta_vs_authored_pose": 8.850612254196477e-08
+      },
+      {
+        "authored_pose": "swing-start",
+        "source_clip": "AttackDot",
+        "source_time_s": 0.5,
+        "display_time_from_attack_s": 0.25,
+        "output_frame": 16,
+        "output_time_s": 0.8,
+        "max_joint_delta_vs_authored_pose_mm": 3.111030999005758e-05,
+        "max_matrix_element_delta_vs_authored_pose": 1.1751090372991158e-07
+      },
+      {
+        "authored_pose": "cut",
+        "source_clip": "AttackDot",
+        "source_time_s": 0.6,
+        "display_time_from_attack_s": 0.3,
+        "output_frame": 17,
+        "output_time_s": 0.85,
+        "max_joint_delta_vs_authored_pose_mm": 8.551920509372864e-05,
+        "max_matrix_element_delta_vs_authored_pose": 7.777061325486834e-08
+      },
+      {
+        "authored_pose": "follow-through",
+        "source_clip": "AttackDot",
+        "source_time_s": 0.7,
+        "display_time_from_attack_s": 0.35,
+        "output_frame": 18,
+        "output_time_s": 0.9,
+        "max_joint_delta_vs_authored_pose_mm": 4.700394154692566e-05,
+        "max_matrix_element_delta_vs_authored_pose": 7.876078327029301e-08
+      },
+      {
+        "authored_pose": "recover-a",
+        "source_clip": "AttackDot",
+        "source_time_s": 1.0,
+        "display_time_from_attack_s": 0.5,
+        "output_frame": 21,
+        "output_time_s": 1.05,
+        "max_joint_delta_vs_authored_pose_mm": 5.468673103786134e-05,
+        "max_matrix_element_delta_vs_authored_pose": 7.419881242753945e-08
+      },
+      {
+        "authored_pose": "recover-b",
+        "source_clip": "AttackDot",
+        "source_time_s": 1.2,
+        "display_time_from_attack_s": 0.6,
+        "output_frame": 23,
+        "output_time_s": 1.15,
+        "max_joint_delta_vs_authored_pose_mm": 1.953973524626804e-05,
+        "max_matrix_element_delta_vs_authored_pose": 5.8711485118045914e-08
+      },
+      {
+        "authored_pose": "settle",
+        "source_clip": "AttackDot",
+        "source_time_s": 1.4,
+        "display_time_from_attack_s": 0.7,
+        "output_frame": 25,
+        "output_time_s": 1.25,
+        "max_joint_delta_vs_authored_pose_mm": 8.384951114403659e-05,
+        "max_matrix_element_delta_vs_authored_pose": 1.0475971079504376e-07
+      }
+    ]
+  },
+  "visual": {
+    "file": "courier-recommended.gif",
+    "camera_direction": [
+      0.7720415019539784,
+      0.17038157284501593,
+      0.6123087774117759
+    ],
+    "size": [
+      685,
+      341
+    ],
+    "renderer": "NVIDIA GeForce RTX 5060/PCIe/SSE2",
+    "geometry": "glTF skinned triangles with studio lighting and one fixed camera",
+    "body_albedo": {
+      "path": "C:\\00.SVN\\Multi\\web\\assets\\afterlight-character-3d\\v3-pixel-render\\final\\body-pixeloe-256.png",
+      "sha256": "13bebad1558c4237ad0f2106e1aba4b11c6cdf248c05d28663c1173ecd170377",
+      "filter": "nearest"
+    },
+    "weapon_visibility": "hidden during Idle and shown during AttackDot as in archived v3 courier.js",
+    "grip": {
+      "grip_node": "StudySword_Grip",
+      "hand_joint": "RightHand",
+      "surface_mesh": "AL_Courier_HandV2_Surface",
+      "palm_primitive": 0,
+      "palm_vertex": 10035,
+      "grip_primitive": 0,
+      "grip_triangle": 2,
+      "grip_triangle_vertices": [
+        13,
+        16,
+        19
+      ],
+      "grip_barycentric_point": [
+        0.0,
+        0.39447461384545335,
+        0.6055253861545467
+      ],
+      "selection": "palm vertex and its nearest point on the grip triangle surface at the first Idle sample; palm vertices have >=50% RightHand skin weight; point/vertex then fixed in both candidates",
+      "axis": "first principal axis of unique grip-mesh positions in local space",
+      "grip_is_direct_child_of_hand": true,
+      "interpretation": "Attachment orientation and distance of this one vertex pair. Does not measure a closed fist or individual finger contact.",
+      "cut": {
+        "first_cm": 0.1301554487234277,
+        "min_cm": 0.1301554487234277,
+        "max_cm": 0.4892683121396323,
+        "max_axis_change_relative_to_hand_deg": 0.0
+      },
+      "inertial": {
+        "first_cm": 0.1301554487234277,
+        "min_cm": 0.1301554487234277,
+        "max_cm": 0.4892683121396323,
+        "max_axis_change_relative_to_hand_deg": 0.0
+      }
+    }
+  }
+}

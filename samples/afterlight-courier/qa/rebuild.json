@@ -1,0 +1,14 @@
+{
+  "sourceSha256": "ca8985d95d18c93154881896a5e9dee248da483d389092711c857dcb768886eb",
+  "selectedSha256": "aef292f12fa4d680d9249fa9eb56654364e4a3eba198e6758fa282740071cced",
+  "rebuiltSha256": "aef292f12fa4d680d9249fa9eb56654364e4a3eba198e6758fa282740071cced",
+  "byteIdentical": true,
+  "files": [
+    "finger-grip.glb",
+    "hand-props.mjs",
+    "hand-view.mjs",
+    "index.html",
+    "viewer.html",
+    "weapon-attachment.mjs"
+  ]
+}

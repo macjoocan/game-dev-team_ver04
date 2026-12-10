@@ -1,0 +1,266 @@
+{
+  "asset": "AnimationLibrary_Godot_Standard.glb",
+  "source_sha256": "1b7bf67866360665426bb99e4c71bd619f19b408453c24e30f0c3071601eee5c",
+  "source_actions": 46,
+  "blender": "5.3.0",
+  "fps": 30.0,
+  "units": "meters in Blender world, Z up",
+  "target": "AFTERLIGHT silver-haired courier, original v2 bind skeleton, body skin and materials",
+  "methods": [
+    "Toyxyz 0.4.38 direct FK (strength 0), same mapped rest poses as the 100% solver",
+    "Toyxyz 0.4.38 baked at strength 100%, SOURCE travel, default floor settings",
+    "Motion Remap 0.2 manual contacts, evaluated on independent toe marker"
+  ],
+  "contact_rule": "source toe joint heads below rest clearance + 2 cm AND XY speed <= 0.65 m/s, at least 3 consecutive whole frames. These are estimates.",
+  "ground_rule": "lowest evaluated skinned vertex of the whole character below world Z=0 including the rolling torso, over all integer frames",
+  "runtime": "offline Blender candidate, no engine or human approval",
+  "clips": {
+    "Walk_Loop": {
+      "source_contact_frames_inclusive": {
+        "L": [
+          [
+            4,
+            20
+          ]
+        ],
+        "R": [
+          [
+            24,
+            40
+          ]
+        ]
+      },
+      "root_travel": {
+        "kind": "assumed constant game travel, baked into unparented root of a new Action, same source travel for all methods",
+        "velocity_xy_m_s": [
+          -1.341104507446289e-06,
+          -1.0517728328704834
+        ],
+        "samples_used": 37,
+        "source_root_net_xy_m": [
+          -1.7881393432617188e-06,
+          -1.4023637771606445
+        ]
+      },
+      "source": {
+        "feet": {
+          "L": {
+            "anchor_drift_cm_by_interval": [
+              0.41252351303740686
+            ],
+            "anchor_drift_cm": 0.41252351303740686,
+            "max_toe_below_rest_clearance_cm": 0.002079736441373825
+          },
+          "R": {
+            "anchor_drift_cm_by_interval": [
+              4.635378704767159
+            ],
+            "anchor_drift_cm": 4.635378704767159,
+            "max_toe_below_rest_clearance_cm": 0.0020641833543777466
+          }
+        },
+        "worst_anchor_drift_cm": 4.635378704767159,
+        "worst_mesh_penetration_cm": 2.6385849341750145
+      },
+      "methods": {
+        "FK": {
+          "action": "FK_Walk_Loop",
+          "rig": "AL_Courier_HandV2_Rig",
+          "mesh": "AL_Courier_HandV2_Surface",
+          "feet": {
+            "L": {
+              "anchor_drift_cm_by_interval": [
+                1.6546326618923017
+              ],
+              "anchor_drift_cm": 1.6546326618923017,
+              "max_toe_below_rest_clearance_cm": 0.0
+            },
+            "R": {
+              "anchor_drift_cm_by_interval": [
+                2.5782670913529193
+              ],
+              "anchor_drift_cm": 2.5782670913529193,
+              "max_toe_below_rest_clearance_cm": 0.08518919348716736
+            }
+          },
+          "worst_anchor_drift_cm": 2.5782670913529193,
+          "worst_mesh_penetration_cm": 0.7685228250920773
+        },
+        "Toyxyz": {
+          "action": "Toyxyz_Walk_Loop",
+          "rig": "AL_Courier_HandV2_Rig",
+          "mesh": "AL_Courier_HandV2_Surface",
+          "feet": {
+            "L": {
+              "anchor_drift_cm_by_interval": [
+                0.9038569027577206
+              ],
+              "anchor_drift_cm": 0.9038569027577206,
+              "max_toe_below_rest_clearance_cm": 0.020395591855049133
+            },
+            "R": {
+              "anchor_drift_cm_by_interval": [
+                3.541885053851456
+              ],
+              "anchor_drift_cm": 3.541885053851456,
+              "max_toe_below_rest_clearance_cm": 0.19682347774505615
+            }
+          },
+          "worst_anchor_drift_cm": 3.541885053851456,
+          "worst_mesh_penetration_cm": 0.8441821672022343
+        },
+        "MotionRemap": {
+          "action": "Remap__ProbeSource_Walk",
+          "rig": "AL_Courier_HandV2_Rig__Remapped",
+          "mesh": "AL_Courier_HandV2_Surface.001",
+          "feet": {
+            "L": {
+              "anchor_drift_cm_by_interval": [
+                0.872719440737995
+              ],
+              "anchor_drift_cm": 0.872719440737995,
+              "max_toe_below_rest_clearance_cm": 0.0
+            },
+            "R": {
+              "anchor_drift_cm_by_interval": [
+                3.752151607992571
+              ],
+              "anchor_drift_cm": 3.752151607992571,
+              "max_toe_below_rest_clearance_cm": 0.0
+            }
+          },
+          "worst_anchor_drift_cm": 3.752151607992571,
+          "worst_mesh_penetration_cm": 2.4000395089387894
+        }
+      }
+    },
+    "Roll_RM": {
+      "source_contact_frames_inclusive": {
+        "L": [
+          [
+            26,
+            44
+          ]
+        ],
+        "R": [
+          [
+            27,
+            44
+          ]
+        ]
+      },
+      "root_travel": {
+        "kind": "embedded clip root motion; no added travel",
+        "source_root_net_xy_m": [
+          0.0,
+          -4.991431713104248
+        ]
+      },
+      "source": {
+        "feet": {
+          "L": {
+            "anchor_drift_cm_by_interval": [
+              3.9367262860438372
+            ],
+            "anchor_drift_cm": 3.9367262860438372,
+            "max_toe_below_rest_clearance_cm": 0.6221890449523926
+          },
+          "R": {
+            "anchor_drift_cm_by_interval": [
+              0.002053248082173368
+            ],
+            "anchor_drift_cm": 0.002053248082173368,
+            "max_toe_below_rest_clearance_cm": 0.5691837519407272
+          }
+        },
+        "worst_anchor_drift_cm": 3.9367262860438372,
+        "worst_mesh_penetration_cm": 4.519093036651611
+      },
+      "methods": {
+        "FK": {
+          "action": "FK_Roll_RM",
+          "rig": "AL_Courier_HandV2_Rig",
+          "mesh": "AL_Courier_HandV2_Surface",
+          "feet": {
+            "L": {
+              "anchor_drift_cm_by_interval": [
+                8.311780187645597
+              ],
+              "anchor_drift_cm": 8.311780187645597,
+              "max_toe_below_rest_clearance_cm": 0.0
+            },
+            "R": {
+              "anchor_drift_cm_by_interval": [
+                4.176762292549236
+              ],
+              "anchor_drift_cm": 4.176762292549236,
+              "max_toe_below_rest_clearance_cm": 0.2656988799571991
+            }
+          },
+          "worst_anchor_drift_cm": 8.311780187645597,
+          "worst_mesh_penetration_cm": 14.794814586639404
+        },
+        "Toyxyz": {
+          "action": "Toyxyz_Roll_RM",
+          "rig": "AL_Courier_HandV2_Rig",
+          "mesh": "AL_Courier_HandV2_Surface",
+          "feet": {
+            "L": {
+              "anchor_drift_cm_by_interval": [
+                5.470565864982197
+              ],
+              "anchor_drift_cm": 5.470565864982197,
+              "max_toe_below_rest_clearance_cm": 0.0
+            },
+            "R": {
+              "anchor_drift_cm_by_interval": [
+                2.293628134807791
+              ],
+              "anchor_drift_cm": 2.293628134807791,
+              "max_toe_below_rest_clearance_cm": 1.2872789055109024
+            }
+          },
+          "worst_anchor_drift_cm": 5.470565864982197,
+          "worst_mesh_penetration_cm": 13.72154951095581
+        },
+        "MotionRemap": {
+          "action": "Remap__Roll_RM",
+          "rig": "AL_Courier_HandV2_Rig__Remapped.001",
+          "mesh": "AL_Courier_HandV2_Surface.002",
+          "feet": {
+            "L": {
+              "anchor_drift_cm_by_interval": [
+                3.801040514950566
+              ],
+              "anchor_drift_cm": 3.801040514950566,
+              "max_toe_below_rest_clearance_cm": 0.42699649930000305
+            },
+            "R": {
+              "anchor_drift_cm_by_interval": [
+                0.0574692891930007
+              ],
+              "anchor_drift_cm": 0.0574692891930007,
+              "max_toe_below_rest_clearance_cm": 0.42684487998485565
+            }
+          },
+          "worst_anchor_drift_cm": 3.801040514950566,
+          "worst_mesh_penetration_cm": 14.79480266571045
+        }
+      }
+    }
+  },
+  "target_path": "C:\\00.SVN\\Multi\\web\\assets\\afterlight-character-3d\\v2-motion\\final\\courier-dot-motion.glb",
+  "target_sha256": "fd929f2cbda0aafeeeb9517691464b57dbf027a2e6c13fa5b7ef37847b43ea1b",
+  "target_rest_world_scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "target_body": "AL_Courier_HandV2_Surface",
+  "target_body_vertices": 24753,
+  "target_bone_count": 54,
+  "target_role_map": "toy-mapping.json",
+  "blend_sha256": "45699abc115fcb60c84028be75de8d53e049bdf1f688767adf15c04f738e35e9",
+  "target_sha256_after": "fd929f2cbda0aafeeeb9517691464b57dbf027a2e6c13fa5b7ef37847b43ea1b",
+  "source_sha256_after": "1b7bf67866360665426bb99e4c71bd619f19b408453c24e30f0c3071601eee5c"
+}

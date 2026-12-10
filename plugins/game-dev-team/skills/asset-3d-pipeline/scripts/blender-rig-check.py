@@ -33,7 +33,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from mathutils.kdtree import KDTree
 
-VERSION = 1
+VERSION = 2
 # Fixed criteria (lessons 2026-10-30 / 2026-10-31). Change only with a reason written in the JSON.
 CONTACT_M = 0.005        # planted = sole lowest point within 0.5cm of ground
 TRIM = 1                 # drop 1 frame at each end of a planted span
@@ -71,6 +71,10 @@ def parse():
     p.add_argument("--trim", type=int, default=TRIM)
     p.add_argument("--sole-height", type=float, default=None)
     p.add_argument("--ground", type=float, default=None, help="default = rest-pose lowest vertex")
+    world = p.add_mutually_exclusive_group()
+    world.add_argument("--embedded-world", action="store_true", help="clip already contains the full world motion")
+    world.add_argument("--stage-motion", help="JSON: clip name -> rows [frame, x_m, y_m, yaw_deg, optional uniform scale]")
+    p.add_argument("--contact-reference", help="earlier rig-check JSON with fixed stance windows and matching foot IDs")
     return p.parse_args(argv)
 
 
@@ -121,6 +125,41 @@ def seg_dist(v, a, b):
     ab = b - a
     t = np.clip(((v[:, None, :] - a[None]) * ab[None]).sum(2) / np.maximum((ab * ab).sum(1), 1e-12)[None], 0, 1)
     return np.linalg.norm(v[:, None, :] - (a[None] + t[..., None] * ab[None]), axis=2)
+
+
+def stance_windows(mask, start):
+    """Inclusive scene frames. Short contacts remain observable in the reference."""
+    edges = np.diff(np.r_[False, mask, False].astype(int))
+    return [[int(start+i), int(start+j-1)] for i, j in zip(np.flatnonzero(edges == 1), np.flatnonzero(edges == -1))]
+
+
+def world_positions(xy, start, stage):
+    rows = np.asarray(stage, dtype=float)
+    if (rows.shape not in ((len(xy), 4), (len(xy), 5)) or not np.isfinite(rows).all()
+            or not np.array_equal(rows[:, 0], np.arange(start, start + len(xy)))):
+        raise ValueError("Stage motion must cover every sampled frame exactly once in order")
+    if rows.shape[1] == 5:
+        if np.any(rows[:, 4] <= 0):
+            raise ValueError("Stage scale must be positive")
+        xy = xy * rows[:, 4:5]
+    ang = np.radians(rows[:, 3])
+    c, s = np.cos(ang), np.sin(ang)
+    return np.column_stack((c*xy[:, 0] - s*xy[:, 1], s*xy[:, 0] + c*xy[:, 1])) + rows[:, 1:3]
+
+
+def anchor_distance(xy, start, windows):
+    """Worst XY distance from first stance sample, in cm. A single sample cannot measure drift."""
+    distances = []
+    previous = start - 1
+    for left, right in windows:
+        if (type(left) is not int or type(right) is not int or not previous < left <= right
+                or left < start or right >= start + len(xy)):
+            raise ValueError("Invalid or overlapping fixed stance windows")
+        previous = right
+        if right > left:
+            span = xy[left-start:right-start+1]
+            distances.append(float(np.linalg.norm(span-span[0], axis=1).max()) * 100)
+    return round(max(distances), 3) if distances else None
 
 
 def main():
@@ -322,14 +361,14 @@ def main():
     def foot_height(a):
         contact = a[:, 2] < o.contact_m
         off_ = float(np.abs(a[contact, 2]).max()) if contact.any() else None
-        return dict(slip_cm=round(line_dev(a, contact) * 100, 2), contact_pct=round(float(contact.mean()) * 100, 1),
+        return dict(stance_frames=stance_windows(contact, f0), slip_cm=round(line_dev(a, contact) * 100, 2), contact_pct=round(float(contact.mean()) * 100, 1),
                     stance_off_cm=None if off_ is None else round(off_ * 100, 2))
 
     def foot_velocity(a):
         # planted = foot speed close to the planted-foot speed (median of the lower half) and height in lower 75%
         xy, z = a[:, :2], a[:, 2]
         if len(a) < 3:
-            return dict(slip_cm=None, contact_pct=None, stance_off_cm=None)
+            return dict(stance_frames=[], slip_cm=None, contact_pct=None, stance_off_cm=None)
         v = np.gradient(xy, axis=0)
         low = z <= np.percentile(z, 50)
         cst = np.median(v[low], axis=0)
@@ -338,10 +377,21 @@ def main():
         for _ in range(2):
             contact[1:-1] |= contact[:-2] & contact[2:]
         off_ = float(np.abs(z[contact]).max()) if contact.any() else None
-        return dict(slip_cm=round(line_dev(a, contact) * 100, 2), contact_pct=round(float(contact.mean()) * 100, 1),
+        return dict(stance_frames=stance_windows(contact, f0), slip_cm=round(line_dev(a, contact) * 100, 2), contact_pct=round(float(contact.mean()) * 100, 1),
                     stance_off_cm=None if off_ is None else round(off_ * 100, 2))
 
     fps = sc.render.fps / sc.render.fps_base
+    def read_json(path):
+        with open(path, encoding="utf-8-sig") as stream:
+            return json.load(stream)
+    reference = read_json(o.contact_reference) if o.contact_reference else None
+    stage = read_json(o.stage_motion) if o.stage_motion else None
+    if o.stage_motion and not isinstance(stage, dict):
+        raise ValueError("Stage motion must be an object keyed by clip name")
+    if reference is not None and not np.isclose(reference["fps"], fps):
+        raise ValueError("Reference contact and candidate have different sample rates")
+    # The base of the toe remains a fixed anatomical landmark; use the measured sole centroid as a fallback.
+    toes = {k: next((name for name in chain if re.search("toe|ball", name, re.I)), None) for k, chain in feet.items()}
     want = [s.strip() for s in o.actions.split(",") if s.strip()]
     res_clips = {}
     skipped = []
@@ -357,6 +407,7 @@ def main():
         set_action(arm, act)
         f0, f1 = (int(round(x)) for x in act.frame_range)
         feet_tr = {k: [] for k in feet}
+        marker_xy = {k: [] for k in feet}
         lows = []
         allmax = np.zeros(len(edges))
         split = 0.0
@@ -372,6 +423,10 @@ def main():
             for k in feet:
                 p = co[sole[k]]
                 feet_tr[k].append(np.r_[p[:, :2].mean(0), p[:, 2].min() - ground])
+                if toes[k]:
+                    marker_xy[k].append(tuple((arm.matrix_world @ arm.pose.bones[toes[k]].head)[:2]))
+                else:
+                    marker_xy[k].append(feet_tr[k][-1][:2])
             allmax = np.maximum(allmax, np.abs(np.linalg.norm(co[edges[:, 0]] - co[edges[:, 1]], axis=1) - rest_len))
             if pair_rest is not None:
                 split = max(split, float((np.linalg.norm(co[pairs[:, 0]] - co[pairs[:, 1]], axis=1) - pair_rest).max()))
@@ -385,6 +440,18 @@ def main():
             per_foot[k] = {"height": foot_height(a)}
             if do_vel:
                 per_foot[k]["velocity"] = foot_velocity(a)
+            windows = per_foot[k][contact_mode]["stance_frames"]
+            if reference is not None:
+                ref_clip = reference["clips"][nm]
+                if ref_clip.get("frame_range") != [f0, f1]:
+                    raise ValueError(f"Reference frame range differs for {nm}")
+                windows = ref_clip["feet"][k][contact_mode]["stance_frames"]
+            xy = np.asarray(marker_xy[k])
+            known_world = o.embedded_world or stage is not None
+            if stage is not None:
+                xy = world_positions(xy, f0, stage[nm])
+            per_foot[k]["anchor"] = dict(marker=toes[k] or "sole_xy_centroid", frames=windows,
+                                         drift_cm=anchor_distance(xy, f0, windows) if known_world else None)
         lo = min(lows)
 
         def agg(mode, key, how):
@@ -394,7 +461,9 @@ def main():
             return round(max(vals), 2) if how == "max" else round(float(np.mean(vals)), 1)
 
         cm = contact_mode
+        drifts = [foot["anchor"]["drift_cm"] for foot in per_foot.values() if foot["anchor"]["drift_cm"] is not None]
         r = dict(
+            frame_range=[f0, f1], anchor_drift_cm=max(drifts) if drifts else None,
             frames=f1 - f0 + 1, sec=round((f1 - f0) / fps, 3), contact=cm,
             ground_pen_cm=round(max(-lo, 0) * 100, 2), ground_float_cm=round(max(lo, 0) * 100, 2),
             max_low_cm=round(max(lows) * 100, 2),
@@ -430,6 +499,8 @@ def main():
             "overlap_m": OVERLAP_M,
             "hand_search_m": HAND_SEARCH_M, "hand_facing_dot": HAND_FACING, "hand_count_m": HAND_COUNT_M,
             "slip": "planted span (both ends trimmed) max deviation from a fitted straight line, xy",
+            "anchor_world": "stage track" if stage is not None else ("embedded" if o.embedded_world else "unknown"),
+            "anchor_reference": o.contact_reference or "candidate contact detection",
         },
         "model": {"vertices": nv, "triangles": n_tri, "open_edges": n_open, "overlap_pairs": int(len(pairs)),
                   "bones": len(bones), "hips_height_m": float((arm.matrix_world @ hips.head_local).z) if hips else None},

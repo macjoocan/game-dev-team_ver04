@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>은발 전령 · 손과 장비</title><link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"../impact-review/vendor/build/three.module.js","three/addons/":"../impact-review/vendor/examples/jsm/"}}</script>
+<style>
+:root{color-scheme:dark;background:#12191b;color:#f1eee4;font-family:system-ui,"Malgun Gothic",sans-serif}*{box-sizing:border-box}body{margin:0}main{max-width:1060px;margin:auto;padding:22px 20px 28px}h1{margin:0;font-size:clamp(20px,3vw,29px);line-height:1.15}header,.controls,.buttons,.legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:16px}header a{color:#b9d5cc;font-size:13px}p{margin:9px 0;color:#c0cbc5;font-size:13px}.controls{border-block:1px solid #344344;padding:10px 0;margin-bottom:12px;gap:8px 15px}button,select{font:inherit;font-size:13px;color:inherit;background:#223031;border:1px solid #4b605d;border-radius:4px;padding:6px 10px;cursor:pointer}button[aria-pressed=true]{background:#a8dbca;color:#101e1a;border-color:#a8dbca}input[type=range]{accent-color:#9cd5c0;min-width:145px;width:min(21vw,240px)}input[type=checkbox]{accent-color:#9cd5c0}output{font-variant-numeric:tabular-nums;min-width:67px}label{font-size:13px}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #f1c87f;outline-offset:3px}.boards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.board{min-width:0;border:1px solid #40504e;background:#202a2c;border-radius:4px;overflow:hidden}.caption{display:flex;justify-content:space-between;align-items:center;padding:7px 11px;color:#edf1e7;font-size:14px;line-height:1.2}.caption small{color:#c4d0c7;font-size:12px}canvas{display:block;width:100%;height:auto;aspect-ratio:1.65;background:#283437}.legend{margin-top:12px;font-size:12px;gap:12px}.key{display:inline-flex;gap:5px;align-items:center}.key i{display:inline-block;width:9px;height:9px;border-radius:50%}[hidden]{display:none!important}.error{color:#e8b9aa}
+@media(max-width:560px){main{padding:14px 8px}.boards{gap:5px}.caption{font-size:12px;padding:6px}.caption small{font-size:10px}canvas{aspect-ratio:1.12}.controls{gap:8px}.buttons{gap:5px}header{gap:6px}p{font-size:12px}}
+</style></head><body><main>
+<header><h1>은발 전령의 손과 장비</h1><a href="../impact-review/">전체 베기 보기</a></header>
+<p id="status" role="status">손과 검을 불러오는 중…</p>
+<section class="controls" aria-label="같은 시점에서 비교">
+<div class="buttons"><button id="play" aria-pressed="false">재생</button><button data-jump=".6" aria-pressed="true">0.60초</button><button data-jump=".65" aria-pressed="false">0.65초</button></div>
+<label for="scrub">클립 시각</label><input type="range" id="scrub" min="0" max="1.5" step=".01" value=".6"><output for="scrub" id="clock">0.60초</output>
+<label><input type="checkbox" id="joints"> 손가락 관절 표시</label>
+<label><input type="checkbox" id="ghost"> 손잡이 투시</label>
+</section>
+<section class="controls" aria-label="장비와 손 선택">
+<div class="buttons" role="group" aria-label="장비 세트"><button data-set="paired" aria-pressed="true">기존 검 + 방패</button><button data-set="short">새 한손검</button><button data-set="wide" disabled>넓은 손잡이</button><button data-set="shield">왼손 방패</button><button data-set="empty">무장 해제</button></div>
+<div class="buttons" role="group" aria-label="볼 손"><button data-slot="right" aria-pressed="true">오른손</button><button data-slot="left">왼손</button></div>
+<label><input type="checkbox" id="scope"> 장비 전체 보기</label>
+</section>
+<p id="pose-label">오른손 · 검 그립</p><p id="left-note" hidden>왼손에서는 방패의 장착 위치와 기본 손 자세를 볼 수 있습니다.</p>
+<div class="boards" id="boards">
+<div class="board" data-cell="source-palm"><div class="caption"><strong>원본</strong><small>손바닥 쪽</small></div><canvas aria-label="원본 오른손의 손바닥 쪽"></canvas></div>
+<div class="board" data-cell="candidate-palm"><div class="caption"><strong>손가락 보정</strong><small>손바닥 쪽</small></div><canvas aria-label="보정 오른손의 손바닥 쪽"></canvas></div>
+<div class="board" data-cell="source-side" id="side"><div class="caption"><strong>원본</strong><small>옆면</small></div><canvas aria-label="원본 오른손의 옆면"></canvas></div>
+<div class="board" data-cell="candidate-side"><div class="caption"><strong>손가락 보정</strong><small>옆면</small></div><canvas aria-label="보정 오른손의 옆면"></canvas></div>
+</div>
+<div class="legend" id="legend" hidden aria-label="관절 색상"></div>
+<p>두 화면은 같은 클립 시각과 손목 기준 카메라를 사용합니다. 기존 검과 새 한손검은 너비 35mm 사각 손잡이를 씁니다. ‘넓은 손잡이’는 너비와 두께만 45.5mm로 키웠습니다. 손잡이 길이는 모두 160mm입니다. 치수는 모델 원래 크기 기준입니다.</p>
+<p>보정본은 엄지 피부의 뼈 가중치도 조정했습니다. 무장을 해제하면 두 모델 모두 기본 손가락 자세로 돌아갑니다. 손 확대에서는 손목 뒤를 잘라서 표시합니다. ‘장비 전체 보기’에서 방패를 고정한 왼쪽 아래팔까지 볼 수 있습니다.</p>
+</main><script type="module" src="./hand-view.mjs"></script></body></html>

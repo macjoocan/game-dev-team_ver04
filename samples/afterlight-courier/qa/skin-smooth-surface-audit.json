@@ -1,0 +1,827 @@
+{
+  "scope": "Fixed skin region includes every triangle touching a vertex with >=0.25 palm/digit influence in the original GLB or any D-changed row. Edges in bind space in mm. Orientation reference is the bind triangle normal transported by the C-weighted mean inverse-transpose joint matrices. Orientation and collapse indicators are diagnostic rather than a self-intersection solver.",
+  "skin_indices_unchanged": true,
+  "non_weight_bytes_changed": 0,
+  "total_changed_bytes": 1967,
+  "changed_raw": 172,
+  "exact_seam_max_weight_difference": 0.0,
+  "triangles": 1266,
+  "edges": 2080,
+  "scope_counts": {
+    "all_hand_gt_025mm": 2080,
+    "hand_edges_025_to_2mm": 14,
+    "outside621_gt2mm": 1445
+  },
+  "clips": {
+    "Idle": {
+      "sample_times": 194,
+      "worst_new_over2_per_scope": {
+        "all_hand_gt_025mm": [
+          0,
+          null
+        ],
+        "hand_edges_025_to_2mm": [
+          0,
+          null
+        ],
+        "outside621_gt2mm": [
+          0,
+          null
+        ]
+      },
+      "peak_over2_C_D_per_scope": {
+        "all_hand_gt_025mm": [
+          0,
+          0
+        ],
+        "hand_edges_025_to_2mm": [
+          0,
+          0
+        ],
+        "outside621_gt2mm": [
+          0,
+          0
+        ]
+      },
+      "peak_orientation_reverse_C_D": [
+        1,
+        2
+      ],
+      "peak_new_orientation_reverse_count": 2,
+      "peak_new_collapse_below_5pct": 0,
+      "peak_collapse_C_D": [
+        0,
+        0
+      ],
+      "peak_rotation_over90_relative_C": 1,
+      "contact": {
+        "0.60": {
+          "edge": {
+            "all_hand_gt_025mm": {
+              "count_over2_C_D": [
+                0,
+                0
+              ],
+              "new_over2": 0,
+              "p95_C_D": [
+                1.116273693126353,
+                1.116258617292904
+              ]
+            },
+            "hand_edges_025_to_2mm": {
+              "count_over2_C_D": [
+                0,
+                0
+              ],
+              "new_over2": 0,
+              "p95_C_D": [
+                1.1744773841148015,
+                1.3532551115187272
+              ]
+            },
+            "outside621_gt2mm": {
+              "count_over2_C_D": [
+                0,
+                0
+              ],
+              "new_over2": 0,
+              "p95_C_D": [
+                1.1237918466128738,
+                1.1241690381839575
+              ]
+            }
+          },
+          "new_to_reverse": 1,
+          "reversed_C_D": [
+            1,
+            2
+          ],
+          "area_below_5pct_C_D": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "Walk": {
+      "sample_times": 52,
+      "worst_new_over2_per_scope": {
+        "all_hand_gt_025mm": [
+          0,
+          null
+        ],
+        "hand_edges_025_to_2mm": [
+          0,
+          null
+        ],
+        "outside621_gt2mm": [
+          0,
+          null
+        ]
+      },
+      "peak_over2_C_D_per_scope": {
+        "all_hand_gt_025mm": [
+          0,
+          0
+        ],
+        "hand_edges_025_to_2mm": [
+          0,
+          0
+        ],
+        "outside621_gt2mm": [
+          0,
+          0
+        ]
+      },
+      "peak_orientation_reverse_C_D": [
+        1,
+        2
+      ],
+      "peak_new_orientation_reverse_count": 2,
+      "peak_new_collapse_below_5pct": 0,
+      "peak_collapse_C_D": [
+        0,
+        0
+      ],
+      "peak_rotation_over90_relative_C": 1,
+      "contact": {
+        "0.60": {
+          "edge": {
+            "all_hand_gt_025mm": {
+              "count_over2_C_D": [
+                0,
+                0
+              ],
+              "new_over2": 0,
+              "p95_C_D": [
+                1.1178926280809824,
+                1.1176968424869116
+              ]
+            },
+            "hand_edges_025_to_2mm": {
+              "count_over2_C_D": [
+                0,
+                0
+              ],
+              "new_over2": 0,
+              "p95_C_D": [
+                1.1732523372598684,
+                1.3665937320827486
+              ]
+            },
+            "outside621_gt2mm": {
+              "count_over2_C_D": [
+                0,
+                0
+              ],
+              "new_over2": 0,
+              "p95_C_D": [
+                1.1250430545197792,
+                1.1251691917395148
+              ]
+            }
+          },
+          "new_to_reverse": 1,
+          "reversed_C_D": [
+            0,
+            1
+          ],
+          "area_below_5pct_C_D": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "Run": {
+      "sample_times": 33,
+      "worst_new_over2_per_scope": {
+        "all_hand_gt_025mm": [
+          1,
+          0.5666666626930237
+        ],
+        "hand_edges_025_to_2mm": [
+          1,
+          0.5666666626930237
+        ],
+        "outside621_gt2mm": [
+          0,
+          null
+        ]
+      },
+      "peak_over2_C_D_per_scope": {
+        "all_hand_gt_025mm": [
+          0,
+          1
+        ],
+        "hand_edges_025_to_2mm": [
+          0,
+          1
+        ],
+        "outside621_gt2mm": [
+          0,
+          0
+        ]
+      },
+      "peak_orientation_reverse_C_D": [
+        5,
+        3
+      ],
+      "peak_new_orientation_reverse_count": 2,
+      "peak_new_collapse_below_5pct": 0,
+      "peak_collapse_C_D": [
+        0,
+        0
+      ],
+      "peak_rotation_over90_relative_C": 3,
+      "contact": {
+        "0.60": {
+          "edge": {
+            "all_hand_gt_025mm": {
+              "count_over2_C_D": [
+                0,
+                1
+              ],
+              "new_over2": 1,
+              "p95_C_D": [
+                1.1615598886229854,
+                1.1643318124727973
+              ]
+            },
+            "hand_edges_025_to_2mm": {
+              "count_over2_C_D": [
+                0,
+                1
+              ],
+              "new_over2": 1,
+              "p95_C_D": [
+                1.3641685358421507,
+                1.9229372099610036
+              ]
+            },
+            "outside621_gt2mm": {
+              "count_over2_C_D": [
+                0,
+                0
+              ],
+              "new_over2": 0,
+              "p95_C_D": [
+                1.1674948221522095,
+                1.1909767487217688
+              ]
+            }
+          },
+          "new_to_reverse": 1,
+          "reversed_C_D": [
+            5,
+            2
+          ],
+          "area_below_5pct_C_D": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "Attack": {
+      "sample_times": 74,
+      "worst_new_over2_per_scope": {
+        "all_hand_gt_025mm": [
+          3,
+          0.6666666865348816
+        ],
+        "hand_edges_025_to_2mm": [
+          2,
+          0.6333333253860474
+        ],
+        "outside621_gt2mm": [
+          1,
+          0.6666666865348816
+        ]
+      },
+      "peak_over2_C_D_per_scope": {
+        "all_hand_gt_025mm": [
+          41,
+          3
+        ],
+        "hand_edges_025_to_2mm": [
+          0,
+          2
+        ],
+        "outside621_gt2mm": [
+          0,
+          1
+        ]
+      },
+      "peak_orientation_reverse_C_D": [
+        20,
+        19
+      ],
+      "peak_new_orientation_reverse_count": 9,
+      "peak_new_collapse_below_5pct": 2,
+      "peak_collapse_C_D": [
+        3,
+        2
+      ],
+      "peak_rotation_over90_relative_C": 9,
+      "contact": {
+        "0.60": {
+          "edge": {
+            "all_hand_gt_025mm": {
+              "count_over2_C_D": [
+                37,
+                1
+              ],
+              "new_over2": 1,
+              "p95_C_D": [
+                1.5083659149677466,
+                1.4796902960732765
+              ]
+            },
+            "hand_edges_025_to_2mm": {
+              "count_over2_C_D": [
+                0,
+                1
+              ],
+              "new_over2": 1,
+              "p95_C_D": [
+                1.2092718533287543,
+                2.87528664862615
+              ]
+            },
+            "outside621_gt2mm": {
+              "count_over2_C_D": [
+                0,
+                0
+              ],
+              "new_over2": 0,
+              "p95_C_D": [
+                1.3175195637726584,
+                1.3300808006411686
+              ]
+            }
+          },
+          "new_to_reverse": 4,
+          "reversed_C_D": [
+            20,
+            16
+          ],
+          "area_below_5pct_C_D": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "RunDot": {
+      "sample_times": 21,
+      "worst_new_over2_per_scope": {
+        "all_hand_gt_025mm": [
+          1,
+          0.3166666626930237
+        ],
+        "hand_edges_025_to_2mm": [
+          1,
+          0.3166666626930237
+        ],
+        "outside621_gt2mm": [
+          0,
+          null
+        ]
+      },
+      "peak_over2_C_D_per_scope": {
+        "all_hand_gt_025mm": [
+          0,
+          1
+        ],
+        "hand_edges_025_to_2mm": [
+          0,
+          1
+        ],
+        "outside621_gt2mm": [
+          0,
+          0
+        ]
+      },
+      "peak_orientation_reverse_C_D": [
+        2,
+        3
+      ],
+      "peak_new_orientation_reverse_count": 2,
+      "peak_new_collapse_below_5pct": 0,
+      "peak_collapse_C_D": [
+        0,
+        0
+      ],
+      "peak_rotation_over90_relative_C": 2,
+      "contact": {
+        "0.60": {
+          "edge": {
+            "all_hand_gt_025mm": {
+              "count_over2_C_D": [
+                0,
+                0
+              ],
+              "new_over2": 0,
+              "p95_C_D": [
+                1.138817933140447,
+                1.1489455965667779
+              ]
+            },
+            "hand_edges_025_to_2mm": {
+              "count_over2_C_D": [
+                0,
+                0
+              ],
+              "new_over2": 0,
+              "p95_C_D": [
+                1.2657618243633295,
+                1.250888193377096
+              ]
+            },
+            "outside621_gt2mm": {
+              "count_over2_C_D": [
+                0,
+                0
+              ],
+              "new_over2": 0,
+              "p95_C_D": [
+                1.102043561782978,
+                1.1085829352257477
+              ]
+            }
+          },
+          "new_to_reverse": 1,
+          "reversed_C_D": [
+            1,
+            2
+          ],
+          "area_below_5pct_C_D": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "AttackDot": {
+      "sample_times": 37,
+      "worst_new_over2_per_scope": {
+        "all_hand_gt_025mm": [
+          1,
+          0.4
+        ],
+        "hand_edges_025_to_2mm": [
+          1,
+          0.4
+        ],
+        "outside621_gt2mm": [
+          0,
+          null
+        ]
+      },
+      "peak_over2_C_D_per_scope": {
+        "all_hand_gt_025mm": [
+          37,
+          1
+        ],
+        "hand_edges_025_to_2mm": [
+          0,
+          1
+        ],
+        "outside621_gt2mm": [
+          0,
+          0
+        ]
+      },
+      "peak_orientation_reverse_C_D": [
+        20,
+        16
+      ],
+      "peak_new_orientation_reverse_count": 4,
+      "peak_new_collapse_below_5pct": 0,
+      "peak_collapse_C_D": [
+        0,
+        0
+      ],
+      "peak_rotation_over90_relative_C": 6,
+      "contact": {
+        "0.60": {
+          "edge": {
+            "all_hand_gt_025mm": {
+              "count_over2_C_D": [
+                37,
+                1
+              ],
+              "new_over2": 1,
+              "p95_C_D": [
+                1.5083649794901361,
+                1.4796896417655063
+              ]
+            },
+            "hand_edges_025_to_2mm": {
+              "count_over2_C_D": [
+                0,
+                1
+              ],
+              "new_over2": 1,
+              "p95_C_D": [
+                1.2092726330966235,
+                2.875287734930172
+              ]
+            },
+            "outside621_gt2mm": {
+              "count_over2_C_D": [
+                0,
+                0
+              ],
+              "new_over2": 0,
+              "p95_C_D": [
+                1.3175196742001372,
+                1.330078589005138
+              ]
+            }
+          },
+          "new_to_reverse": 4,
+          "reversed_C_D": [
+            20,
+            16
+          ],
+          "area_below_5pct_C_D": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "AttackDot_FollowThrough": {
+      "sample_times": 41,
+      "worst_new_over2_per_scope": {
+        "all_hand_gt_025mm": [
+          1,
+          0.4
+        ],
+        "hand_edges_025_to_2mm": [
+          1,
+          0.4
+        ],
+        "outside621_gt2mm": [
+          0,
+          null
+        ]
+      },
+      "peak_over2_C_D_per_scope": {
+        "all_hand_gt_025mm": [
+          37,
+          1
+        ],
+        "hand_edges_025_to_2mm": [
+          0,
+          1
+        ],
+        "outside621_gt2mm": [
+          0,
+          0
+        ]
+      },
+      "peak_orientation_reverse_C_D": [
+        20,
+        16
+      ],
+      "peak_new_orientation_reverse_count": 6,
+      "peak_new_collapse_below_5pct": 1,
+      "peak_collapse_C_D": [
+        2,
+        1
+      ],
+      "peak_rotation_over90_relative_C": 7,
+      "contact": {
+        "0.60": {
+          "edge": {
+            "all_hand_gt_025mm": {
+              "count_over2_C_D": [
+                37,
+                1
+              ],
+              "new_over2": 1,
+              "p95_C_D": [
+                1.5083649794901361,
+                1.4796896417655063
+              ]
+            },
+            "hand_edges_025_to_2mm": {
+              "count_over2_C_D": [
+                0,
+                1
+              ],
+              "new_over2": 1,
+              "p95_C_D": [
+                1.2092726330966235,
+                2.875287734930172
+              ]
+            },
+            "outside621_gt2mm": {
+              "count_over2_C_D": [
+                0,
+                0
+              ],
+              "new_over2": 0,
+              "p95_C_D": [
+                1.3175196742001372,
+                1.330078589005138
+              ]
+            }
+          },
+          "new_to_reverse": 4,
+          "reversed_C_D": [
+            20,
+            16
+          ],
+          "area_below_5pct_C_D": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "AttackDot_FingerGrip": {
+      "sample_times": 55,
+      "worst_new_over2_per_scope": {
+        "all_hand_gt_025mm": [
+          1,
+          0.6
+        ],
+        "hand_edges_025_to_2mm": [
+          1,
+          0.6
+        ],
+        "outside621_gt2mm": [
+          0,
+          null
+        ]
+      },
+      "peak_over2_C_D_per_scope": {
+        "all_hand_gt_025mm": [
+          33,
+          1
+        ],
+        "hand_edges_025_to_2mm": [
+          0,
+          1
+        ],
+        "outside621_gt2mm": [
+          0,
+          0
+        ]
+      },
+      "peak_orientation_reverse_C_D": [
+        11,
+        15
+      ],
+      "peak_new_orientation_reverse_count": 8,
+      "peak_new_collapse_below_5pct": 0,
+      "peak_collapse_C_D": [
+        0,
+        0
+      ],
+      "peak_rotation_over90_relative_C": 3,
+      "contact": {
+        "0.60": {
+          "edge": {
+            "all_hand_gt_025mm": {
+              "count_over2_C_D": [
+                33,
+                1
+              ],
+              "new_over2": 1,
+              "p95_C_D": [
+                1.520709468680001,
+                1.4776261328811229
+              ]
+            },
+            "hand_edges_025_to_2mm": {
+              "count_over2_C_D": [
+                0,
+                1
+              ],
+              "new_over2": 1,
+              "p95_C_D": [
+                1.273435588188052,
+                2.8072269269708388
+              ]
+            },
+            "outside621_gt2mm": {
+              "count_over2_C_D": [
+                0,
+                0
+              ],
+              "new_over2": 0,
+              "p95_C_D": [
+                1.3783193827968792,
+                1.4323716730338072
+              ]
+            }
+          },
+          "new_to_reverse": 8,
+          "reversed_C_D": [
+            11,
+            15
+          ],
+          "area_below_5pct_C_D": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "AttackDot_WideGrip": {
+      "sample_times": 55,
+      "worst_new_over2_per_scope": {
+        "all_hand_gt_025mm": [
+          1,
+          0.6
+        ],
+        "hand_edges_025_to_2mm": [
+          1,
+          0.6
+        ],
+        "outside621_gt2mm": [
+          0,
+          null
+        ]
+      },
+      "peak_over2_C_D_per_scope": {
+        "all_hand_gt_025mm": [
+          28,
+          1
+        ],
+        "hand_edges_025_to_2mm": [
+          0,
+          1
+        ],
+        "outside621_gt2mm": [
+          0,
+          0
+        ]
+      },
+      "peak_orientation_reverse_C_D": [
+        11,
+        12
+      ],
+      "peak_new_orientation_reverse_count": 7,
+      "peak_new_collapse_below_5pct": 0,
+      "peak_collapse_C_D": [
+        0,
+        0
+      ],
+      "peak_rotation_over90_relative_C": 4,
+      "contact": {
+        "0.60": {
+          "edge": {
+            "all_hand_gt_025mm": {
+              "count_over2_C_D": [
+                28,
+                1
+              ],
+              "new_over2": 1,
+              "p95_C_D": [
+                1.5173633729862595,
+                1.448724653986393
+              ]
+            },
+            "hand_edges_025_to_2mm": {
+              "count_over2_C_D": [
+                0,
+                1
+              ],
+              "new_over2": 1,
+              "p95_C_D": [
+                1.2456012068793407,
+                2.7655024807213793
+              ]
+            },
+            "outside621_gt2mm": {
+              "count_over2_C_D": [
+                0,
+                0
+              ],
+              "new_over2": 0,
+              "p95_C_D": [
+                1.3511504235340472,
+                1.3869108595346233
+              ]
+            }
+          },
+          "new_to_reverse": 7,
+          "reversed_C_D": [
+            11,
+            12
+          ],
+          "area_below_5pct_C_D": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AFTERLIGHT · 첫 베기 검수</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./review.css">
+  <script type="importmap">{"imports":{"three":"./vendor/build/three.module.js","three/addons/":"./vendor/examples/jsm/"}}</script>
+</head>
+<body><main>
+  <header><div><p class="eyebrow">AFTERLIGHT</p><h1>은발 전령의 첫 베기</h1></div>
+    <div class="choices"><label>비교 대상 <select id="variant"><option value="motion">베기 모션</option><option value="skin">손목 가중치</option></select></label>
+    <fieldset id="range"><legend>상대 위치</legend>
+      <label><input type="radio" name="range" value="near" checked> 사거리 안</label>
+      <label><input type="radio" name="range" value="far"> 사거리 밖</label>
+    </fieldset></div>
+  </header>
+  <p id="status" role="status">캐릭터와 피격 모션을 불러오는 중…</p>
+  <section id="work" hidden>
+    <div class="lanes">
+      <article><h2>원본</h2><div class="stage"><canvas id="a" aria-label="원본 전투와 오른손목 확대"></canvas><span class="inset">오른손목 확대</span></div><p class="metric" id="a-metric"></p><p class="events" id="a-events"></p></article>
+      <article><h2 id="variant-title">베기 모션 보정본</h2><div class="stage"><canvas id="b" hidden aria-label="손목 가중치 보정본"></canvas><canvas id="m" aria-label="베기 모션 보정본"></canvas><span class="inset">오른손목 확대</span></div><p class="metric" id="b-metric"></p><p class="events" id="b-events"></p></article>
+    </div>
+    <section class="transport" aria-label="공통 재생 시간">
+      <div class="clock"><strong id="time"></strong><span id="clock"></span></div>
+      <input type="range" id="scrub" aria-label="두 화면의 공통 클립 프레임" min="0" step="1" value="0">
+      <div class="actions"><button id="play">재생</button><button id="prev">이전 프레임</button><button id="next">다음 프레임</button>
+        <label>속도 <select id="speed"><option value="1">게임 속도</option><option value=".5">½배</option><option value=".25">¼배</option></select></label>
+        <label><input id="edges" type="checkbox" checked> 측정선 표시</label>
+      </div>
+      <div class="jumps"><button id="peak">손목 확대</button><button id="recovery">베기 회수</button><button id="contact">검 접촉</button><button id="react">피격 자세</button><button id="fx">첫 이펙트</button></div>
+    </section>
+    <section class="film"><h2>접촉 전후</h2><div id="strip"></div></section>
+    <p class="note" id="method"></p>
+  </section>
+</main><script type="module" src="./review.mjs"></script></body></html>

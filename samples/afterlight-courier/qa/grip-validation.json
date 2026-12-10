@@ -1,0 +1,472 @@
+{
+  "originalSha256": "ca8985d95d18c93154881896a5e9dee248da483d389092711c857dcb768886eb",
+  "candidateSha256": "aef292f12fa4d680d9249fa9eb56654364e4a3eba198e6758fa282740071cced",
+  "inputClip": "AttackDot_FollowThrough",
+  "originalClips": 7,
+  "candidateClips": 9,
+  "originalClipAccessorsPreserved": true,
+  "originalBinaryPrefixIdentical": true,
+  "skeletonNodesIdentical": true,
+  "vertexPositionsIdentical": true,
+  "jointIndicesIdentical": true,
+  "changedSkinWeightRows": 278,
+  "largestWeightSumError": 1.341104507446289e-07,
+  "sampleFrames": 31,
+  "fps": 20,
+  "gameScale": 1.1865,
+  "fingerSampling": "Same original dominant unique skin positions in A and B. Positive distance is outside the rectangular grip, negative is inside. Depth samples all three phalanges. No triangle-triangle collision claim.",
+  "weightCorrection": {
+    "changedRaw": 278,
+    "changedUniquePositions": 223,
+    "originalThumbTipSamples": 35,
+    "averageForearmBefore": 0.46208326731409344,
+    "averageForearmAfter": 0.0,
+    "largestBindPositionChangeMm": 0.0002147639803349713
+  },
+  "profiles": {
+    "finger": {
+      "clip": "AttackDot_FingerGrip",
+      "widthMm": 41.52753111720085,
+      "lengthMm": 189.83999575674534,
+      "largestNonfingerWorldMatrixError": 0.0,
+      "atContactFrame12": {
+        "source": {
+          "digits": {
+            "thumb": {
+              "distalVertices": 35,
+              "distalAbsP10Mm": 49.03559657455557,
+              "distalAbsMedianMm": 59.16474422828364,
+              "closestOutsideMm": 46.508565123095515,
+              "fingerDeepestMm": 0.0,
+              "insideVertices": 0,
+              "distalCenterMm": [
+                79.55,
+                -33.43,
+                -4.62
+              ]
+            },
+            "index": {
+              "distalVertices": 14,
+              "distalAbsP10Mm": 0.6624367776617144,
+              "distalAbsMedianMm": 4.905426632042305,
+              "closestOutsideMm": 0.0,
+              "fingerDeepestMm": 17.843610650998396,
+              "insideVertices": 35,
+              "distalCenterMm": [
+                -13.43,
+                -14.38,
+                41.02
+              ]
+            },
+            "middle": {
+              "distalVertices": 18,
+              "distalAbsP10Mm": 1.3589613080327227,
+              "distalAbsMedianMm": 6.505363085680186,
+              "closestOutsideMm": 0.0,
+              "fingerDeepestMm": 13.210873919130815,
+              "insideVertices": 23,
+              "distalCenterMm": [
+                -17.88,
+                -23.74,
+                15.4
+              ]
+            },
+            "ring": {
+              "distalVertices": 15,
+              "distalAbsP10Mm": 6.509495199714866,
+              "distalAbsMedianMm": 13.911133686462557,
+              "closestOutsideMm": 5.5658754468864124,
+              "fingerDeepestMm": 0.0,
+              "insideVertices": 0,
+              "distalCenterMm": [
+                -34.41,
+                -10.84,
+                -18.98
+              ]
+            },
+            "pinky": {
+              "distalVertices": 13,
+              "distalAbsP10Mm": 1.1104301687179534,
+              "distalAbsMedianMm": 6.371392513063725,
+              "closestOutsideMm": 0.0,
+              "fingerDeepestMm": 16.504910916689077,
+              "insideVertices": 28,
+              "distalCenterMm": [
+                -14.52,
+                -10.38,
+                -51.48
+              ]
+            }
+          },
+          "thumbSkinCenterToEndJointMm": 76.72207533604251
+        },
+        "weightOnly": {
+          "digits": {
+            "thumb": {
+              "distalVertices": 35,
+              "distalAbsP10Mm": 40.96175793932699,
+              "distalAbsMedianMm": 49.28731797065243,
+              "closestOutsideMm": 38.95037064778992,
+              "fingerDeepestMm": 0.0,
+              "insideVertices": 0,
+              "distalCenterMm": [
+                70.87,
+                -29.29,
+                84.9
+              ]
+            },
+            "index": {
+              "distalVertices": 14,
+              "distalAbsP10Mm": 0.6624367776617144,
+              "distalAbsMedianMm": 4.905426632042305,
+              "closestOutsideMm": 0.0,
+              "fingerDeepestMm": 17.843610650998396,
+              "insideVertices": 35,
+              "distalCenterMm": [
+                -13.43,
+                -14.38,
+                41.02
+              ]
+            },
+            "middle": {
+              "distalVertices": 18,
+              "distalAbsP10Mm": 1.3589613080327227,
+              "distalAbsMedianMm": 6.505363085680186,
+              "closestOutsideMm": 0.0,
+              "fingerDeepestMm": 13.210873919130815,
+              "insideVertices": 23,
+              "distalCenterMm": [
+                -17.88,
+                -23.74,
+                15.4
+              ]
+            },
+            "ring": {
+              "distalVertices": 15,
+              "distalAbsP10Mm": 6.509495199714866,
+              "distalAbsMedianMm": 13.911133686462557,
+              "closestOutsideMm": 5.5658754468864124,
+              "fingerDeepestMm": 0.0,
+              "insideVertices": 0,
+              "distalCenterMm": [
+                -34.41,
+                -10.84,
+                -18.98
+              ]
+            },
+            "pinky": {
+              "distalVertices": 13,
+              "distalAbsP10Mm": 1.1104301687179534,
+              "distalAbsMedianMm": 6.371392513063725,
+              "closestOutsideMm": 0.0,
+              "fingerDeepestMm": 16.504910916689077,
+              "insideVertices": 28,
+              "distalCenterMm": [
+                -14.52,
+                -10.38,
+                -51.48
+              ]
+            }
+          },
+          "thumbSkinCenterToEndJointMm": 24.985540701925867
+        },
+        "candidate": {
+          "digits": {
+            "thumb": {
+              "distalVertices": 35,
+              "distalAbsP10Mm": 1.0397867147399873,
+              "distalAbsMedianMm": 6.803635466658607,
+              "closestOutsideMm": 0.0,
+              "fingerDeepestMm": 2.623612882402941,
+              "insideVertices": 4,
+              "distalCenterMm": [
+                28.41,
+                -14.34,
+                33.21
+              ]
+            },
+            "index": {
+              "distalVertices": 14,
+              "distalAbsP10Mm": 0.09212355257364799,
+              "distalAbsMedianMm": 4.995261689045017,
+              "closestOutsideMm": 0.0,
+              "fingerDeepestMm": 7.76701103589423,
+              "insideVertices": 17,
+              "distalCenterMm": [
+                -25.98,
+                -6.41,
+                38.83
+              ]
+            },
+            "middle": {
+              "distalVertices": 18,
+              "distalAbsP10Mm": 1.4410377440261624,
+              "distalAbsMedianMm": 7.43253374573333,
+              "closestOutsideMm": 0.0,
+              "fingerDeepestMm": 5.301218963085314,
+              "insideVertices": 13,
+              "distalCenterMm": [
+                -29.1,
+                -16.26,
+                11.26
+              ]
+            },
+            "ring": {
+              "distalVertices": 15,
+              "distalAbsP10Mm": 1.1664887165505533,
+              "distalAbsMedianMm": 7.036914013181158,
+              "closestOutsideMm": 0.13551943765990154,
+              "fingerDeepestMm": 0.0,
+              "insideVertices": 0,
+              "distalCenterMm": [
+                -28.21,
+                -12.62,
+                -18.4
+              ]
+            },
+            "pinky": {
+              "distalVertices": 13,
+              "distalAbsP10Mm": 0.838565494488448,
+              "distalAbsMedianMm": 3.686890497156933,
+              "closestOutsideMm": 0.0,
+              "fingerDeepestMm": 6.704499040015455,
+              "insideVertices": 14,
+              "distalCenterMm": [
+                -24.08,
+                2.6,
+                -48.97
+              ]
+            }
+          },
+          "thumbSkinCenterToEndJointMm": 24.8087560318435
+        }
+      },
+      "largestVertexPenetrationIn31FramesMm": {
+        "source": 17.843610902620668,
+        "candidate": 10.45366999763894
+      }
+    },
+    "wide": {
+      "clip": "AttackDot_WideGrip",
+      "widthMm": 53.98579045236111,
+      "lengthMm": 189.83999575674534,
+      "largestNonfingerWorldMatrixError": 0.0,
+      "atContactFrame12": {
+        "source": {
+          "digits": {
+            "thumb": {
+              "distalVertices": 35,
+              "distalAbsP10Mm": 42.4531418629247,
+              "distalAbsMedianMm": 51.41687765755906,
+              "closestOutsideMm": 40.13650689289618,
+              "fingerDeepestMm": 0.0,
+              "insideVertices": 0,
+              "distalCenterMm": [
+                79.55,
+                -33.43,
+                -4.62
+              ]
+            },
+            "index": {
+              "distalVertices": 14,
+              "distalAbsP10Mm": 4.432073449428609,
+              "distalAbsMedianMm": 9.97369119832145,
+              "closestOutsideMm": 0.0,
+              "fingerDeepestMm": 24.07275092671518,
+              "insideVertices": 47,
+              "distalCenterMm": [
+                -13.43,
+                -14.38,
+                41.02
+              ]
+            },
+            "middle": {
+              "distalVertices": 18,
+              "distalAbsP10Mm": 0.5995437979520867,
+              "distalAbsMedianMm": 4.368908214462476,
+              "closestOutsideMm": 0.0,
+              "fingerDeepestMm": 19.4400141948476,
+              "insideVertices": 33,
+              "distalCenterMm": [
+                -17.88,
+                -23.74,
+                15.4
+              ]
+            },
+            "ring": {
+              "distalVertices": 15,
+              "distalAbsP10Mm": 0.9999572546792291,
+              "distalAbsMedianMm": 7.682004018882428,
+              "closestOutsideMm": 0.0,
+              "fingerDeepestMm": 5.159146907917934,
+              "insideVertices": 13,
+              "distalCenterMm": [
+                -34.41,
+                -10.84,
+                -18.98
+              ]
+            },
+            "pinky": {
+              "distalVertices": 13,
+              "distalAbsP10Mm": 5.42740536610579,
+              "distalAbsMedianMm": 12.600522180643853,
+              "closestOutsideMm": 0.0,
+              "fingerDeepestMm": 22.734040584269206,
+              "insideVertices": 44,
+              "distalCenterMm": [
+                -14.52,
+                -10.38,
+                -51.48
+              ]
+            }
+          },
+          "thumbSkinCenterToEndJointMm": 76.72207533604251
+        },
+        "weightOnly": {
+          "digits": {
+            "thumb": {
+              "distalVertices": 35,
+              "distalAbsP10Mm": 34.11058501085628,
+              "distalAbsMedianMm": 41.585487751908424,
+              "closestOutsideMm": 32.64727762964946,
+              "fingerDeepestMm": 0.0,
+              "insideVertices": 0,
+              "distalCenterMm": [
+                70.87,
+                -29.29,
+                84.9
+              ]
+            },
+            "index": {
+              "distalVertices": 14,
+              "distalAbsP10Mm": 4.432073449428609,
+              "distalAbsMedianMm": 9.97369119832145,
+              "closestOutsideMm": 0.0,
+              "fingerDeepestMm": 24.07275092671518,
+              "insideVertices": 47,
+              "distalCenterMm": [
+                -13.43,
+                -14.38,
+                41.02
+              ]
+            },
+            "middle": {
+              "distalVertices": 18,
+              "distalAbsP10Mm": 0.5995437979520867,
+              "distalAbsMedianMm": 4.368908214462476,
+              "closestOutsideMm": 0.0,
+              "fingerDeepestMm": 19.4400141948476,
+              "insideVertices": 33,
+              "distalCenterMm": [
+                -17.88,
+                -23.74,
+                15.4
+              ]
+            },
+            "ring": {
+              "distalVertices": 15,
+              "distalAbsP10Mm": 0.9999572546792291,
+              "distalAbsMedianMm": 7.682004018882428,
+              "closestOutsideMm": 0.0,
+              "fingerDeepestMm": 5.159146907917934,
+              "insideVertices": 13,
+              "distalCenterMm": [
+                -34.41,
+                -10.84,
+                -18.98
+              ]
+            },
+            "pinky": {
+              "distalVertices": 13,
+              "distalAbsP10Mm": 5.42740536610579,
+              "distalAbsMedianMm": 12.600522180643853,
+              "closestOutsideMm": 0.0,
+              "fingerDeepestMm": 22.734040584269206,
+              "insideVertices": 44,
+              "distalCenterMm": [
+                -14.52,
+                -10.38,
+                -51.48
+              ]
+            }
+          },
+          "thumbSkinCenterToEndJointMm": 24.985540701925867
+        },
+        "candidate": {
+          "digits": {
+            "thumb": {
+              "distalVertices": 35,
+              "distalAbsP10Mm": 1.0509658001335676,
+              "distalAbsMedianMm": 7.128371034022228,
+              "closestOutsideMm": 0.0,
+              "fingerDeepestMm": 2.614753711764683,
+              "insideVertices": 5,
+              "distalCenterMm": [
+                34.93,
+                -21.13,
+                31.99
+              ]
+            },
+            "index": {
+              "distalVertices": 14,
+              "distalAbsP10Mm": 0.817317054327593,
+              "distalAbsMedianMm": 4.732918696044473,
+              "closestOutsideMm": 0.0,
+              "fingerDeepestMm": 12.554277899896695,
+              "insideVertices": 23,
+              "distalCenterMm": [
+                -31.16,
+                -3.94,
+                39.5
+              ]
+            },
+            "middle": {
+              "distalVertices": 18,
+              "distalAbsP10Mm": 0.5109245125236048,
+              "distalAbsMedianMm": 4.527958276752338,
+              "closestOutsideMm": 0.0,
+              "fingerDeepestMm": 9.426803459410667,
+              "insideVertices": 22,
+              "distalCenterMm": [
+                -32.29,
+                -12.94,
+                14.64
+              ]
+            },
+            "ring": {
+              "distalVertices": 15,
+              "distalAbsP10Mm": 1.1684922114007752,
+              "distalAbsMedianMm": 6.957069437252526,
+              "closestOutsideMm": 0.32673830816834626,
+              "fingerDeepestMm": 5.413725448522899,
+              "insideVertices": 8,
+              "distalCenterMm": [
+                -34.94,
+                -9.28,
+                -20.46
+              ]
+            },
+            "pinky": {
+              "distalVertices": 13,
+              "distalAbsP10Mm": 0.300607440967693,
+              "distalAbsMedianMm": 4.607494778045162,
+              "closestOutsideMm": 0.0,
+              "fingerDeepestMm": 8.834820807772207,
+              "insideVertices": 23,
+              "distalCenterMm": [
+                -30.75,
+                7.87,
+                -47.98
+              ]
+            }
+          },
+          "thumbSkinCenterToEndJointMm": 24.803794275925327
+        }
+      },
+      "largestVertexPenetrationIn31FramesMm": {
+        "source": 24.07275117833745,
+        "candidate": 15.799501723916551
+      }
+    }
+  }
+}

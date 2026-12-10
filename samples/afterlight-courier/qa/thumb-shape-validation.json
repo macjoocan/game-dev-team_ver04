@@ -1,0 +1,2591 @@
+{
+  "uniqueIndexEdges": 621,
+  "sample": "Incident to any vertex with source thumb influence >=0.35, bind edge length >2mm in the unscaled model. Same pairs for every rig.",
+  "versions": {
+    "original": {
+      "contact": {
+        "frame": 12,
+        "edgeRatioP95": 1.4148521115068882,
+        "edgesAbove2x": 1,
+        "worstRatio": 2.6951224421249216,
+        "worstEdge": [
+          11747,
+          16502
+        ],
+        "thumbToGuardAxialClearanceMm": 50.21934233521587,
+        "thumbTipCentroidMm": [
+          79.55,
+          -33.43,
+          -4.62
+        ]
+      },
+      "maxP95AcrossClip": 1.4148521115068882,
+      "frames": [
+        {
+          "frame": 0,
+          "edgeRatioP95": 1.0560595250633755,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.1642835452407438,
+          "worstEdge": [
+            16270,
+            16417
+          ],
+          "thumbToGuardAxialClearanceMm": -51.69439644952046,
+          "thumbTipCentroidMm": [
+            64.82,
+            -2.7,
+            93.84
+          ]
+        },
+        {
+          "frame": 1,
+          "edgeRatioP95": 1.0560595250633755,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.1642835452407438,
+          "worstEdge": [
+            16270,
+            16417
+          ],
+          "thumbToGuardAxialClearanceMm": -51.69439644952046,
+          "thumbTipCentroidMm": [
+            64.82,
+            -2.7,
+            93.84
+          ]
+        },
+        {
+          "frame": 2,
+          "edgeRatioP95": 1.0560595250633755,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.1642835452407438,
+          "worstEdge": [
+            16270,
+            16417
+          ],
+          "thumbToGuardAxialClearanceMm": -51.69439644952046,
+          "thumbTipCentroidMm": [
+            64.82,
+            -2.7,
+            93.84
+          ]
+        },
+        {
+          "frame": 3,
+          "edgeRatioP95": 1.0560595250633755,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.1642835452407438,
+          "worstEdge": [
+            16270,
+            16417
+          ],
+          "thumbToGuardAxialClearanceMm": -51.69439644952046,
+          "thumbTipCentroidMm": [
+            64.82,
+            -2.7,
+            93.84
+          ]
+        },
+        {
+          "frame": 4,
+          "edgeRatioP95": 1.1919183793547383,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.7875585144686506,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -47.18355048357987,
+          "thumbTipCentroidMm": [
+            71.12,
+            -19.66,
+            89.77
+          ]
+        },
+        {
+          "frame": 5,
+          "edgeRatioP95": 1.1919183793547383,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.7875585144686506,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -47.18355048357987,
+          "thumbTipCentroidMm": [
+            71.12,
+            -19.66,
+            89.77
+          ]
+        },
+        {
+          "frame": 6,
+          "edgeRatioP95": 1.1919183793547383,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.7875585144686506,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -47.18355048357987,
+          "thumbTipCentroidMm": [
+            71.12,
+            -19.66,
+            89.77
+          ]
+        },
+        {
+          "frame": 7,
+          "edgeRatioP95": 1.1919183793547383,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.7875585144686506,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -47.18355048357987,
+          "thumbTipCentroidMm": [
+            71.12,
+            -19.66,
+            89.77
+          ]
+        },
+        {
+          "frame": 8,
+          "edgeRatioP95": 1.231100980853625,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.920841159737995,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -27.11410215272477,
+          "thumbTipCentroidMm": [
+            62.78,
+            -40.81,
+            69.49
+          ]
+        },
+        {
+          "frame": 9,
+          "edgeRatioP95": 1.231100980853625,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.920841159737995,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -27.11410215272477,
+          "thumbTipCentroidMm": [
+            62.78,
+            -40.81,
+            69.49
+          ]
+        },
+        {
+          "frame": 10,
+          "edgeRatioP95": 1.3356982683309069,
+          "edgesAbove2x": 1,
+          "worstRatio": 2.3897529981960837,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -6.360335405870643,
+          "thumbTipCentroidMm": [
+            85.81,
+            -53.21,
+            49.34
+          ]
+        },
+        {
+          "frame": 11,
+          "edgeRatioP95": 1.3356982683309069,
+          "edgesAbove2x": 1,
+          "worstRatio": 2.3897529981960837,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -6.360335405870643,
+          "thumbTipCentroidMm": [
+            85.81,
+            -53.21,
+            49.34
+          ]
+        },
+        {
+          "frame": 12,
+          "edgeRatioP95": 1.4148521115068882,
+          "edgesAbove2x": 1,
+          "worstRatio": 2.6951224421249216,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 50.21934233521587,
+          "thumbTipCentroidMm": [
+            79.55,
+            -33.43,
+            -4.62
+          ]
+        },
+        {
+          "frame": 13,
+          "edgeRatioP95": 1.414852109157855,
+          "edgesAbove2x": 1,
+          "worstRatio": 2.6951224235638005,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 50.21933991430503,
+          "thumbTipCentroidMm": [
+            79.55,
+            -33.43,
+            -4.62
+          ]
+        },
+        {
+          "frame": 14,
+          "edgeRatioP95": 1.4028629489398938,
+          "edgesAbove2x": 1,
+          "worstRatio": 2.6359068837534765,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 42.64810310734065,
+          "thumbTipCentroidMm": [
+            78.24,
+            -40.53,
+            2.47
+          ]
+        },
+        {
+          "frame": 15,
+          "edgeRatioP95": 1.3567849097711218,
+          "edgesAbove2x": 1,
+          "worstRatio": 2.4582107827762942,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 20.56055728481963,
+          "thumbTipCentroidMm": [
+            75.66,
+            -51.57,
+            23.6
+          ]
+        },
+        {
+          "frame": 16,
+          "edgeRatioP95": 1.2892217022884074,
+          "edgesAbove2x": 1,
+          "worstRatio": 2.2076105024377486,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -9.27547327097686,
+          "thumbTipCentroidMm": [
+            74.08,
+            -51.97,
+            52.08
+          ]
+        },
+        {
+          "frame": 17,
+          "edgeRatioP95": 1.2359386434436965,
+          "edgesAbove2x": 1,
+          "worstRatio": 2.006245620036303,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -31.405838271252748,
+          "thumbTipCentroidMm": [
+            74.28,
+            -41.53,
+            73.66
+          ]
+        },
+        {
+          "frame": 18,
+          "edgeRatioP95": 1.2235240210834737,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.935530487184905,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -38.867100436132596,
+          "thumbTipCentroidMm": [
+            74.78,
+            -34.64,
+            81.05
+          ]
+        },
+        {
+          "frame": 19,
+          "edgeRatioP95": 1.2235240210834737,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.935530487184905,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -38.867100436132596,
+          "thumbTipCentroidMm": [
+            74.78,
+            -34.64,
+            81.05
+          ]
+        },
+        {
+          "frame": 20,
+          "edgeRatioP95": 1.1864132147462703,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.6610018173848027,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -41.73803401981772,
+          "thumbTipCentroidMm": [
+            69.98,
+            -29.74,
+            83.62
+          ]
+        },
+        {
+          "frame": 21,
+          "edgeRatioP95": 1.1864132147462703,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.6610018173848027,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -41.73803401981772,
+          "thumbTipCentroidMm": [
+            69.98,
+            -29.74,
+            83.62
+          ]
+        },
+        {
+          "frame": 22,
+          "edgeRatioP95": 1.1864132147462703,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.6610018173848027,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -41.73803401981772,
+          "thumbTipCentroidMm": [
+            69.98,
+            -29.74,
+            83.62
+          ]
+        },
+        {
+          "frame": 23,
+          "edgeRatioP95": 1.1864132147462703,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.6610018173848027,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -41.73803401981772,
+          "thumbTipCentroidMm": [
+            69.98,
+            -29.74,
+            83.62
+          ]
+        },
+        {
+          "frame": 24,
+          "edgeRatioP95": 1.108827566719646,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.3291743103669247,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -47.289178633293915,
+          "thumbTipCentroidMm": [
+            66.7,
+            -17.98,
+            89.41
+          ]
+        },
+        {
+          "frame": 25,
+          "edgeRatioP95": 1.108827566719646,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.3291743103669247,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -47.289178633293915,
+          "thumbTipCentroidMm": [
+            66.7,
+            -17.98,
+            89.41
+          ]
+        },
+        {
+          "frame": 26,
+          "edgeRatioP95": 1.108827566719646,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.3291743103669247,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -47.289178633293915,
+          "thumbTipCentroidMm": [
+            66.7,
+            -17.98,
+            89.41
+          ]
+        },
+        {
+          "frame": 27,
+          "edgeRatioP95": 1.108827566719646,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.3291743103669247,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -47.289178633293915,
+          "thumbTipCentroidMm": [
+            66.7,
+            -17.98,
+            89.41
+          ]
+        },
+        {
+          "frame": 28,
+          "edgeRatioP95": 1.0629353540086477,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.1926029275254415,
+          "worstEdge": [
+            16270,
+            16417
+          ],
+          "thumbToGuardAxialClearanceMm": -50.82820121237532,
+          "thumbTipCentroidMm": [
+            65.09,
+            -6.67,
+            92.96
+          ]
+        },
+        {
+          "frame": 29,
+          "edgeRatioP95": 1.0629353540086477,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.1926029275254415,
+          "worstEdge": [
+            16270,
+            16417
+          ],
+          "thumbToGuardAxialClearanceMm": -50.82820121237532,
+          "thumbTipCentroidMm": [
+            65.09,
+            -6.67,
+            92.96
+          ]
+        },
+        {
+          "frame": 30,
+          "edgeRatioP95": 1.0560595250633755,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.1642835452407438,
+          "worstEdge": [
+            16270,
+            16417
+          ],
+          "thumbToGuardAxialClearanceMm": -51.69439644952046,
+          "thumbTipCentroidMm": [
+            64.82,
+            -2.7,
+            93.84
+          ]
+        }
+      ]
+    },
+    "firstGrip": {
+      "contact": {
+        "frame": 12,
+        "edgeRatioP95": 3.2955751195692535,
+        "edgesAbove2x": 85,
+        "worstRatio": 6.364561639638562,
+        "worstEdge": [
+          19005,
+          22438
+        ],
+        "thumbToGuardAxialClearanceMm": -41.69630616672792,
+        "thumbTipCentroidMm": [
+          30.65,
+          -12.57,
+          77.89
+        ]
+      },
+      "maxP95AcrossClip": 3.2955751195692535,
+      "frames": [
+        {
+          "frame": 0,
+          "edgeRatioP95": 1.1714480173703483,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.7392069892854414,
+          "worstEdge": [
+            12088,
+            16133
+          ],
+          "thumbToGuardAxialClearanceMm": -52.337798314196085,
+          "thumbTipCentroidMm": [
+            81.77,
+            -15.57,
+            94.66
+          ]
+        },
+        {
+          "frame": 1,
+          "edgeRatioP95": 1.1634154182530303,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.7198103175591972,
+          "worstEdge": [
+            12088,
+            16133
+          ],
+          "thumbToGuardAxialClearanceMm": -52.77758604578765,
+          "thumbTipCentroidMm": [
+            80.29,
+            -15.21,
+            95.04
+          ]
+        },
+        {
+          "frame": 2,
+          "edgeRatioP95": 1.1498831393894744,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.6674827479658962,
+          "worstEdge": [
+            12088,
+            16133
+          ],
+          "thumbToGuardAxialClearanceMm": -53.7983555631131,
+          "thumbTipCentroidMm": [
+            76.32,
+            -14.21,
+            95.93
+          ]
+        },
+        {
+          "frame": 3,
+          "edgeRatioP95": 1.1346389907474594,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.557974479402309,
+          "worstEdge": [
+            9216,
+            9226
+          ],
+          "thumbToGuardAxialClearanceMm": -55.20816063578473,
+          "thumbTipCentroidMm": [
+            67.73,
+            -11.83,
+            97.11
+          ]
+        },
+        {
+          "frame": 4,
+          "edgeRatioP95": 1.222618216945713,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.804881681105345,
+          "worstEdge": [
+            1285,
+            20380
+          ],
+          "thumbToGuardAxialClearanceMm": -45.814557514043564,
+          "thumbTipCentroidMm": [
+            47.91,
+            -20.12,
+            87.49
+          ]
+        },
+        {
+          "frame": 5,
+          "edgeRatioP95": 1.305177744267685,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.9731516969712812,
+          "worstEdge": [
+            1285,
+            20380
+          ],
+          "thumbToGuardAxialClearanceMm": -44.88445278540225,
+          "thumbTipCentroidMm": [
+            39.01,
+            -15.88,
+            86.43
+          ]
+        },
+        {
+          "frame": 6,
+          "edgeRatioP95": 1.3672313080820795,
+          "edgesAbove2x": 2,
+          "worstRatio": 2.1132760711825376,
+          "worstEdge": [
+            1285,
+            20380
+          ],
+          "thumbToGuardAxialClearanceMm": -43.420715762326104,
+          "thumbTipCentroidMm": [
+            32.6,
+            -12.45,
+            84.9
+          ]
+        },
+        {
+          "frame": 7,
+          "edgeRatioP95": 1.381319311991864,
+          "edgesAbove2x": 2,
+          "worstRatio": 2.1707792150692558,
+          "worstEdge": [
+            1285,
+            20380
+          ],
+          "thumbToGuardAxialClearanceMm": -42.67095110989958,
+          "thumbTipCentroidMm": [
+            30.16,
+            -11.04,
+            84.12
+          ]
+        },
+        {
+          "frame": 8,
+          "edgeRatioP95": 1.598427363901356,
+          "edgesAbove2x": 8,
+          "worstRatio": 2.483397209827351,
+          "worstEdge": [
+            9927,
+            15771
+          ],
+          "thumbToGuardAxialClearanceMm": -41.80456632489333,
+          "thumbTipCentroidMm": [
+            29.63,
+            -12.61,
+            82.92
+          ]
+        },
+        {
+          "frame": 9,
+          "edgeRatioP95": 1.598427363901356,
+          "edgesAbove2x": 8,
+          "worstRatio": 2.483397209827351,
+          "worstEdge": [
+            9927,
+            15771
+          ],
+          "thumbToGuardAxialClearanceMm": -41.80456632489333,
+          "thumbTipCentroidMm": [
+            29.63,
+            -12.61,
+            82.92
+          ]
+        },
+        {
+          "frame": 10,
+          "edgeRatioP95": 2.3461403938938195,
+          "edgesAbove2x": 50,
+          "worstRatio": 4.348889031574975,
+          "worstEdge": [
+            9927,
+            15771
+          ],
+          "thumbToGuardAxialClearanceMm": -41.69630671047614,
+          "thumbTipCentroidMm": [
+            31.04,
+            -13.55,
+            81.62
+          ]
+        },
+        {
+          "frame": 11,
+          "edgeRatioP95": 2.3461403938938195,
+          "edgesAbove2x": 50,
+          "worstRatio": 4.348889031574975,
+          "worstEdge": [
+            9927,
+            15771
+          ],
+          "thumbToGuardAxialClearanceMm": -41.69630671047614,
+          "thumbTipCentroidMm": [
+            31.04,
+            -13.55,
+            81.62
+          ]
+        },
+        {
+          "frame": 12,
+          "edgeRatioP95": 3.2955751195692535,
+          "edgesAbove2x": 85,
+          "worstRatio": 6.364561639638562,
+          "worstEdge": [
+            19005,
+            22438
+          ],
+          "thumbToGuardAxialClearanceMm": -41.69630616672792,
+          "thumbTipCentroidMm": [
+            30.65,
+            -12.57,
+            77.89
+          ]
+        },
+        {
+          "frame": 13,
+          "edgeRatioP95": 3.2955750763173928,
+          "edgesAbove2x": 85,
+          "worstRatio": 6.364561519653922,
+          "worstEdge": [
+            19005,
+            22438
+          ],
+          "thumbToGuardAxialClearanceMm": -41.696306166727986,
+          "thumbTipCentroidMm": [
+            30.65,
+            -12.57,
+            77.89
+          ]
+        },
+        {
+          "frame": 14,
+          "edgeRatioP95": 3.156888939233494,
+          "edgesAbove2x": 82,
+          "worstRatio": 5.995099152767209,
+          "worstEdge": [
+            19005,
+            22438
+          ],
+          "thumbToGuardAxialClearanceMm": -41.69630580113101,
+          "thumbTipCentroidMm": [
+            30.56,
+            -13.0,
+            78.41
+          ]
+        },
+        {
+          "frame": 15,
+          "edgeRatioP95": 2.7497808683065275,
+          "edgesAbove2x": 70,
+          "worstRatio": 4.982825173507917,
+          "worstEdge": [
+            19005,
+            22438
+          ],
+          "thumbToGuardAxialClearanceMm": -41.69630580113077,
+          "thumbTipCentroidMm": [
+            30.41,
+            -13.6,
+            79.9
+          ]
+        },
+        {
+          "frame": 16,
+          "edgeRatioP95": 2.149762420882181,
+          "edgesAbove2x": 36,
+          "worstRatio": 3.8019972465540266,
+          "worstEdge": [
+            9927,
+            15771
+          ],
+          "thumbToGuardAxialClearanceMm": -41.696305801130805,
+          "thumbTipCentroidMm": [
+            30.32,
+            -13.45,
+            81.8
+          ]
+        },
+        {
+          "frame": 17,
+          "edgeRatioP95": 1.6714891330237938,
+          "edgesAbove2x": 18,
+          "worstRatio": 2.783284688140901,
+          "worstEdge": [
+            9927,
+            15771
+          ],
+          "thumbToGuardAxialClearanceMm": -41.984961313925126,
+          "thumbTipCentroidMm": [
+            30.36,
+            -12.61,
+            83.18
+          ]
+        },
+        {
+          "frame": 18,
+          "edgeRatioP95": 1.5479834931781047,
+          "edgesAbove2x": 8,
+          "worstRatio": 2.4881014226423264,
+          "worstEdge": [
+            19005,
+            22438
+          ],
+          "thumbToGuardAxialClearanceMm": -42.3010060558125,
+          "thumbTipCentroidMm": [
+            30.4,
+            -12.1,
+            83.63
+          ]
+        },
+        {
+          "frame": 19,
+          "edgeRatioP95": 1.5479834931781047,
+          "edgesAbove2x": 8,
+          "worstRatio": 2.4881014226423264,
+          "worstEdge": [
+            19005,
+            22438
+          ],
+          "thumbToGuardAxialClearanceMm": -42.3010060558125,
+          "thumbTipCentroidMm": [
+            30.4,
+            -12.1,
+            83.63
+          ]
+        },
+        {
+          "frame": 20,
+          "edgeRatioP95": 1.413558282255322,
+          "edgesAbove2x": 2,
+          "worstRatio": 2.2014015444699555,
+          "worstEdge": [
+            9927,
+            15771
+          ],
+          "thumbToGuardAxialClearanceMm": -45.175468099831804,
+          "thumbTipCentroidMm": [
+            32.86,
+            -10.34,
+            86.59
+          ]
+        },
+        {
+          "frame": 21,
+          "edgeRatioP95": 1.3843211277654557,
+          "edgesAbove2x": 1,
+          "worstRatio": 2.15408015144416,
+          "worstEdge": [
+            9927,
+            15771
+          ],
+          "thumbToGuardAxialClearanceMm": -45.737734913384045,
+          "thumbTipCentroidMm": [
+            34.73,
+            -11.33,
+            87.16
+          ]
+        },
+        {
+          "frame": 22,
+          "edgeRatioP95": 1.3467960056791854,
+          "edgesAbove2x": 1,
+          "worstRatio": 2.0826622564823776,
+          "worstEdge": [
+            9927,
+            15771
+          ],
+          "thumbToGuardAxialClearanceMm": -46.488974674638186,
+          "thumbTipCentroidMm": [
+            37.62,
+            -12.82,
+            87.94
+          ]
+        },
+        {
+          "frame": 23,
+          "edgeRatioP95": 1.3107834287739655,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.9935915072737358,
+          "worstEdge": [
+            9927,
+            15771
+          ],
+          "thumbToGuardAxialClearanceMm": -47.25479611183094,
+          "thumbTipCentroidMm": [
+            41.34,
+            -14.64,
+            88.74
+          ]
+        },
+        {
+          "frame": 24,
+          "edgeRatioP95": 1.1300337473385722,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.2554438342352805,
+          "worstEdge": [
+            7920,
+            23165
+          ],
+          "thumbToGuardAxialClearanceMm": -51.468564942023136,
+          "thumbTipCentroidMm": [
+            49.02,
+            -12.46,
+            93.17
+          ]
+        },
+        {
+          "frame": 25,
+          "edgeRatioP95": 1.1093024347255418,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.283947283046466,
+          "worstEdge": [
+            12088,
+            16133
+          ],
+          "thumbToGuardAxialClearanceMm": -51.81384246046741,
+          "thumbTipCentroidMm": [
+            53.91,
+            -14.37,
+            93.58
+          ]
+        },
+        {
+          "frame": 26,
+          "edgeRatioP95": 1.1057765183483217,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.3381623531110842,
+          "worstEdge": [
+            12088,
+            16133
+          ],
+          "thumbToGuardAxialClearanceMm": -51.80001203404201,
+          "thumbTipCentroidMm": [
+            58.97,
+            -16.21,
+            93.67
+          ]
+        },
+        {
+          "frame": 27,
+          "edgeRatioP95": 1.1206526801031358,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.4166758494858485,
+          "worstEdge": [
+            12088,
+            16133
+          ],
+          "thumbToGuardAxialClearanceMm": -51.172924938659236,
+          "thumbTipCentroidMm": [
+            65.93,
+            -18.53,
+            93.22
+          ]
+        },
+        {
+          "frame": 28,
+          "edgeRatioP95": 1.1377538690215852,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.610429775605456,
+          "worstEdge": [
+            12088,
+            16133
+          ],
+          "thumbToGuardAxialClearanceMm": -52.986256031443915,
+          "thumbTipCentroidMm": [
+            75.03,
+            -15.76,
+            95.13
+          ]
+        },
+        {
+          "frame": 29,
+          "edgeRatioP95": 1.1488367677426268,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.6647869905139467,
+          "worstEdge": [
+            12088,
+            16133
+          ],
+          "thumbToGuardAxialClearanceMm": -51.93227081611806,
+          "thumbTipCentroidMm": [
+            79.16,
+            -16.83,
+            94.22
+          ]
+        },
+        {
+          "frame": 30,
+          "edgeRatioP95": 1.1714480173703483,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.7392069892854414,
+          "worstEdge": [
+            12088,
+            16133
+          ],
+          "thumbToGuardAxialClearanceMm": -52.337798314196085,
+          "thumbTipCentroidMm": [
+            81.77,
+            -15.57,
+            94.66
+          ]
+        }
+      ]
+    },
+    "wrap": {
+      "contact": {
+        "frame": 12,
+        "edgeRatioP95": 2.0068128653994433,
+        "edgesAbove2x": 33,
+        "worstRatio": 3.9854926801034454,
+        "worstEdge": [
+          2752,
+          17454
+        ],
+        "thumbToGuardAxialClearanceMm": 5.357765799753828,
+        "thumbTipCentroidMm": [
+          28.41,
+          -14.34,
+          33.21
+        ]
+      },
+      "maxP95AcrossClip": 2.0068128653994433,
+      "frames": [
+        {
+          "frame": 0,
+          "edgeRatioP95": 1.090188887471,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.3975220527594252,
+          "worstEdge": [
+            17422,
+            18207
+          ],
+          "thumbToGuardAxialClearanceMm": -52.337798314196085,
+          "thumbTipCentroidMm": [
+            83.01,
+            -16.54,
+            94.82
+          ]
+        },
+        {
+          "frame": 1,
+          "edgeRatioP95": 1.09038176434133,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.3553756110944164,
+          "worstEdge": [
+            17422,
+            18207
+          ],
+          "thumbToGuardAxialClearanceMm": -51.60505690999697,
+          "thumbTipCentroidMm": [
+            81.47,
+            -17.36,
+            93.98
+          ]
+        },
+        {
+          "frame": 2,
+          "edgeRatioP95": 1.0878623524258637,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.2997173190462457,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -49.3162706759966,
+          "thumbTipCentroidMm": [
+            77.09,
+            -19.39,
+            91.47
+          ]
+        },
+        {
+          "frame": 3,
+          "edgeRatioP95": 1.1030661788647107,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.2986616721634818,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -42.64452809708872,
+          "thumbTipCentroidMm": [
+            66.69,
+            -22.57,
+            84.67
+          ]
+        },
+        {
+          "frame": 4,
+          "edgeRatioP95": 1.3029177538204968,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.9062472211112316,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -19.875225650400914,
+          "thumbTipCentroidMm": [
+            43.5,
+            -27.81,
+            61.23
+          ]
+        },
+        {
+          "frame": 5,
+          "edgeRatioP95": 1.3477389124681736,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8904820281061239,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -7.102148395255341,
+          "thumbTipCentroidMm": [
+            34.44,
+            -22.44,
+            48.19
+          ]
+        },
+        {
+          "frame": 6,
+          "edgeRatioP95": 1.416553237564962,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8757528538879698,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 1.7654920298363734,
+          "thumbTipCentroidMm": [
+            29.69,
+            -16.84,
+            37.53
+          ]
+        },
+        {
+          "frame": 7,
+          "edgeRatioP95": 1.4294345673087072,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8692873067505695,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.3577662985115495,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 8,
+          "edgeRatioP95": 1.3680712137540276,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.9381376127131655,
+          "worstEdge": [
+            2752,
+            17454
+          ],
+          "thumbToGuardAxialClearanceMm": 5.3577566661921665,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 9,
+          "edgeRatioP95": 1.3680712137540276,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.9381376127131655,
+          "worstEdge": [
+            2752,
+            17454
+          ],
+          "thumbToGuardAxialClearanceMm": 5.3577566661921665,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 10,
+          "edgeRatioP95": 1.6622204602347492,
+          "edgesAbove2x": 9,
+          "worstRatio": 3.019889773111607,
+          "worstEdge": [
+            2752,
+            17454
+          ],
+          "thumbToGuardAxialClearanceMm": 5.357766005865905,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 11,
+          "edgeRatioP95": 1.6622204602347492,
+          "edgesAbove2x": 9,
+          "worstRatio": 3.019889773111607,
+          "worstEdge": [
+            2752,
+            17454
+          ],
+          "thumbToGuardAxialClearanceMm": 5.357766005865905,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 12,
+          "edgeRatioP95": 2.0068128653994433,
+          "edgesAbove2x": 33,
+          "worstRatio": 3.9854926801034454,
+          "worstEdge": [
+            2752,
+            17454
+          ],
+          "thumbToGuardAxialClearanceMm": 5.357765799753828,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 13,
+          "edgeRatioP95": 2.006812832941453,
+          "edgesAbove2x": 33,
+          "worstRatio": 3.985492626326026,
+          "worstEdge": [
+            2752,
+            17454
+          ],
+          "thumbToGuardAxialClearanceMm": 5.357765799753793,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 14,
+          "edgeRatioP95": 1.9129002339864691,
+          "edgesAbove2x": 26,
+          "worstRatio": 3.8179864968993305,
+          "worstEdge": [
+            2752,
+            17454
+          ],
+          "thumbToGuardAxialClearanceMm": 5.35776654373452,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 15,
+          "edgeRatioP95": 1.7442601226294325,
+          "edgesAbove2x": 17,
+          "worstRatio": 3.343348906616555,
+          "worstEdge": [
+            2752,
+            17454
+          ],
+          "thumbToGuardAxialClearanceMm": 5.357766543734634,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 16,
+          "edgeRatioP95": 1.5720764073231397,
+          "edgesAbove2x": 3,
+          "worstRatio": 2.7030750719714143,
+          "worstEdge": [
+            2752,
+            17454
+          ],
+          "thumbToGuardAxialClearanceMm": 5.357766543734485,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 17,
+          "edgeRatioP95": 1.4611471929278232,
+          "edgesAbove2x": 1,
+          "worstRatio": 2.21339603302986,
+          "worstEdge": [
+            2752,
+            17454
+          ],
+          "thumbToGuardAxialClearanceMm": 5.357766543734662,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 18,
+          "edgeRatioP95": 1.4470761087146093,
+          "edgesAbove2x": 1,
+          "worstRatio": 2.0586735152842146,
+          "worstEdge": [
+            2752,
+            17454
+          ],
+          "thumbToGuardAxialClearanceMm": 5.3577665437345985,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 19,
+          "edgeRatioP95": 1.4470761087146093,
+          "edgesAbove2x": 1,
+          "worstRatio": 2.0586735152842146,
+          "worstEdge": [
+            2752,
+            17454
+          ],
+          "thumbToGuardAxialClearanceMm": 5.3577665437345985,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 20,
+          "edgeRatioP95": 1.372134067060366,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.961023218336874,
+          "worstEdge": [
+            2752,
+            17454
+          ],
+          "thumbToGuardAxialClearanceMm": 1.8022403903160367,
+          "thumbTipCentroidMm": [
+            29.67,
+            -15.7,
+            37.53
+          ]
+        },
+        {
+          "frame": 21,
+          "edgeRatioP95": 1.3577531470811959,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.9253863470024926,
+          "worstEdge": [
+            2752,
+            17454
+          ],
+          "thumbToGuardAxialClearanceMm": -0.8492432851220144,
+          "thumbTipCentroidMm": [
+            30.85,
+            -17.44,
+            40.8
+          ]
+        },
+        {
+          "frame": 22,
+          "edgeRatioP95": 1.3354717359051085,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8681775841739356,
+          "worstEdge": [
+            2752,
+            17454
+          ],
+          "thumbToGuardAxialClearanceMm": -4.787035184646186,
+          "thumbTipCentroidMm": [
+            33.02,
+            -19.9,
+            45.7
+          ]
+        },
+        {
+          "frame": 23,
+          "edgeRatioP95": 1.316853959135369,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.7906295003639505,
+          "worstEdge": [
+            2752,
+            17454
+          ],
+          "thumbToGuardAxialClearanceMm": -10.078224664883962,
+          "thumbTipCentroidMm": [
+            36.32,
+            -22.64,
+            51.71
+          ]
+        },
+        {
+          "frame": 24,
+          "edgeRatioP95": 1.210870385894849,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.5258308755797716,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -21.309645553992908,
+          "thumbTipCentroidMm": [
+            43.91,
+            -24.45,
+            62.87
+          ]
+        },
+        {
+          "frame": 25,
+          "edgeRatioP95": 1.1825923363496567,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.5309298739928152,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -27.650438796398504,
+          "thumbTipCentroidMm": [
+            49.77,
+            -25.87,
+            69.37
+          ]
+        },
+        {
+          "frame": 26,
+          "edgeRatioP95": 1.1492615919416993,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.5353209399055987,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -33.28021113938689,
+          "thumbTipCentroidMm": [
+            56.09,
+            -26.47,
+            75.36
+          ]
+        },
+        {
+          "frame": 27,
+          "edgeRatioP95": 1.1316735726349587,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.540484834429381,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -40.35017465219569,
+          "thumbTipCentroidMm": [
+            64.85,
+            -25.94,
+            82.42
+          ]
+        },
+        {
+          "frame": 28,
+          "edgeRatioP95": 1.0943403256192972,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.3590258857629427,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -48.27624817001282,
+          "thumbTipCentroidMm": [
+            75.63,
+            -20.79,
+            90.38
+          ]
+        },
+        {
+          "frame": 29,
+          "edgeRatioP95": 1.0958301373235002,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.3608245182140433,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -50.769275689076466,
+          "thumbTipCentroidMm": [
+            80.23,
+            -18.82,
+            93.08
+          ]
+        },
+        {
+          "frame": 30,
+          "edgeRatioP95": 1.090188887471,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.3975220527594252,
+          "worstEdge": [
+            17422,
+            18207
+          ],
+          "thumbToGuardAxialClearanceMm": -52.337798314196085,
+          "thumbTipCentroidMm": [
+            83.01,
+            -16.54,
+            94.82
+          ]
+        }
+      ]
+    },
+    "selected": {
+      "contact": {
+        "frame": 12,
+        "edgeRatioP95": 1.492632699375682,
+        "edgesAbove2x": 0,
+        "worstRatio": 1.8692872634539324,
+        "worstEdge": [
+          11747,
+          16502
+        ],
+        "thumbToGuardAxialClearanceMm": 5.357765799753828,
+        "thumbTipCentroidMm": [
+          28.41,
+          -14.34,
+          33.21
+        ]
+      },
+      "maxP95AcrossClip": 1.492632699375682,
+      "frames": [
+        {
+          "frame": 0,
+          "edgeRatioP95": 1.0825225133338752,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.3013799610978476,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -52.337798314196085,
+          "thumbTipCentroidMm": [
+            83.01,
+            -16.54,
+            94.82
+          ]
+        },
+        {
+          "frame": 1,
+          "edgeRatioP95": 1.0789855371560562,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.3008111873474821,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -51.60505690999697,
+          "thumbTipCentroidMm": [
+            81.47,
+            -17.36,
+            93.98
+          ]
+        },
+        {
+          "frame": 2,
+          "edgeRatioP95": 1.0781002626576799,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.2997173190462457,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -49.3162706759966,
+          "thumbTipCentroidMm": [
+            77.09,
+            -19.39,
+            91.47
+          ]
+        },
+        {
+          "frame": 3,
+          "edgeRatioP95": 1.0892252650554513,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.2986616721634818,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -42.64452809708872,
+          "thumbTipCentroidMm": [
+            66.69,
+            -22.57,
+            84.67
+          ]
+        },
+        {
+          "frame": 4,
+          "edgeRatioP95": 1.2286286069800125,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.9062472211112316,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -19.875225650400914,
+          "thumbTipCentroidMm": [
+            43.5,
+            -27.81,
+            61.23
+          ]
+        },
+        {
+          "frame": 5,
+          "edgeRatioP95": 1.261733611923204,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8904820281061239,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -7.102148395255341,
+          "thumbTipCentroidMm": [
+            34.44,
+            -22.44,
+            48.19
+          ]
+        },
+        {
+          "frame": 6,
+          "edgeRatioP95": 1.290813822540416,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8757528538879698,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 1.7654920298363734,
+          "thumbTipCentroidMm": [
+            29.69,
+            -16.84,
+            37.53
+          ]
+        },
+        {
+          "frame": 7,
+          "edgeRatioP95": 1.3060854423777595,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8692873067505695,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.3577662985115495,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 8,
+          "edgeRatioP95": 1.258947915892769,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.869287514696941,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.3577566661921665,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 9,
+          "edgeRatioP95": 1.258947915892769,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.869287514696941,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.3577566661921665,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 10,
+          "edgeRatioP95": 1.4197798991303008,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8692873637745153,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.357766005865905,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 11,
+          "edgeRatioP95": 1.4197798991303008,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8692873637745153,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.357766005865905,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 12,
+          "edgeRatioP95": 1.492632699375682,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8692872634539324,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.357765799753828,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 13,
+          "edgeRatioP95": 1.4926326867235569,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8692872634539448,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.357765799753793,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 14,
+          "edgeRatioP95": 1.4724768550533576,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8692873643874153,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.35776654373452,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 15,
+          "edgeRatioP95": 1.4303164483689204,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8692873643874004,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.357766543734634,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 16,
+          "edgeRatioP95": 1.3604826644453232,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.869287364387392,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.357766543734485,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 17,
+          "edgeRatioP95": 1.3083374243838235,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8692873643873886,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.357766543734662,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 18,
+          "edgeRatioP95": 1.3083374243838235,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8692873643873618,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.3577665437345985,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 19,
+          "edgeRatioP95": 1.3083374243838235,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8692873643873618,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.3577665437345985,
+          "thumbTipCentroidMm": [
+            28.41,
+            -14.34,
+            33.21
+          ]
+        },
+        {
+          "frame": 20,
+          "edgeRatioP95": 1.2658701226988918,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.7168291650461855,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 1.8022403903160367,
+          "thumbTipCentroidMm": [
+            29.67,
+            -15.7,
+            37.53
+          ]
+        },
+        {
+          "frame": 21,
+          "edgeRatioP95": 1.2579986945951045,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.721222257567123,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -0.8492432851220144,
+          "thumbTipCentroidMm": [
+            30.85,
+            -17.44,
+            40.8
+          ]
+        },
+        {
+          "frame": 22,
+          "edgeRatioP95": 1.2499280976872165,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.7275224714821635,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -4.787035184646186,
+          "thumbTipCentroidMm": [
+            33.02,
+            -19.9,
+            45.7
+          ]
+        },
+        {
+          "frame": 23,
+          "edgeRatioP95": 1.2320136180768124,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.7348085825722235,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -10.078224664883962,
+          "thumbTipCentroidMm": [
+            36.32,
+            -22.64,
+            51.71
+          ]
+        },
+        {
+          "frame": 24,
+          "edgeRatioP95": 1.1738447081942691,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.5258308755797716,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -21.309645553992908,
+          "thumbTipCentroidMm": [
+            43.91,
+            -24.45,
+            62.87
+          ]
+        },
+        {
+          "frame": 25,
+          "edgeRatioP95": 1.1521438434223021,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.5309298739928152,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -27.650438796398504,
+          "thumbTipCentroidMm": [
+            49.77,
+            -25.87,
+            69.37
+          ]
+        },
+        {
+          "frame": 26,
+          "edgeRatioP95": 1.1289759774040775,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.5353209399055987,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -33.28021113938689,
+          "thumbTipCentroidMm": [
+            56.09,
+            -26.47,
+            75.36
+          ]
+        },
+        {
+          "frame": 27,
+          "edgeRatioP95": 1.1197081001189007,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.540484834429381,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -40.35017465219569,
+          "thumbTipCentroidMm": [
+            64.85,
+            -25.94,
+            82.42
+          ]
+        },
+        {
+          "frame": 28,
+          "edgeRatioP95": 1.089132288504455,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.3590258857629427,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -48.27624817001282,
+          "thumbTipCentroidMm": [
+            75.63,
+            -20.79,
+            90.38
+          ]
+        },
+        {
+          "frame": 29,
+          "edgeRatioP95": 1.0890126796949833,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.3608245182140433,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -50.769275689076466,
+          "thumbTipCentroidMm": [
+            80.23,
+            -18.82,
+            93.08
+          ]
+        },
+        {
+          "frame": 30,
+          "edgeRatioP95": 1.0825225133338752,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.3013799610978476,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -52.337798314196085,
+          "thumbTipCentroidMm": [
+            83.01,
+            -16.54,
+            94.82
+          ]
+        }
+      ]
+    },
+    "selectedWide": {
+      "contact": {
+        "frame": 12,
+        "edgeRatioP95": 1.4812220963898928,
+        "edgesAbove2x": 0,
+        "worstRatio": 1.8319792134114772,
+        "worstEdge": [
+          11747,
+          16502
+        ],
+        "thumbToGuardAxialClearanceMm": 5.512004456405748,
+        "thumbTipCentroidMm": [
+          34.93,
+          -21.13,
+          31.99
+        ]
+      },
+      "maxP95AcrossClip": 1.4812220963898928,
+      "frames": [
+        {
+          "frame": 0,
+          "edgeRatioP95": 1.0825225133338752,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.3013799610978476,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -52.337798314196085,
+          "thumbTipCentroidMm": [
+            83.01,
+            -16.54,
+            94.82
+          ]
+        },
+        {
+          "frame": 1,
+          "edgeRatioP95": 1.0791866254716858,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.30084254639262,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -51.47189126644715,
+          "thumbTipCentroidMm": [
+            81.79,
+            -17.61,
+            93.83
+          ]
+        },
+        {
+          "frame": 2,
+          "edgeRatioP95": 1.0739023889780541,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.2992545806814146,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -48.812225883184844,
+          "thumbTipCentroidMm": [
+            78.29,
+            -20.31,
+            90.93
+          ]
+        },
+        {
+          "frame": 3,
+          "edgeRatioP95": 1.0848813199614988,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.294654561101919,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -41.342316092149694,
+          "thumbTipCentroidMm": [
+            69.76,
+            -24.93,
+            83.42
+          ]
+        },
+        {
+          "frame": 4,
+          "edgeRatioP95": 1.2235290107696324,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8977089579457747,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -17.852387057824522,
+          "thumbTipCentroidMm": [
+            48.21,
+            -31.93,
+            59.23
+          ]
+        },
+        {
+          "frame": 5,
+          "edgeRatioP95": 1.2469241967436255,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8699551343391843,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -5.965806261468622,
+          "thumbTipCentroidMm": [
+            40.42,
+            -28.03,
+            46.27
+          ]
+        },
+        {
+          "frame": 6,
+          "edgeRatioP95": 1.2642419404559733,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.843600995426237,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 2.0961752685631367,
+          "thumbTipCentroidMm": [
+            36.15,
+            -23.34,
+            36.05
+          ]
+        },
+        {
+          "frame": 7,
+          "edgeRatioP95": 1.2764304231467862,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8319792030485356,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.5120071548342935,
+          "thumbTipCentroidMm": [
+            34.93,
+            -21.13,
+            31.99
+          ]
+        },
+        {
+          "frame": 8,
+          "edgeRatioP95": 1.259654633610369,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8319794703248475,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.512004365522344,
+          "thumbTipCentroidMm": [
+            34.93,
+            -21.13,
+            31.99
+          ]
+        },
+        {
+          "frame": 9,
+          "edgeRatioP95": 1.259654633610369,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8319794703248475,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.512004365522344,
+          "thumbTipCentroidMm": [
+            34.93,
+            -21.13,
+            31.99
+          ]
+        },
+        {
+          "frame": 10,
+          "edgeRatioP95": 1.3689293394646482,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8319793316408848,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.512005148536261,
+          "thumbTipCentroidMm": [
+            34.93,
+            -21.13,
+            31.99
+          ]
+        },
+        {
+          "frame": 11,
+          "edgeRatioP95": 1.3689293394646482,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8319793316408848,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.512005148536261,
+          "thumbTipCentroidMm": [
+            34.93,
+            -21.13,
+            31.99
+          ]
+        },
+        {
+          "frame": 12,
+          "edgeRatioP95": 1.4812220963898928,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8319792134114772,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.512004456405748,
+          "thumbTipCentroidMm": [
+            34.93,
+            -21.13,
+            31.99
+          ]
+        },
+        {
+          "frame": 13,
+          "edgeRatioP95": 1.4812220956297022,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8319792134114903,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.512004456405748,
+          "thumbTipCentroidMm": [
+            34.93,
+            -21.13,
+            31.99
+          ]
+        },
+        {
+          "frame": 14,
+          "edgeRatioP95": 1.4663371910238325,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8319793316408994,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.5120057764669355,
+          "thumbTipCentroidMm": [
+            34.93,
+            -21.13,
+            31.99
+          ]
+        },
+        {
+          "frame": 15,
+          "edgeRatioP95": 1.4077414442614928,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8319793316408848,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.512005776467035,
+          "thumbTipCentroidMm": [
+            34.93,
+            -21.13,
+            31.99
+          ]
+        },
+        {
+          "frame": 16,
+          "edgeRatioP95": 1.3312480051159175,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8319793316408988,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.5120057764670065,
+          "thumbTipCentroidMm": [
+            34.93,
+            -21.13,
+            31.99
+          ]
+        },
+        {
+          "frame": 17,
+          "edgeRatioP95": 1.2692133890564004,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8319793316408834,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.512005776467049,
+          "thumbTipCentroidMm": [
+            34.93,
+            -21.13,
+            31.99
+          ]
+        },
+        {
+          "frame": 18,
+          "edgeRatioP95": 1.2670298330407566,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8319793316408997,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.512005776466999,
+          "thumbTipCentroidMm": [
+            34.93,
+            -21.13,
+            31.99
+          ]
+        },
+        {
+          "frame": 19,
+          "edgeRatioP95": 1.2670298330407566,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.8319793316408997,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 5.512005776466999,
+          "thumbTipCentroidMm": [
+            34.93,
+            -21.13,
+            31.99
+          ]
+        },
+        {
+          "frame": 20,
+          "edgeRatioP95": 1.2429148787681294,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.6792975289759016,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": 1.820530712405116,
+          "thumbTipCentroidMm": [
+            36.42,
+            -22.51,
+            36.32
+          ]
+        },
+        {
+          "frame": 21,
+          "edgeRatioP95": 1.236183498620152,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.6874342076972901,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -0.6938725882761787,
+          "thumbTipCentroidMm": [
+            37.53,
+            -24.01,
+            39.4
+          ]
+        },
+        {
+          "frame": 22,
+          "edgeRatioP95": 1.2300585219087716,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.6991212565015195,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -4.367250733168262,
+          "thumbTipCentroidMm": [
+            39.51,
+            -26.07,
+            44.06
+          ]
+        },
+        {
+          "frame": 23,
+          "edgeRatioP95": 1.2178786433670277,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.7126676383420931,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -8.728336868937575,
+          "thumbTipCentroidMm": [
+            42.46,
+            -28.25,
+            49.86
+          ]
+        },
+        {
+          "frame": 24,
+          "edgeRatioP95": 1.1522713543177512,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.508709465805294,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -19.45996697596152,
+          "thumbTipCentroidMm": [
+            49.67,
+            -29.35,
+            61.01
+          ]
+        },
+        {
+          "frame": 25,
+          "edgeRatioP95": 1.1430805839214366,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.5195112587347084,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -25.980229515565483,
+          "thumbTipCentroidMm": [
+            54.71,
+            -29.94,
+            67.55
+          ]
+        },
+        {
+          "frame": 26,
+          "edgeRatioP95": 1.1333655675490215,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.5287027589119409,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -31.89079870363254,
+          "thumbTipCentroidMm": [
+            60.06,
+            -29.67,
+            73.72
+          ]
+        },
+        {
+          "frame": 27,
+          "edgeRatioP95": 1.1227788431008325,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.5385331442718155,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -39.10963618002246,
+          "thumbTipCentroidMm": [
+            67.37,
+            -27.94,
+            81.26
+          ]
+        },
+        {
+          "frame": 28,
+          "edgeRatioP95": 1.0857709619534934,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.3586259940559968,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -47.729515286477394,
+          "thumbTipCentroidMm": [
+            76.88,
+            -21.76,
+            89.81
+          ]
+        },
+        {
+          "frame": 29,
+          "edgeRatioP95": 1.0907907343321122,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.3608947537971803,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -50.623966564033836,
+          "thumbTipCentroidMm": [
+            80.57,
+            -19.09,
+            92.92
+          ]
+        },
+        {
+          "frame": 30,
+          "edgeRatioP95": 1.0825225133338752,
+          "edgesAbove2x": 0,
+          "worstRatio": 1.3013799610978476,
+          "worstEdge": [
+            11747,
+            16502
+          ],
+          "thumbToGuardAxialClearanceMm": -52.337798314196085,
+          "thumbTipCentroidMm": [
+            83.01,
+            -16.54,
+            94.82
+          ]
+        }
+      ]
+    }
+  }
+}

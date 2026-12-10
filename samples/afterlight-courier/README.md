@@ -1,0 +1,32 @@
+# 은발 전령의 무기 교체와 첫 베기
+
+아래 GIF는 베기 도중 검과 방패를 바꾸는 4초 장면이다. 왼쪽은 캐릭터 전신, 오른쪽은 같은 프레임의 손이다. 기존 검과 방패에서 새 한손검, 넓은 손잡이, 맨손을 거쳐 원래 장비로 돌아온다.
+
+![베는 도중 장비를 교체하는 은발 전령의 전신과 오른손](preview/weapon-swap.gif)
+
+검은 오른손, 방패는 왼쪽 아래팔에 붙는다. 검을 바꿔도 베기 시간과 손목 자세를 유지한다. 손잡이 폭이 달라지면 열다섯 마디가 그 폭에 맞는 자세를 취한다. 화면에서 무장을 해제한 31개 시점 모두 기본 손가락 자세와 일치했다. [투시 비교](preview/grip-transparent-065.png) · [손잡이 폭 비교](preview/grip-profiles.png) · [브라우저 검수 기록](qa/viewer-validation.json)
+
+타격 순간 엄지 주변 모서리 621개 중 기본 길이의 두 배를 넘는 모서리는 최종 후보에서 0개였다. 더 짧은 모서리까지 포함한 2,080개에서는 1개가 남았다. 검지 표면이 손잡이 안으로 들어간 최대 깊이는 기본 폭에서 7.8mm, 넓은 폭에서 12.6mm였다. 검증 범위는 한손검과 아래팔 방패다. [손가락별 실측](qa/grip-validation.json) · [피부 늘어짐](qa/thumb-shape-validation.json) · [손 표면 추가 검사](qa/skin-smooth-surface-audit.json)
+
+## 동작별 비교
+
+| 동작 | 화면 | 측정 |
+|---|---|---|
+| 첫 베기의 타격과 회수 | [첫 베기 GIF](preview/first-slash.gif) | [명중·빗나감 검사](qa/first-slash.json) |
+| 대기에서 베기로 전환 | [동작 전환 GIF](preview/transition.gif) | [프레임별 비교](qa/transition.json) |
+| 달리기와 구르기 | [달리기 GIF](preview/run.gif) · [구르기 GIF](preview/roll.gif) | [발 접지](qa/run-contact.json) · [리타깃 비교](qa/retarget-comparison.json) |
+| 손목 가중치 | [시험 소매 비교](preview/wrist-comparison.png) | [가중치 측정](qa/wrist-comparison.json) |
+
+## 같은 GLB 만들기
+
+모델은 기존 AFTERLIGHT 작업본의 `v2-motion/final/courier-dot-motion.glb`를 사용한다. 그 작업본의 매니페스트에는 GPT 원화, Hunyuan3D 모델, LIVE CARGO 모션, Quaternius 리그 레퍼런스가 기록돼 있다. LIVE CARGO 원본 모션의 재배포 권리는 미확인 상태다. 이 저장소에는 새 손가락 자세와 가중치 보정값, 렌더 결과, 검수 기록을 담았다.
+
+NumPy와 SciPy를 설치한 Python 환경에서 저장소 루트를 기준으로 실행한다. 첫 줄의 경로를 자기 PC의 원본 GLB로 바꾼다.
+
+```powershell
+$courier = 'C:/00.SVN/Multi/web/assets/afterlight-character-3d/v2-motion/final/courier-dot-motion.glb'
+python skills/asset-3d-pipeline/scripts/bake-motion-transition.py $courier skills/asset-3d-pipeline/references/afterlight-hit-review/follow-through.json out/rig-action-silver/impact-review/follow-through.glb
+python skills/asset-3d-pipeline/references/afterlight-weapon-grip/prepare.py out/rig-action-silver
+```
+
+최종 파일은 `out/rig-action-silver/hand-bones/finger-grip.glb`다. 새 폴더에서 재생성한 결과가 검수한 GLB와 바이트 단위로 일치했다. 브라우저에서 직접 교체하려면 첫 베기 검수 화면의 Three.js 파일도 준비한다. [재생성 해시](qa/rebuild.json) · [검수 화면 준비](../../skills/asset-3d-pipeline/references/afterlight-hit-review/README.md) · [장착 코드와 손잡이 설정](../../skills/asset-3d-pipeline/references/afterlight-weapon-grip/README.md)

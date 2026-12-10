@@ -1,0 +1,903 @@
+{
+  "status": "verified",
+  "url": "http://localhost:4196/hand-bones/viewer.html?candidate=finger-grip.glb",
+  "candidateFile": "finger-grip.glb",
+  "browser": "158.0.8127.89",
+  "files": {
+    "source": "ca8985d95d18c93154881896a5e9dee248da483d389092711c857dcb768886eb",
+    "candidate": "aef292f12fa4d680d9249fa9eb56654364e4a3eba198e6758fa282740071cced",
+    "module": "faea991e1e83875e241ab8b159fa6057b2a75182db166bb87a3138a77b103d62"
+  },
+  "testedTimes": [
+    0.6,
+    0.65
+  ],
+  "camerasInWristLocalSpace": {
+    "palm": {
+      "wristLocalCenter": [
+        -0.012966978950028567,
+        0.04846283050101756,
+        0.005744445227552947
+      ],
+      "wristLocalUp": [
+        0.19757103462328732,
+        0.030905148362388092,
+        0.9798012849974134
+      ],
+      "wristLocalEyeDirection": [
+        -0.9793938531736838,
+        0.048917019905876935,
+        0.19594592501282798
+      ],
+      "width": 0.167692453212314,
+      "height": 0.18373085104675152
+    },
+    "side": {
+      "wristLocalCenter": [
+        -0.023614373488138142,
+        0.04419722020012748,
+        0.016717343997296366
+      ],
+      "wristLocalUp": [
+        -0.07199702307088553,
+        0.18749523402773238,
+        0.9796233796137248
+      ],
+      "wristLocalEyeDirection": [
+        -0.4310161907847101,
+        0.8798818226094284,
+        -0.20008253677657362
+      ],
+      "width": 0.12743319773651465,
+      "height": 0.18538252980874725
+    }
+  },
+  "controls": {
+    "markers": true,
+    "handSides": [
+      "right",
+      "left"
+    ],
+    "mobile": {
+      "viewport": 390,
+      "content": 390,
+      "canvasWidth": 183,
+      "canvasHeight": 163
+    }
+  },
+  "desktop": {
+    "width": 1190,
+    "height": 1000
+  },
+  "swaps": [
+    {
+      "time": 0.6,
+      "set": "short",
+      "clipTimeDrift": 0,
+      "actionTimeDrift": 0,
+      "wristDuringSwap": 0,
+      "wristBetweenModels": 0,
+      "boneDeltaAB": 0.29620633041486144,
+      "boneDeltaReturn": null,
+      "rightBoneCount": 15,
+      "sourceProfile": "AttackDot_FollowThrough",
+      "profile": "AttackDot_FingerGrip",
+      "equipment": {
+        "source": {
+          "right": {
+            "id": "short-sword",
+            "parent": "RightHand",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 0,
+            "gripSizeRawMeters": [
+              0.0350000262260437,
+              0.03500008583068848,
+              0.1599999964237213
+            ]
+          },
+          "left": {
+            "id": null,
+            "parent": "LeftForeArm",
+            "children": 0,
+            "socketVsGripWorldMaxDelta": null
+          }
+        },
+        "candidate": {
+          "right": {
+            "id": "short-sword",
+            "parent": "RightHand",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 0,
+            "gripSizeRawMeters": [
+              0.0350000262260437,
+              0.03500008583068848,
+              0.1599999964237213
+            ]
+          },
+          "left": {
+            "id": null,
+            "parent": "LeftForeArm",
+            "children": 0,
+            "socketVsGripWorldMaxDelta": null
+          }
+        }
+      },
+      "originalSwordReconstruction": null
+    },
+    {
+      "time": 0.6,
+      "set": "short",
+      "clipTimeDrift": 0,
+      "actionTimeDrift": 0,
+      "wristDuringSwap": 0,
+      "wristBetweenModels": 0,
+      "boneDeltaAB": 0.29620633041486144,
+      "boneDeltaReturn": null,
+      "rightBoneCount": 15,
+      "sourceProfile": "AttackDot_FollowThrough",
+      "profile": "AttackDot_FingerGrip",
+      "equipment": {
+        "source": {
+          "right": {
+            "id": "short-sword",
+            "parent": "RightHand",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 0,
+            "gripSizeRawMeters": [
+              0.0350000262260437,
+              0.03500008583068848,
+              0.1599999964237213
+            ]
+          },
+          "left": {
+            "id": null,
+            "parent": "LeftForeArm",
+            "children": 0,
+            "socketVsGripWorldMaxDelta": null
+          }
+        },
+        "candidate": {
+          "right": {
+            "id": "short-sword",
+            "parent": "RightHand",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 0,
+            "gripSizeRawMeters": [
+              0.0350000262260437,
+              0.03500008583068848,
+              0.1599999964237213
+            ]
+          },
+          "left": {
+            "id": null,
+            "parent": "LeftForeArm",
+            "children": 0,
+            "socketVsGripWorldMaxDelta": null
+          }
+        }
+      },
+      "originalSwordReconstruction": null
+    },
+    {
+      "time": 0.6,
+      "set": "paired",
+      "clipTimeDrift": 0,
+      "actionTimeDrift": 0,
+      "wristDuringSwap": 0,
+      "wristBetweenModels": 0,
+      "boneDeltaAB": 0.29620633041486144,
+      "boneDeltaReturn": 0,
+      "rightBoneCount": 15,
+      "sourceProfile": "AttackDot_FollowThrough",
+      "profile": "AttackDot_FingerGrip",
+      "equipment": {
+        "source": {
+          "right": {
+            "id": "original-sword",
+            "parent": "RightHand",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 1.1430859903072133e-07,
+            "gripSizeRawMeters": [
+              0.0350000262260437,
+              0.03500008583068848,
+              0.1600000038743019
+            ]
+          },
+          "left": {
+            "id": "signal-shield",
+            "parent": "LeftForeArm",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 0
+          }
+        },
+        "candidate": {
+          "right": {
+            "id": "original-sword",
+            "parent": "RightHand",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 1.1430859903072133e-07,
+            "gripSizeRawMeters": [
+              0.0350000262260437,
+              0.03500008583068848,
+              0.1600000038743019
+            ]
+          },
+          "left": {
+            "id": "signal-shield",
+            "parent": "LeftForeArm",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 0
+          }
+        }
+      },
+      "originalSwordReconstruction": 2.2355839568444225e-08
+    },
+    {
+      "time": 0.6,
+      "set": "wide",
+      "clipTimeDrift": 0,
+      "actionTimeDrift": 0,
+      "wristDuringSwap": 0,
+      "wristBetweenModels": 0,
+      "boneDeltaAB": 0.30622147023677826,
+      "boneDeltaReturn": null,
+      "rightBoneCount": 15,
+      "sourceProfile": "AttackDot_FollowThrough",
+      "profile": "AttackDot_WideGrip",
+      "equipment": {
+        "source": {
+          "right": {
+            "id": "wide-sword",
+            "parent": "RightHand",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 1.1102230246251565e-16,
+            "gripSizeRawMeters": [
+              0.04550003260374069,
+              0.04550011083483696,
+              0.1599999964237213
+            ]
+          },
+          "left": {
+            "id": null,
+            "parent": "LeftForeArm",
+            "children": 0,
+            "socketVsGripWorldMaxDelta": null
+          }
+        },
+        "candidate": {
+          "right": {
+            "id": "wide-sword",
+            "parent": "RightHand",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 1.1102230246251565e-16,
+            "gripSizeRawMeters": [
+              0.04550003260374069,
+              0.04550011083483696,
+              0.1599999964237213
+            ]
+          },
+          "left": {
+            "id": null,
+            "parent": "LeftForeArm",
+            "children": 0,
+            "socketVsGripWorldMaxDelta": null
+          }
+        }
+      },
+      "originalSwordReconstruction": null
+    },
+    {
+      "time": 0.6,
+      "set": "shield",
+      "clipTimeDrift": 0,
+      "actionTimeDrift": 0,
+      "wristDuringSwap": 0,
+      "wristBetweenModels": 0,
+      "boneDeltaAB": 0,
+      "boneDeltaReturn": null,
+      "rightBoneCount": 15,
+      "sourceProfile": "AttackDot_FollowThrough",
+      "profile": "AttackDot_FollowThrough",
+      "equipment": {
+        "source": {
+          "right": {
+            "id": null,
+            "parent": "RightHand",
+            "children": 0,
+            "socketVsGripWorldMaxDelta": null
+          },
+          "left": {
+            "id": "signal-shield",
+            "parent": "LeftForeArm",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 0
+          }
+        },
+        "candidate": {
+          "right": {
+            "id": null,
+            "parent": "RightHand",
+            "children": 0,
+            "socketVsGripWorldMaxDelta": null
+          },
+          "left": {
+            "id": "signal-shield",
+            "parent": "LeftForeArm",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 0
+          }
+        }
+      },
+      "originalSwordReconstruction": null
+    },
+    {
+      "time": 0.6,
+      "set": "empty",
+      "clipTimeDrift": 0,
+      "actionTimeDrift": 0,
+      "wristDuringSwap": 0,
+      "wristBetweenModels": 0,
+      "boneDeltaAB": 0,
+      "boneDeltaReturn": null,
+      "rightBoneCount": 15,
+      "sourceProfile": "AttackDot_FollowThrough",
+      "profile": "AttackDot_FollowThrough",
+      "equipment": {
+        "source": {
+          "right": {
+            "id": null,
+            "parent": "RightHand",
+            "children": 0,
+            "socketVsGripWorldMaxDelta": null
+          },
+          "left": {
+            "id": null,
+            "parent": "LeftForeArm",
+            "children": 0,
+            "socketVsGripWorldMaxDelta": null
+          }
+        },
+        "candidate": {
+          "right": {
+            "id": null,
+            "parent": "RightHand",
+            "children": 0,
+            "socketVsGripWorldMaxDelta": null
+          },
+          "left": {
+            "id": null,
+            "parent": "LeftForeArm",
+            "children": 0,
+            "socketVsGripWorldMaxDelta": null
+          }
+        }
+      },
+      "originalSwordReconstruction": null
+    },
+    {
+      "time": 0.6,
+      "set": "paired",
+      "clipTimeDrift": 0,
+      "actionTimeDrift": 0,
+      "wristDuringSwap": 0,
+      "wristBetweenModels": 0,
+      "boneDeltaAB": 0.29620633041486144,
+      "boneDeltaReturn": 0,
+      "rightBoneCount": 15,
+      "sourceProfile": "AttackDot_FollowThrough",
+      "profile": "AttackDot_FingerGrip",
+      "equipment": {
+        "source": {
+          "right": {
+            "id": "original-sword",
+            "parent": "RightHand",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 1.1430859903072133e-07,
+            "gripSizeRawMeters": [
+              0.0350000262260437,
+              0.03500008583068848,
+              0.1600000038743019
+            ]
+          },
+          "left": {
+            "id": "signal-shield",
+            "parent": "LeftForeArm",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 0
+          }
+        },
+        "candidate": {
+          "right": {
+            "id": "original-sword",
+            "parent": "RightHand",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 1.1430859903072133e-07,
+            "gripSizeRawMeters": [
+              0.0350000262260437,
+              0.03500008583068848,
+              0.1600000038743019
+            ]
+          },
+          "left": {
+            "id": "signal-shield",
+            "parent": "LeftForeArm",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 0
+          }
+        }
+      },
+      "originalSwordReconstruction": 2.2355839568444225e-08
+    },
+    {
+      "time": 0.65,
+      "set": "short",
+      "clipTimeDrift": 0,
+      "actionTimeDrift": 0,
+      "wristDuringSwap": 0,
+      "wristBetweenModels": 0,
+      "boneDeltaAB": 0.29620633041486144,
+      "boneDeltaReturn": null,
+      "rightBoneCount": 15,
+      "sourceProfile": "AttackDot_FollowThrough",
+      "profile": "AttackDot_FingerGrip",
+      "equipment": {
+        "source": {
+          "right": {
+            "id": "short-sword",
+            "parent": "RightHand",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 0,
+            "gripSizeRawMeters": [
+              0.0350000262260437,
+              0.03500008583068848,
+              0.1599999964237213
+            ]
+          },
+          "left": {
+            "id": null,
+            "parent": "LeftForeArm",
+            "children": 0,
+            "socketVsGripWorldMaxDelta": null
+          }
+        },
+        "candidate": {
+          "right": {
+            "id": "short-sword",
+            "parent": "RightHand",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 0,
+            "gripSizeRawMeters": [
+              0.0350000262260437,
+              0.03500008583068848,
+              0.1599999964237213
+            ]
+          },
+          "left": {
+            "id": null,
+            "parent": "LeftForeArm",
+            "children": 0,
+            "socketVsGripWorldMaxDelta": null
+          }
+        }
+      },
+      "originalSwordReconstruction": null
+    },
+    {
+      "time": 0.65,
+      "set": "short",
+      "clipTimeDrift": 0,
+      "actionTimeDrift": 0,
+      "wristDuringSwap": 0,
+      "wristBetweenModels": 0,
+      "boneDeltaAB": 0.29620633041486144,
+      "boneDeltaReturn": null,
+      "rightBoneCount": 15,
+      "sourceProfile": "AttackDot_FollowThrough",
+      "profile": "AttackDot_FingerGrip",
+      "equipment": {
+        "source": {
+          "right": {
+            "id": "short-sword",
+            "parent": "RightHand",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 0,
+            "gripSizeRawMeters": [
+              0.0350000262260437,
+              0.03500008583068848,
+              0.1599999964237213
+            ]
+          },
+          "left": {
+            "id": null,
+            "parent": "LeftForeArm",
+            "children": 0,
+            "socketVsGripWorldMaxDelta": null
+          }
+        },
+        "candidate": {
+          "right": {
+            "id": "short-sword",
+            "parent": "RightHand",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 0,
+            "gripSizeRawMeters": [
+              0.0350000262260437,
+              0.03500008583068848,
+              0.1599999964237213
+            ]
+          },
+          "left": {
+            "id": null,
+            "parent": "LeftForeArm",
+            "children": 0,
+            "socketVsGripWorldMaxDelta": null
+          }
+        }
+      },
+      "originalSwordReconstruction": null
+    },
+    {
+      "time": 0.65,
+      "set": "paired",
+      "clipTimeDrift": 0,
+      "actionTimeDrift": 0,
+      "wristDuringSwap": 0,
+      "wristBetweenModels": 0,
+      "boneDeltaAB": 0.29620633041486144,
+      "boneDeltaReturn": 0,
+      "rightBoneCount": 15,
+      "sourceProfile": "AttackDot_FollowThrough",
+      "profile": "AttackDot_FingerGrip",
+      "equipment": {
+        "source": {
+          "right": {
+            "id": "original-sword",
+            "parent": "RightHand",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 1.1264649923958814e-07,
+            "gripSizeRawMeters": [
+              0.0350000262260437,
+              0.03500008583068848,
+              0.1600000038743019
+            ]
+          },
+          "left": {
+            "id": "signal-shield",
+            "parent": "LeftForeArm",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 0
+          }
+        },
+        "candidate": {
+          "right": {
+            "id": "original-sword",
+            "parent": "RightHand",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 1.1264649923958814e-07,
+            "gripSizeRawMeters": [
+              0.0350000262260437,
+              0.03500008583068848,
+              0.1600000038743019
+            ]
+          },
+          "left": {
+            "id": "signal-shield",
+            "parent": "LeftForeArm",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 0
+          }
+        }
+      },
+      "originalSwordReconstruction": 2.1693449425708167e-08
+    },
+    {
+      "time": 0.65,
+      "set": "wide",
+      "clipTimeDrift": 0,
+      "actionTimeDrift": 0,
+      "wristDuringSwap": 0,
+      "wristBetweenModels": 0,
+      "boneDeltaAB": 0.30622147023677826,
+      "boneDeltaReturn": null,
+      "rightBoneCount": 15,
+      "sourceProfile": "AttackDot_FollowThrough",
+      "profile": "AttackDot_WideGrip",
+      "equipment": {
+        "source": {
+          "right": {
+            "id": "wide-sword",
+            "parent": "RightHand",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 2.220446049250313e-16,
+            "gripSizeRawMeters": [
+              0.04550003260374069,
+              0.04550011083483696,
+              0.1599999964237213
+            ]
+          },
+          "left": {
+            "id": null,
+            "parent": "LeftForeArm",
+            "children": 0,
+            "socketVsGripWorldMaxDelta": null
+          }
+        },
+        "candidate": {
+          "right": {
+            "id": "wide-sword",
+            "parent": "RightHand",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 2.220446049250313e-16,
+            "gripSizeRawMeters": [
+              0.04550003260374069,
+              0.04550011083483696,
+              0.1599999964237213
+            ]
+          },
+          "left": {
+            "id": null,
+            "parent": "LeftForeArm",
+            "children": 0,
+            "socketVsGripWorldMaxDelta": null
+          }
+        }
+      },
+      "originalSwordReconstruction": null
+    },
+    {
+      "time": 0.65,
+      "set": "shield",
+      "clipTimeDrift": 0,
+      "actionTimeDrift": 0,
+      "wristDuringSwap": 0,
+      "wristBetweenModels": 0,
+      "boneDeltaAB": 0,
+      "boneDeltaReturn": null,
+      "rightBoneCount": 15,
+      "sourceProfile": "AttackDot_FollowThrough",
+      "profile": "AttackDot_FollowThrough",
+      "equipment": {
+        "source": {
+          "right": {
+            "id": null,
+            "parent": "RightHand",
+            "children": 0,
+            "socketVsGripWorldMaxDelta": null
+          },
+          "left": {
+            "id": "signal-shield",
+            "parent": "LeftForeArm",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 0
+          }
+        },
+        "candidate": {
+          "right": {
+            "id": null,
+            "parent": "RightHand",
+            "children": 0,
+            "socketVsGripWorldMaxDelta": null
+          },
+          "left": {
+            "id": "signal-shield",
+            "parent": "LeftForeArm",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 0
+          }
+        }
+      },
+      "originalSwordReconstruction": null
+    },
+    {
+      "time": 0.65,
+      "set": "empty",
+      "clipTimeDrift": 0,
+      "actionTimeDrift": 0,
+      "wristDuringSwap": 0,
+      "wristBetweenModels": 0,
+      "boneDeltaAB": 0,
+      "boneDeltaReturn": null,
+      "rightBoneCount": 15,
+      "sourceProfile": "AttackDot_FollowThrough",
+      "profile": "AttackDot_FollowThrough",
+      "equipment": {
+        "source": {
+          "right": {
+            "id": null,
+            "parent": "RightHand",
+            "children": 0,
+            "socketVsGripWorldMaxDelta": null
+          },
+          "left": {
+            "id": null,
+            "parent": "LeftForeArm",
+            "children": 0,
+            "socketVsGripWorldMaxDelta": null
+          }
+        },
+        "candidate": {
+          "right": {
+            "id": null,
+            "parent": "RightHand",
+            "children": 0,
+            "socketVsGripWorldMaxDelta": null
+          },
+          "left": {
+            "id": null,
+            "parent": "LeftForeArm",
+            "children": 0,
+            "socketVsGripWorldMaxDelta": null
+          }
+        }
+      },
+      "originalSwordReconstruction": null
+    },
+    {
+      "time": 0.65,
+      "set": "paired",
+      "clipTimeDrift": 0,
+      "actionTimeDrift": 0,
+      "wristDuringSwap": 0,
+      "wristBetweenModels": 0,
+      "boneDeltaAB": 0.29620633041486144,
+      "boneDeltaReturn": 0,
+      "rightBoneCount": 15,
+      "sourceProfile": "AttackDot_FollowThrough",
+      "profile": "AttackDot_FingerGrip",
+      "equipment": {
+        "source": {
+          "right": {
+            "id": "original-sword",
+            "parent": "RightHand",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 1.1264649923958814e-07,
+            "gripSizeRawMeters": [
+              0.0350000262260437,
+              0.03500008583068848,
+              0.1600000038743019
+            ]
+          },
+          "left": {
+            "id": "signal-shield",
+            "parent": "LeftForeArm",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 0
+          }
+        },
+        "candidate": {
+          "right": {
+            "id": "original-sword",
+            "parent": "RightHand",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 1.1264649923958814e-07,
+            "gripSizeRawMeters": [
+              0.0350000262260437,
+              0.03500008583068848,
+              0.1600000038743019
+            ]
+          },
+          "left": {
+            "id": "signal-shield",
+            "parent": "LeftForeArm",
+            "children": 1,
+            "socketVsGripWorldMaxDelta": 0
+          }
+        }
+      },
+      "originalSwordReconstruction": 2.1693449425708167e-08
+    }
+  ],
+  "unarmed": {
+    "times": 31,
+    "rangeSeconds": [
+      0,
+      1.5
+    ],
+    "maxQuaternionDelta": 0,
+    "maxWristDelta": 0
+  },
+  "liveSwaps": [
+    {
+      "set": "short",
+      "playingBefore": true,
+      "playingAfter": true,
+      "clipDelta": 0,
+      "wristDelta": 0
+    },
+    {
+      "set": "empty",
+      "playingBefore": true,
+      "playingAfter": true,
+      "clipDelta": 0,
+      "wristDelta": 0
+    },
+    {
+      "set": "paired",
+      "playingBefore": true,
+      "playingAfter": true,
+      "clipDelta": 0,
+      "wristDelta": 0
+    },
+    {
+      "set": "short",
+      "playingBefore": true,
+      "playingAfter": true,
+      "clipDelta": 0,
+      "wristDelta": 0
+    },
+    {
+      "set": "paired",
+      "playingBefore": true,
+      "playingAfter": true,
+      "clipDelta": 0,
+      "wristDelta": 0
+    }
+  ],
+  "continuedPlayback": true,
+  "deepLink": {
+    "url": "http://localhost:4196/hand-bones/viewer.html?candidate=finger-grip.glb&set=short&time=0.65&grip=transparent#side",
+    "resolved": {
+      "set": "short",
+      "time": 0.65,
+      "ghost": true,
+      "hash": "#side",
+      "profile": "AttackDot_FingerGrip"
+    }
+  },
+  "indexStatus": 200,
+  "errors": [],
+  "network": {
+    "/hand-bones/viewer.html": 200,
+    "/hand-bones/hand-view.mjs": 200,
+    "/hand-bones/hand-props.mjs": 200,
+    "/impact-review/vendor/build/three.module.js": 200,
+    "/hand-bones/weapon-attachment.mjs": 200,
+    "/impact-review/vendor/examples/jsm/loaders/GLTFLoader.js": 200,
+    "/impact-review/vendor/examples/jsm/utils/SkeletonUtils.js": 200,
+    "/impact-review/vendor/examples/jsm/utils/BufferGeometryUtils.js": 200,
+    "/impact-review/vendor/build/three.core.js": 200,
+    "/impact-review/follow-through.glb": 200,
+    "/hand-bones/finger-grip.glb": 200
+  },
+  "renderedPixelDifference": {
+    "palm060": {
+      "changedPixelsMaxAbsoluteChannelOver8": 15311,
+      "canvasPixels": 152608,
+      "fractionOfNonBackground": 0.2998100608980007
+    },
+    "palm065": {
+      "changedPixelsMaxAbsoluteChannelOver8": 15311,
+      "canvasPixels": 152608,
+      "fractionOfNonBackground": 0.2998100608980007
+    },
+    "side060": {
+      "changedPixelsMaxAbsoluteChannelOver8": 13732,
+      "canvasPixels": 152608,
+      "fractionOfNonBackground": 0.3776677667766777
+    },
+    "side065": {
+      "changedPixelsMaxAbsoluteChannelOver8": 13732,
+      "canvasPixels": 152608,
+      "fractionOfNonBackground": 0.3776677667766777
+    }
+  },
+  "markerPixelChange": {
+    "palm": 627,
+    "side": 541
+  },
+  "comparedPixels": "Raw WebGL RGB canvases with matching wrist-local orthographic cameras. RGB >8 is an observability check, not a collision measure.",
+  "isolatedRegion": "Right/left hand and forearm weighted original surface. Diagnostic plane clips 22 mm behind the wrist in model units.",
+  "gifTiming": "0.60 s and 0.65 s source frames held 850 ms each for inspection.",
+  "transparentGripPixelChange": 10425,
+  "previews": [
+    "palm-060.png",
+    "palm-065.png",
+    "side-060.png",
+    "side-065.png",
+    "finger-grip-comparison.gif",
+    "equipment-set.png",
+    "grip-profiles.png",
+    "grip-transparent-065.png"
+  ],
+  "gripMeasurements": "Authored model meters before scene scale; widths and lengths are computed from real geometry bounding boxes."
+}
