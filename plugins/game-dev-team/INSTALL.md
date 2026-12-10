@@ -4,6 +4,13 @@
 **압축 푼 폴더에서 스크립트 하나만 실행하면 둘 다 잡힙니다.**
 
 ## 0. 준비물
+
+은발 전령의 무기 교체를 다른 PC에서 시험하려면 [3D 모션 도구 설치 안내](skills/asset-3d-pipeline/references/afterlight-weapon-grip/setup.md)를 먼저 보세요. 저장소만 받아도 검과 방패 교체를 테스트할 수 있습니다. GLB를 다시 만들 때 필요한 도구와 원본도 적어 두었습니다.
+
+2D 스프라이트와 도트 작업에 쓰는 PixelOE, sprite-gen 등의 출처와 설치 명령은 [아트 도구 가이드](scripts/art-tools-guide.md)에 있습니다. 로컬 이미지 생성에는 [ComfyUI 설치 안내](skills/char-art-system/references/comfyui-setup.md)를 참고하세요.
+
+저장소의 GitHub 검사 전체를 로컬에서 돌릴 때는 Git, Bash, Node.js, Python 3와 pip가 필요합니다. 저장소 루트에서 `node scripts/ci-local.mjs`를 실행하세요. Windows에서는 Git Bash를 사용하세요. [Git 다운로드](https://git-scm.com/downloads)
+
 - **Claude Code** 또는 **Codex** 중 **하나 이상** — 있는 쪽에 자동으로 설치됩니다.
   - Claude Code: `claude --version` ([설치](https://claude.com/claude-code))
   - Codex: `codex --version` (`npm i -g @openai/codex`)

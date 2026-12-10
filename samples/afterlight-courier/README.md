@@ -19,14 +19,17 @@
 
 ## 같은 GLB 만들기
 
+[다른 PC에서 처음 실행하기](../../skills/asset-3d-pipeline/references/afterlight-weapon-grip/setup.md)에서 무기 교체 테스트, Python 설치, 브라우저 검수에 필요한 파일을 확인할 수 있다.
+
 모델은 기존 AFTERLIGHT 작업본의 `v2-motion/final/courier-dot-motion.glb`를 사용한다. 그 작업본의 매니페스트에는 GPT 원화, Hunyuan3D 모델, LIVE CARGO 모션, Quaternius 리그 레퍼런스가 기록돼 있다. LIVE CARGO 원본 모션의 재배포 권리는 미확인 상태다. 이 저장소에는 새 손가락 자세와 가중치 보정값, 렌더 결과, 검수 기록을 담았다.
 
-NumPy와 SciPy를 설치한 Python 환경에서 저장소 루트를 기준으로 실행한다. 첫 줄의 경로를 자기 PC의 원본 GLB로 바꾼다.
+설치 안내에서 만든 Python 환경으로 저장소 루트에서 실행한다. 첫 줄에 자기 PC의 원본 GLB 경로를 넣는다.
 
 ```powershell
-$courier = 'C:/00.SVN/Multi/web/assets/afterlight-character-3d/v2-motion/final/courier-dot-motion.glb'
-python skills/asset-3d-pipeline/scripts/bake-motion-transition.py $courier skills/asset-3d-pipeline/references/afterlight-hit-review/follow-through.json out/rig-action-silver/impact-review/follow-through.glb
-python skills/asset-3d-pipeline/references/afterlight-weapon-grip/prepare.py out/rig-action-silver
+$courier = Read-Host 'courier-dot-motion.glb의 전체 경로'
+$py = (Resolve-Path .venv-afterlight/Scripts/python.exe).Path
+& $py skills/asset-3d-pipeline/scripts/bake-motion-transition.py $courier skills/asset-3d-pipeline/references/afterlight-hit-review/follow-through.json out/rig-action-silver/impact-review/follow-through.glb
+& $py skills/asset-3d-pipeline/references/afterlight-weapon-grip/prepare.py out/rig-action-silver
 ```
 
 최종 파일은 `out/rig-action-silver/hand-bones/finger-grip.glb`다. 새 폴더에서 재생성한 결과가 검수한 GLB와 바이트 단위로 일치했다. 브라우저에서 직접 교체하려면 첫 베기 검수 화면의 Three.js 파일도 준비한다. [재생성 해시](qa/rebuild.json) · [검수 화면 준비](../../skills/asset-3d-pipeline/references/afterlight-hit-review/README.md) · [장착 코드와 손잡이 설정](../../skills/asset-3d-pipeline/references/afterlight-weapon-grip/README.md)

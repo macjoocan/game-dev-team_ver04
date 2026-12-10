@@ -15,7 +15,7 @@ $dirs = @('agents', 'skills', 'hooks', 'commands', 'scripts', '.claude-plugin', 
 # INSTALL.md was missing here, so the Codex mirror shipped without the one-click
 # install doc added in v0.13/v0.14 (see REVIEW.md B-7). Keep in sync with
 # CANON_FILES in scripts/validate-plugin.mjs.
-$files = @('README.md', 'USAGE.md', 'INSTALL.md', 'ORCHESTRATION.md', 'REVIEW.md', 'AGENTS.md', 'CLAUDE.md')
+$files = @('README.md', 'USAGE.md', 'INSTALL.md', 'ORCHESTRATION.md', 'REVIEW.md', 'AGENTS.md', 'CLAUDE.md', 'package.json', 'package-lock.json')
 
 function Get-TreeHash($base, $rel) {
     $path = Join-Path $base $rel

@@ -1,0 +1,4 @@
+# CPython 3.12, AFTERLIGHT GLB baking and GIF composition
+numpy==2.5.2
+scipy==1.18.1
+Pillow==12.3.0

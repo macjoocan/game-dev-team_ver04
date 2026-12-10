@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 const PLUGIN='game-dev-team';
 const DIRS=['agents','skills','hooks','commands','scripts','.claude-plugin','.codex-plugin'];
-const FILES=['README.md','USAGE.md','INSTALL.md','ORCHESTRATION.md','REVIEW.md','AGENTS.md','CLAUDE.md'];
+const FILES=['README.md','USAGE.md','INSTALL.md','ORCHESTRATION.md','REVIEW.md','AGENTS.md','CLAUDE.md','package.json','package-lock.json'];
 function readJSON(f){try{return JSON.parse(fs.readFileSync(f,'utf8'));}catch{return null;}}
 const versionAt=d=>readJSON(path.join(d,'.claude-plugin/plugin.json'))?.version||readJSON(path.join(d,'.codex-plugin/plugin.json'))?.version;
 const segment=v=>typeof v==='string'&&/^[a-zA-Z0-9._-]+$/.test(v)&&v!=='.'&&v!=='..';

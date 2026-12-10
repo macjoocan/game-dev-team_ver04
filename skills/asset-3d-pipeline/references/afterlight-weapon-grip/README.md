@@ -4,6 +4,8 @@
 
 ## 재생하기
 
+[다른 PC에서 처음 실행하기](setup.md)에 도구별 설치 명령과 필요한 원본 파일이 있다. 무기 교체 테스트부터 실행해 환경을 확인할 수 있다.
+
 [첫 베기 검수](../afterlight-hit-review/README.md)를 준비한 PC에서 실행한다. Python 환경에는 NumPy와 SciPy가 필요하다. 아래 경로는 데브팀 저장소 루트를 기준으로 한다.
 
 ```powershell

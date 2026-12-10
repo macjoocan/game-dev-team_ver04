@@ -4,11 +4,14 @@
 
 ## 실행
 
-AFTERLIGHT의 `Multi/web` 작업본과 그 프로젝트에서 쓰는 Three.js가 필요하다. 모션 GLB를 굽는 Python 환경에는 NumPy와 SciPy가 있어야 한다. 아래 명령은 이 문서가 있는 폴더에서 실행한다. 경로는 작업 PC에 맞춘다.
+AFTERLIGHT의 `web` 작업본과 손목 보정 후보 GLB를 준비한다. 게임 작업본의 `web` 폴더에서 해당 프로젝트의 패키지를 설치한 뒤 데브팀 저장소 루트로 돌아온다. 아래 명령은 [설치 안내](../afterlight-weapon-grip/setup.md)에서 만든 Python 환경을 쓴다.
 
 ```powershell
-node prepare.mjs --web "C:/00.SVN/Multi/web" --candidate "C:/00.SVN/game-dev-team_ver04/out/rig-action-silver/courier-wrist.glb" --out "C:/00.SVN/game-dev-team_ver04/out/rig-action-silver/impact-review"
-python -m http.server 4196 --bind 127.0.0.1 --directory "C:/00.SVN/game-dev-team_ver04/out/rig-action-silver"
+$web = Read-Host 'AFTERLIGHT web 폴더의 전체 경로'
+$wrist = Read-Host '손목 보정 후보 GLB의 전체 경로'
+$py = (Resolve-Path .venv-afterlight/Scripts/python.exe).Path
+node skills/asset-3d-pipeline/references/afterlight-hit-review/prepare.mjs --web "$web" --candidate "$wrist" --python "$py" --out out/rig-action-silver/impact-review
+& $py -m http.server 4196 --bind 127.0.0.1 --directory out/rig-action-silver
 ```
 
 브라우저에서 `http://127.0.0.1:4196/impact-review/`를 연다. 손목 보정 GLB가 없으면 [손목 후보 만들기](../combat-motion-review.md)에서 원본 캐릭터의 `RightForeArm`과 `RightHand`를 지정해 만든다. 배포 폴더 안에 세 모델, 상대역, 이펙트 시트, Three.js가 들어간다. 모션을 적용할 때는 `follow-through.glb` 안의 `AttackDot_FollowThrough` 클립을 고른다.

@@ -1,0 +1,16 @@
+{
+  "name": "game-dev-team",
+  "private": true,
+  "engines": {
+    "node": ">=20.6.0"
+  },
+  "scripts": {
+    "test:grip": "node --test skills/asset-3d-pipeline/tests/weapon-attachment.test.mjs"
+  },
+  "dependencies": {
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2"
+  }
+}

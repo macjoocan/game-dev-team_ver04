@@ -25,7 +25,7 @@ Write-Host "Building bundle $name"
 $include = @(
     'agents', 'skills', 'hooks', 'commands', 'scripts', 'plugins',
     '.claude-plugin', '.codex-plugin', '.agents', '.github', '.githooks',
-    'install.ps1', 'install.sh', 'INSTALL.md', 'README.md', 'USAGE.md',
+    'install.ps1', 'install.sh', 'INSTALL.md', 'README.md', 'USAGE.md', 'package.json', 'package-lock.json',
     'ORCHESTRATION.md', 'REVIEW.md', 'AGENTS.md', 'CLAUDE.md', '.gitignore'
 )
 

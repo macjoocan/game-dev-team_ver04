@@ -354,7 +354,7 @@ import crypto from 'node:crypto';
 const MIRROR = path.join(ROOT, 'plugins', 'game-dev-team');
 if (exists(MIRROR)) {
   const CANON_DIRS = ['agents', 'skills', 'hooks', 'commands', 'scripts', '.claude-plugin', '.codex-plugin'];
-  const CANON_FILES = ['README.md', 'USAGE.md', 'INSTALL.md', 'ORCHESTRATION.md', 'REVIEW.md', 'AGENTS.md', 'CLAUDE.md'];
+  const CANON_FILES = ['README.md', 'USAGE.md', 'INSTALL.md', 'ORCHESTRATION.md', 'REVIEW.md', 'AGENTS.md', 'CLAUDE.md', 'package.json', 'package-lock.json'];
   const hashFile = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
   const treeMap = (base, relDir) => {
     const out = new Map();
