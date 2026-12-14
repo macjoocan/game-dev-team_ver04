@@ -1,0 +1,245 @@
+{
+  "id": "env.afterlight.harbor",
+  "status": "review",
+  "model": "harbor.glb",
+  "source": "Original Sculta yard and project-authored scenery",
+  "license": "Project-authored",
+  "unit": "m",
+  "up": "Y",
+  "lods": 1,
+  "collision": false,
+  "instances": [
+    {
+      "name": "factory",
+      "position": [
+        -7.05,
+        1.35,
+        -6.69
+      ],
+      "rot": 0,
+      "s": 1.08
+    },
+    {
+      "name": "factory",
+      "position": [
+        9.68,
+        0,
+        -1.39
+      ],
+      "rot": -1.5707963267948966,
+      "s": 0.99
+    },
+    {
+      "name": "crystal",
+      "position": [
+        0.18,
+        0.49,
+        1.44
+      ],
+      "rot": 0.16,
+      "s": 1.72
+    },
+    {
+      "name": "crate",
+      "position": [
+        -8.68,
+        0,
+        4.52
+      ],
+      "rot": 0.15,
+      "s": 0.72
+    },
+    {
+      "name": "crate",
+      "position": [
+        -7.72,
+        0,
+        4.619999999999999
+      ],
+      "rot": -0.1,
+      "s": 0.64
+    },
+    {
+      "name": "crate",
+      "position": [
+        -8.68,
+        0.84,
+        4.52
+      ],
+      "rot": -0.18,
+      "s": 0.57
+    },
+    {
+      "name": "crate",
+      "position": [
+        5.33,
+        0,
+        -1.87
+      ],
+      "rot": 0.15,
+      "s": 0.72
+    },
+    {
+      "name": "crate",
+      "position": [
+        6.29,
+        0,
+        -1.77
+      ],
+      "rot": -0.1,
+      "s": 0.64
+    },
+    {
+      "name": "crate",
+      "position": [
+        5.33,
+        0.84,
+        -1.87
+      ],
+      "rot": -0.18,
+      "s": 0.57
+    },
+    {
+      "name": "lamp",
+      "position": [
+        -3.54,
+        1.35,
+        -4.61
+      ],
+      "rot": 3.141592653589793,
+      "s": 0.86
+    },
+    {
+      "name": "lamp",
+      "position": [
+        0.89,
+        1.35,
+        -4.61
+      ],
+      "rot": 0,
+      "s": 0.86
+    },
+    {
+      "name": "lamp",
+      "position": [
+        -4.33,
+        0,
+        -0.67
+      ],
+      "rot": 3.141592653589793,
+      "s": 0.86
+    },
+    {
+      "name": "lamp",
+      "position": [
+        -5.14,
+        0,
+        4.91
+      ],
+      "rot": 1.5707963267948966,
+      "s": 0.86
+    },
+    {
+      "name": "lamp",
+      "position": [
+        3.95,
+        0,
+        -1
+      ],
+      "rot": 0.2,
+      "s": 0.86
+    },
+    {
+      "name": "lamp",
+      "position": [
+        4.44,
+        0,
+        4.18
+      ],
+      "rot": 3.141592653589793,
+      "s": 0.86
+    },
+    {
+      "name": "lamp",
+      "position": [
+        10.68,
+        0,
+        6.55
+      ],
+      "rot": 3.141592653589793,
+      "s": 0.86
+    },
+    {
+      "name": "lamp",
+      "position": [
+        -8.77,
+        0,
+        7.18
+      ],
+      "rot": 0,
+      "s": 0.86
+    },
+    {
+      "name": "lamp",
+      "position": [
+        0.08,
+        0,
+        5.57
+      ],
+      "rot": 0,
+      "s": 0.86
+    },
+    {
+      "name": "lamp",
+      "position": [
+        6,
+        1.35,
+        -4.61
+      ],
+      "rot": 3.141592653589793,
+      "s": 0.86
+    },
+    {
+      "name": "crate",
+      "position": [
+        2.12,
+        -0.13,
+        7.17
+      ],
+      "rot": 0,
+      "s": 0.71
+    },
+    {
+      "name": "crate",
+      "position": [
+        2.12,
+        0.697,
+        7.17
+      ],
+      "rot": -0.19,
+      "s": 0.56
+    },
+    {
+      "name": "lamp",
+      "position": [
+        1.89,
+        -0.13,
+        10.28
+      ],
+      "rot": 0,
+      "s": 0.73
+    },
+    {
+      "name": "crate",
+      "position": [
+        -3.418432762679923,
+        -0.78,
+        10.00794457245955
+      ],
+      "rot": 0,
+      "s": 0.54
+    }
+  ],
+  "meshCount": 26,
+  "triangles": 70570
+}

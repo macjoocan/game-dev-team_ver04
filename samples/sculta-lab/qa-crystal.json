@@ -1,0 +1,59 @@
+{
+  "model": "crystal.glb",
+  "modelSha256": "2c4fbda9ad5eba0c4b1422ffcb9346362a9245646d541e8af024e798b0e14f44",
+  "blender": "5.3.0",
+  "profile": "game",
+  "toolFileSha256": "25622654b48111a350a5b5461c064a7437175e1bde9d2b3c56dcbac8bfcfe1d3",
+  "objects": [
+    "crystal"
+  ],
+  "completeGeometryCheck": true,
+  "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+      "crystal: duplicate verts=496 loose verts=0",
+      "hidden back-to-back faces: crystal (48 pairs) - delete to save tris"
+    ],
+    "ground_z": 0.0,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [
+      {
+        "where": "crystal",
+        "tri_pairs": 48
+      }
+    ],
+    "enclosed": [],
+    "objects": {
+      "crystal": {
+        "verts": 992,
+        "faces": 564,
+        "tris": 564,
+        "ngons": 0,
+        "boundary_edges": 992,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 496,
+        "islands": 214,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 8,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 70.7
+      }
+    }
+  }
+}

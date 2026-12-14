@@ -1,0 +1,24 @@
+{
+  "pairs": [
+    {
+      "a": "harbor.p70",
+      "b": "harbor.p09",
+      "why": "수정과 남색 배경"
+    },
+    {
+      "a": "harbor.p46",
+      "b": "harbor.p33",
+      "why": "조명과 벽돌"
+    },
+    {
+      "a": "harbor.p54",
+      "b": "harbor.p00",
+      "why": "시계판과 바늘"
+    },
+    {
+      "a": "harbor.p70",
+      "b": "harbor.p54",
+      "why": "수정과 시계판"
+    }
+  ]
+}

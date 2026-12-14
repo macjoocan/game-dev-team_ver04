@@ -1,4 +1,4 @@
-import io, json, pathlib, urllib.request, zipfile
+import argparse, io, json, pathlib, urllib.request, zipfile
 
 base = pathlib.Path('.art-tools').resolve()
 base.mkdir(exist_ok=True)
@@ -9,8 +9,13 @@ repos = {
     'agent-sprite-forge': ('0x0funky/agent-sprite-forge','5324342fdfab72430f4e9604f3fe427009f8596d'),
     'codixel': ('mankidev/codixel','604a9dcbcc4e386bc48188b5f7f49099f5d04db7'),
     'pixelbolt': ('skulitom/Pixelbolt','b458f86f05bd846f9fdc72bf6a51763e64fc35dc'),
+    'blender-skills': ('EL4CTEO/blender-skills','6a3a46fe136f07a00f27ac961d6cb3762057e7a0'),
 }
-for name,(repo,revision) in repos.items():
+parser = argparse.ArgumentParser(description='Download the pinned local game-art tools.')
+parser.add_argument('--only', choices=sorted(repos), nargs='+', help='Download only the named tools')
+args = parser.parse_args()
+for name in dict.fromkeys(args.only or repos):
+    repo,revision = repos[name]
     folder = base / name
     if folder.exists():
         marker=folder/'GAMDEV_SOURCE.json'

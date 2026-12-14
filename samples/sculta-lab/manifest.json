@@ -1,0 +1,351 @@
+{
+  "generator": "sculta-3d@0.4.6",
+  "unit": "m",
+  "up": "Y",
+  "pivot": "ground, authored XY origin",
+  "spriteOrigin": "top left",
+  "collision": false,
+  "lods": 1,
+  "assets": [
+    {
+      "id": "crate",
+      "parts": 66,
+      "objects": 1,
+      "triangles": 1128,
+      "materials": [
+        "AL_brass",
+        "AL_dark",
+        "AL_iron",
+        "AL_oak",
+        "AL_plank",
+        "AL_soot",
+        "AL_wood"
+      ],
+      "dimensions": [
+        1.3259999752044678,
+        1.378000020980835,
+        1.1655000448226929
+      ],
+      "ground": 0,
+      "bytes": 80292,
+      "scale": 2.154680358809094,
+      "pivot": [
+        0.5,
+        0.7290987176088086
+      ],
+      "label": "화물 상자",
+      "rawBytes": 24140,
+      "stableId": "env.sculta.crate",
+      "model": "models/crate.glb",
+      "license": "Project-authored geometry; source recipes included",
+      "recipe": "crate.sculta",
+      "status": "review",
+      "frames": [
+        {
+          "zDegrees": 0,
+          "render": "renders/crate_00.png",
+          "nearest": "nearest/frame_0000.png",
+          "pixeloe": "pixeloe/frame_0000.png"
+        },
+        {
+          "zDegrees": -45,
+          "render": "renders/crate_01.png",
+          "nearest": "nearest/frame_0001.png",
+          "pixeloe": "pixeloe/frame_0001.png"
+        },
+        {
+          "zDegrees": -90,
+          "render": "renders/crate_02.png",
+          "nearest": "nearest/frame_0002.png",
+          "pixeloe": "pixeloe/frame_0002.png"
+        },
+        {
+          "zDegrees": -135,
+          "render": "renders/crate_03.png",
+          "nearest": "nearest/frame_0003.png",
+          "pixeloe": "pixeloe/frame_0003.png"
+        },
+        {
+          "zDegrees": -180,
+          "render": "renders/crate_04.png",
+          "nearest": "nearest/frame_0004.png",
+          "pixeloe": "pixeloe/frame_0004.png"
+        },
+        {
+          "zDegrees": -225,
+          "render": "renders/crate_05.png",
+          "nearest": "nearest/frame_0005.png",
+          "pixeloe": "pixeloe/frame_0005.png"
+        },
+        {
+          "zDegrees": -270,
+          "render": "renders/crate_06.png",
+          "nearest": "nearest/frame_0006.png",
+          "pixeloe": "pixeloe/frame_0006.png"
+        },
+        {
+          "zDegrees": -315,
+          "render": "renders/crate_07.png",
+          "nearest": "nearest/frame_0007.png",
+          "pixeloe": "pixeloe/frame_0007.png"
+        }
+      ]
+    },
+    {
+      "id": "crystal",
+      "parts": 21,
+      "objects": 1,
+      "triangles": 564,
+      "materials": [
+        "AL_blue",
+        "AL_brass",
+        "AL_copper",
+        "AL_crystal",
+        "AL_cyan",
+        "AL_ice",
+        "AL_iron",
+        "AL_sky"
+      ],
+      "dimensions": [
+        1.5754849910736084,
+        1.2744157314300537,
+        1.9419060945510864
+      ],
+      "ground": 0,
+      "bytes": 43028,
+      "scale": 2.449000505513923,
+      "pivot": [
+        0.5,
+        0.7933970129423167
+      ],
+      "label": "수정 동력원",
+      "rawBytes": 27512,
+      "stableId": "env.sculta.crystal",
+      "model": "models/crystal.glb",
+      "license": "Project-authored geometry; source recipes included",
+      "recipe": "crystal.sculta",
+      "status": "review",
+      "frames": [
+        {
+          "zDegrees": 0,
+          "render": "renders/crystal_00.png",
+          "nearest": "nearest/frame_0008.png",
+          "pixeloe": "pixeloe/frame_0008.png"
+        },
+        {
+          "zDegrees": -45,
+          "render": "renders/crystal_01.png",
+          "nearest": "nearest/frame_0009.png",
+          "pixeloe": "pixeloe/frame_0009.png"
+        },
+        {
+          "zDegrees": -90,
+          "render": "renders/crystal_02.png",
+          "nearest": "nearest/frame_0010.png",
+          "pixeloe": "pixeloe/frame_0010.png"
+        },
+        {
+          "zDegrees": -135,
+          "render": "renders/crystal_03.png",
+          "nearest": "nearest/frame_0011.png",
+          "pixeloe": "pixeloe/frame_0011.png"
+        },
+        {
+          "zDegrees": -180,
+          "render": "renders/crystal_04.png",
+          "nearest": "nearest/frame_0012.png",
+          "pixeloe": "pixeloe/frame_0012.png"
+        },
+        {
+          "zDegrees": -225,
+          "render": "renders/crystal_05.png",
+          "nearest": "nearest/frame_0013.png",
+          "pixeloe": "pixeloe/frame_0013.png"
+        },
+        {
+          "zDegrees": -270,
+          "render": "renders/crystal_06.png",
+          "nearest": "nearest/frame_0014.png",
+          "pixeloe": "pixeloe/frame_0014.png"
+        },
+        {
+          "zDegrees": -315,
+          "render": "renders/crystal_07.png",
+          "nearest": "nearest/frame_0015.png",
+          "pixeloe": "pixeloe/frame_0015.png"
+        }
+      ]
+    },
+    {
+      "id": "factory",
+      "parts": 220,
+      "objects": 1,
+      "triangles": 3256,
+      "materials": [
+        "AL_amber",
+        "AL_blue",
+        "AL_brass",
+        "AL_brick",
+        "AL_clay",
+        "AL_copper",
+        "AL_dark",
+        "AL_fire",
+        "AL_iron",
+        "AL_sky",
+        "AL_soot",
+        "AL_trim"
+      ],
+      "dimensions": [
+        4.579994201660156,
+        3.934000015258789,
+        5.758500099182129
+      ],
+      "ground": 0,
+      "bytes": 230124,
+      "scale": 8.377536507539972,
+      "pivot": [
+        0.5,
+        0.7660152917617956
+      ],
+      "label": "벽돌 작업장",
+      "rawBytes": 68068,
+      "stableId": "env.sculta.factory",
+      "model": "models/factory.glb",
+      "license": "Project-authored geometry; source recipes included",
+      "recipe": "factory.sculta",
+      "status": "review",
+      "frames": [
+        {
+          "zDegrees": 0,
+          "render": "renders/factory_00.png",
+          "nearest": "nearest/frame_0016.png",
+          "pixeloe": "pixeloe/frame_0016.png"
+        },
+        {
+          "zDegrees": -45,
+          "render": "renders/factory_01.png",
+          "nearest": "nearest/frame_0017.png",
+          "pixeloe": "pixeloe/frame_0017.png"
+        },
+        {
+          "zDegrees": -90,
+          "render": "renders/factory_02.png",
+          "nearest": "nearest/frame_0018.png",
+          "pixeloe": "pixeloe/frame_0018.png"
+        },
+        {
+          "zDegrees": -135,
+          "render": "renders/factory_03.png",
+          "nearest": "nearest/frame_0019.png",
+          "pixeloe": "pixeloe/frame_0019.png"
+        },
+        {
+          "zDegrees": -180,
+          "render": "renders/factory_04.png",
+          "nearest": "nearest/frame_0020.png",
+          "pixeloe": "pixeloe/frame_0020.png"
+        },
+        {
+          "zDegrees": -225,
+          "render": "renders/factory_05.png",
+          "nearest": "nearest/frame_0021.png",
+          "pixeloe": "pixeloe/frame_0021.png"
+        },
+        {
+          "zDegrees": -270,
+          "render": "renders/factory_06.png",
+          "nearest": "nearest/frame_0022.png",
+          "pixeloe": "pixeloe/frame_0022.png"
+        },
+        {
+          "zDegrees": -315,
+          "render": "renders/factory_07.png",
+          "nearest": "nearest/frame_0023.png",
+          "pixeloe": "pixeloe/frame_0023.png"
+        }
+      ]
+    },
+    {
+      "id": "lamp",
+      "parts": 29,
+      "objects": 1,
+      "triangles": 908,
+      "materials": [
+        "AL_blue",
+        "AL_brass",
+        "AL_copper",
+        "AL_fire",
+        "AL_iron"
+      ],
+      "dimensions": [
+        1.5640000104904175,
+        0.7879999876022339,
+        3.240000009536743
+      ],
+      "ground": 0,
+      "bytes": 60144,
+      "scale": 3.6874417648759,
+      "pivot": [
+        0.5,
+        0.8841587378941689
+      ],
+      "label": "황동 가로등",
+      "rawBytes": 47392,
+      "stableId": "env.sculta.lamp",
+      "model": "models/lamp.glb",
+      "license": "Project-authored geometry; source recipes included",
+      "recipe": "lamp.sculta",
+      "status": "review",
+      "frames": [
+        {
+          "zDegrees": 0,
+          "render": "renders/lamp_00.png",
+          "nearest": "nearest/frame_0024.png",
+          "pixeloe": "pixeloe/frame_0024.png"
+        },
+        {
+          "zDegrees": -45,
+          "render": "renders/lamp_01.png",
+          "nearest": "nearest/frame_0025.png",
+          "pixeloe": "pixeloe/frame_0025.png"
+        },
+        {
+          "zDegrees": -90,
+          "render": "renders/lamp_02.png",
+          "nearest": "nearest/frame_0026.png",
+          "pixeloe": "pixeloe/frame_0026.png"
+        },
+        {
+          "zDegrees": -135,
+          "render": "renders/lamp_03.png",
+          "nearest": "nearest/frame_0027.png",
+          "pixeloe": "pixeloe/frame_0027.png"
+        },
+        {
+          "zDegrees": -180,
+          "render": "renders/lamp_04.png",
+          "nearest": "nearest/frame_0028.png",
+          "pixeloe": "pixeloe/frame_0028.png"
+        },
+        {
+          "zDegrees": -225,
+          "render": "renders/lamp_05.png",
+          "nearest": "nearest/frame_0029.png",
+          "pixeloe": "pixeloe/frame_0029.png"
+        },
+        {
+          "zDegrees": -270,
+          "render": "renders/lamp_06.png",
+          "nearest": "nearest/frame_0030.png",
+          "pixeloe": "pixeloe/frame_0030.png"
+        },
+        {
+          "zDegrees": -315,
+          "render": "renders/lamp_07.png",
+          "nearest": "nearest/frame_0031.png",
+          "pixeloe": "pixeloe/frame_0031.png"
+        }
+      ]
+    }
+  ]
+}

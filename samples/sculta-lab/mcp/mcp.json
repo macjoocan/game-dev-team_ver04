@@ -1,0 +1,16 @@
+{
+  "server": {
+    "name": "sculta-mcp",
+    "version": "0.4.6"
+  },
+  "protocol": "2024-11-05",
+  "tools": [
+    "eval",
+    "inspect",
+    "tx",
+    "export"
+  ],
+  "bytes": 2096,
+  "eval": "OK [16.30ms] parts=1\n- plinth: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=0.248 bbox=[-0.50,-0.50,0.00]..[0.50,0.50,0.25] size=[1.00,1.00,0.25]\n  tags: bevel(10) bottom(1) side(8) top(1)\ndiff: +plinth (vol=0.248)\nOK exported multi-node scene 'plinth.glb' (2096 bytes, parts=1)",
+  "inspect": "- plinth: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=0.248 bbox=[-0.50,-0.50,0.00]..[0.50,0.50,0.25] size=[1.00,1.00,0.25]\n  tags: bevel(10) bottom(1) side(8) top(1)\nsync: rev=r1 render=none export=r1(ok)\nfeatures(plinth): size=[1.000,1.000,0.250] center=[0.000,0.000,0.125] sym=XYZ wall_min=0.250 wall_p01=0.250 wall_med=1.000\n  planes(2):\n    +z @ z=0.250 area=0.993 center=[0.000,0.000,0.250] span=[1.000,1.000,0.000]\n    -z @ z=0.000 area=0.993 center=[0.000,0.000,0.000] span=[1.000,1.000,0.000]\n  cylinders(1):\n    boss axis=+z r=0.666 d=1.332 h=0.250 center=[0.000,0.000,0.125] arc=360deg"
+}

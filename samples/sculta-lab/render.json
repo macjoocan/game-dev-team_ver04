@@ -1,0 +1,114 @@
+[
+  {
+    "id": "crate",
+    "parts": 66,
+    "objects": 1,
+    "triangles": 1128,
+    "materials": [
+      "AL_brass",
+      "AL_dark",
+      "AL_iron",
+      "AL_oak",
+      "AL_plank",
+      "AL_soot",
+      "AL_wood"
+    ],
+    "dimensions": [
+      1.3259999752044678,
+      1.378000020980835,
+      1.1655000448226929
+    ],
+    "ground": 0.0,
+    "bytes": 80292,
+    "scale": 2.154680358809094,
+    "pivot": [
+      0.5,
+      0.7290987176088086
+    ]
+  },
+  {
+    "id": "crystal",
+    "parts": 21,
+    "objects": 1,
+    "triangles": 564,
+    "materials": [
+      "AL_blue",
+      "AL_brass",
+      "AL_copper",
+      "AL_crystal",
+      "AL_cyan",
+      "AL_ice",
+      "AL_iron",
+      "AL_sky"
+    ],
+    "dimensions": [
+      1.5754849910736084,
+      1.2744157314300537,
+      1.9419060945510864
+    ],
+    "ground": 0.0,
+    "bytes": 43028,
+    "scale": 2.449000505513923,
+    "pivot": [
+      0.5,
+      0.7933970129423167
+    ]
+  },
+  {
+    "id": "factory",
+    "parts": 220,
+    "objects": 1,
+    "triangles": 3256,
+    "materials": [
+      "AL_amber",
+      "AL_blue",
+      "AL_brass",
+      "AL_brick",
+      "AL_clay",
+      "AL_copper",
+      "AL_dark",
+      "AL_fire",
+      "AL_iron",
+      "AL_sky",
+      "AL_soot",
+      "AL_trim"
+    ],
+    "dimensions": [
+      4.579994201660156,
+      3.934000015258789,
+      5.758500099182129
+    ],
+    "ground": 0.0,
+    "bytes": 230124,
+    "scale": 8.377536507539972,
+    "pivot": [
+      0.5,
+      0.7660152917617956
+    ]
+  },
+  {
+    "id": "lamp",
+    "parts": 29,
+    "objects": 1,
+    "triangles": 908,
+    "materials": [
+      "AL_blue",
+      "AL_brass",
+      "AL_copper",
+      "AL_fire",
+      "AL_iron"
+    ],
+    "dimensions": [
+      1.5640000104904175,
+      0.7879999876022339,
+      3.240000009536743
+    ],
+    "ground": 0.0,
+    "bytes": 60144,
+    "scale": 3.6874417648759,
+    "pivot": [
+      0.5,
+      0.8841587378941689
+    ]
+  }
+]

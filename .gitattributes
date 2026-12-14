@@ -40,3 +40,6 @@
 # Preserve the published model-viewer bundle byte for byte.
 /skills/review-loop/scripts/vendor/model-viewer.min.js -text
 /plugins/game-dev-team/skills/review-loop/scripts/vendor/model-viewer.min.js -text
+
+# Standalone viewers contain bundled JavaScript and base64 assets. Review their sources instead.
+/samples/sculta-*/index.html -text -diff linguist-generated=true

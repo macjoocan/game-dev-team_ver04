@@ -1,0 +1,29 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>수정항 도트 · AFTERLIGHT</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#091b32;color:#fff1d4;font:14px "Malgun Gothic",sans-serif}
+canvas{position:fixed;inset:0;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+#v{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 52%,#02112947 80%,#020919c2 112%)}
+header{position:fixed;top:5%;left:4%;pointer-events:none;text-shadow:0 2px 7px #031220}
+small{font:bold 12px Georgia;color:#ffc776;letter-spacing:.34em}h1{margin:6px 0 0;font:600 clamp(27px,3vw,46px) "Batang","Malgun Gothic",serif;letter-spacing:.1em}
+nav{position:fixed;bottom:4%;left:50%;transform:translateX(-50%);display:flex;align-items:center;background:#06172be3;padding:5px;border-radius:28px;border:1px solid #dfc38a57;box-shadow:0 3px 20px #0005}
+button{background:none;border:none;color:#eeebd9;padding:0 16px;height:41px;font:600 14px "Malgun Gothic",sans-serif;white-space:nowrap;cursor:pointer;border-radius:24px}
+button:hover{background:#365163}button[aria-pressed=true]{background:#f9cb81;color:#322315}
+aside{position:fixed;right:3.3%;top:5%;display:flex;gap:7px}aside button{background:#06172bc9;border:1px solid #fff3;width:43px;padding:0;font:20px Arial}
+footer{position:fixed;left:3.4%;bottom:5.8%;font-size:12px;color:#dae8f2da;pointer-events:none}
+#msg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
+@media(max-width:980px){footer{display:none}nav button{padding:0 13px;font-size:13px}aside button{width:38px;height:38px}header,aside{top:3%}small{font-size:10px}}
+body:not(.normal) #v{display:none}
+section{position:fixed;right:3.3%;bottom:4%;padding:4px;border:1px solid #dfc38a57;background:#06172be3;border-radius:26px}
+section button{font-size:13px;padding:0 13px;height:38px}
+@media(max-width:990px){section{right:50%;bottom:calc(4% + 56px);transform:translateX(50%);display:flex}section button{padding:0 12px}}
+@media(max-height:580px){footer{display:none}aside, header{top:2%}section{right:1%;transform:none;bottom:2%}nav{left:1%;transform:none;bottom:2%}nav button,section button{height:28px;font-size:12px;padding:0 9px}}
+@media(max-width:520px) and (max-height:580px){section{bottom:calc(2% + 41px)}}
+</style><!--credits--></head><body>
+<canvas></canvas><div id="v"></div>
+<header><small>AFTERLIGHT</small><h1>수정항</h1></header>
+<section aria-label="화풍"><button data-mode="chunky">큰 도트</button><button data-mode="dot" aria-pressed="true">도트</button><button data-mode="fine">작은 도트</button><button data-mode="3d">3D</button></section>
+<aside><button id="minus" title="축소" aria-label="축소">−</button><button id="plus" title="확대" aria-label="확대">+</button><button id="play" aria-label="움직임 멈추기" title="움직임 멈추기">Ⅱ</button></aside>
+<footer>드래그로 회전　·　휠로 확대　·　우클릭으로 이동</footer>
+<nav aria-label="마을 둘러보기"><button aria-pressed="true">전경</button><button>수정 광장</button><button>야시장</button><button>선착장</button></nav>
+<div id="msg">수정항에 불을 켜는 중…</div>
+<!--script--></body></html>

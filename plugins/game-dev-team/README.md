@@ -1,5 +1,8 @@
 # game-dev-team
 
+**[AFTERLIGHT 수정항](https://github.com/macjoocan/game-dev-team_ver04/tree/main/samples/sculta-village)**에서 Sculta 소품으로 만든 마을을 둘러볼 수 있다.
+저장소를 내려받고 `samples/sculta-pixel/index.html`을 열면 같은 장면을 도트 세 가지와 3D로 비교할 수 있다.
+
 v0.55.0에서는 기존 GLB의 손목 가중치를 보정하고 검수 보드에서 원본과 후보의 동작을 비교할 수 있다. Blender 모델을 여러 방향의 도트 스프라이트로 만드는 가이드 6개도 함께 설치된다. [아트 제작 이력과 재사용 노하우](https://github.com/macjoocan/game-dev-team_ver04/blob/main/docs/art/art-production-history-2026-12-04.md)
 
 v0.54.0은 스프라이트 공통 입력 검사, 잘림 경고와 모션 관찰을 추가한다. [2026-11-11 인수인계](docs/handoffs/2026-11-11.md)에 검사 결과와 새 은발 v3의 팔·다리 수정 기록이 있다. [전후 비교 화면](out/experiments/silver-gpt-qa-20261111/review.html)은 새 생성 없이 재생할 수 있다.

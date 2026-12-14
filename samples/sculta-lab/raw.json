@@ -1,0 +1,29 @@
+{
+  "version": "0.4.6",
+  "models": [
+    {
+      "id": "factory",
+      "parts": 220,
+      "triangles": 3256,
+      "bytes": 68068
+    },
+    {
+      "id": "lamp",
+      "parts": 29,
+      "triangles": 908,
+      "bytes": 47392
+    },
+    {
+      "id": "crate",
+      "parts": 66,
+      "triangles": 1128,
+      "bytes": 24140
+    },
+    {
+      "id": "crystal",
+      "parts": 21,
+      "triangles": 564,
+      "bytes": 27512
+    }
+  ]
+}

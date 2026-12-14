@@ -1,0 +1,21 @@
+{
+  "id": "env.afterlight.harbor.pixel",
+  "version": 1,
+  "status": "review",
+  "source": "../sculta-village/harbor.glb",
+  "license": "Original project scene and shader. Three.js MIT notice embedded in index.html.",
+  "preview": "harbor.png",
+  "viewer": "index.html",
+  "palette": "palette.json",
+  "views": [
+    "harbor",
+    "square",
+    "market",
+    "pier"
+  ],
+  "qa": [
+    "browser.log",
+    "grid.log",
+    "cvd.log"
+  ]
+}

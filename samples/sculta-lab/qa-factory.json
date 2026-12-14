@@ -1,0 +1,59 @@
+{
+  "model": "factory.glb",
+  "modelSha256": "372373d73f8f217d5ce2dd056276f60847834a4c64f1ac66d6fcc10c11235665",
+  "blender": "5.3.0",
+  "profile": "game",
+  "toolFileSha256": "25622654b48111a350a5b5461c064a7437175e1bde9d2b3c56dcbac8bfcfe1d3",
+  "objects": [
+    "factory"
+  ],
+  "completeGeometryCheck": true,
+  "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+      "factory: duplicate verts=3106 loose verts=0",
+      "hidden back-to-back faces: factory (38 pairs) - delete to save tris"
+    ],
+    "ground_z": 0.0,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [
+      {
+        "where": "factory",
+        "tri_pairs": 38
+      }
+    ],
+    "enclosed": [],
+    "objects": {
+      "factory": {
+        "verts": 6212,
+        "faces": 3256,
+        "tris": 3256,
+        "ngons": 0,
+        "boundary_edges": 6212,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 3106,
+        "islands": 1478,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 12,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 56.2
+      }
+    }
+  }
+}

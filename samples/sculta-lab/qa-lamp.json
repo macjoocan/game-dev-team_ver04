@@ -1,0 +1,53 @@
+{
+  "model": "lamp.glb",
+  "modelSha256": "aeed10e529b66197e395758ca8cc9765d4ab8a49235abde337cb7185d69e69f0",
+  "blender": "5.3.0",
+  "profile": "game",
+  "toolFileSha256": "25622654b48111a350a5b5461c064a7437175e1bde9d2b3c56dcbac8bfcfe1d3",
+  "objects": [
+    "lamp"
+  ],
+  "completeGeometryCheck": true,
+  "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+      "lamp: duplicate verts=775 loose verts=0"
+    ],
+    "ground_z": 0.0,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+      "lamp": {
+        "verts": 1550,
+        "faces": 908,
+        "tris": 908,
+        "ngons": 0,
+        "boundary_edges": 1550,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 775,
+        "islands": 321,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 5,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 71.8
+      }
+    }
+  }
+}

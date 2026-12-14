@@ -1,0 +1,40 @@
+[
+  {
+    "id": "qa-crate",
+    "code": 0,
+    "warnings": [
+      "crate: duplicate verts=1044 loose verts=0"
+    ]
+  },
+  {
+    "id": "qa-crystal",
+    "code": 0,
+    "warnings": [
+      "crystal: duplicate verts=496 loose verts=0",
+      "hidden back-to-back faces: crystal (48 pairs) - delete to save tris"
+    ]
+  },
+  {
+    "id": "qa-factory",
+    "code": 0,
+    "warnings": [
+      "factory: duplicate verts=3106 loose verts=0",
+      "hidden back-to-back faces: factory (38 pairs) - delete to save tris"
+    ]
+  },
+  {
+    "id": "qa-lamp",
+    "code": 0,
+    "warnings": [
+      "lamp: duplicate verts=775 loose verts=0"
+    ]
+  },
+  {
+    "id": "check-nearest",
+    "code": 0
+  },
+  {
+    "id": "check-pixeloe",
+    "code": 0
+  }
+]
