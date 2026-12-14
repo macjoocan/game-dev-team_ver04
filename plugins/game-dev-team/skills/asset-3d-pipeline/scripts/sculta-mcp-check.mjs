@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 
 export async function checkServer(pkg,out){
+  await readFile(path.resolve(pkg,'bin/sculta-mcp.mjs'));
   await mkdir(out,{recursive:true});
   const child=spawn(process.execPath,[path.resolve(pkg,'bin/sculta-mcp.mjs')],{cwd:out,windowsHide:true,stdio:['pipe','pipe','inherit']});
   const rl=createInterface({input:child.stdout}),it=rl[Symbol.asyncIterator]();
@@ -39,5 +40,17 @@ export async function checkServer(pkg,out){
   }finally{clearTimeout(timer);rl.close();child.stdin.end();child.kill()}
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- await checkServer(process.argv[2]||'.art-tools/sculta/node_modules/sculta-3d',path.resolve(process.argv[3]||'out/sculta-lab/mcp'));
+  const usage = "Usage: node skills/asset-3d-pipeline/scripts/sculta-mcp-check.mjs PACKAGE_DIR [OUTPUT_DIR]";
+  if (process.argv.length === 2 || process.argv.slice(2).some(arg => arg === "--help" || arg === "-h")) {
+    console.log(usage);
+  } else {
+    try {
+      if (process.argv[2].startsWith("-") || process.argv.length > 4) throw Error(usage);
+       await checkServer(process.argv[2]||'.art-tools/sculta/node_modules/sculta-3d',path.resolve(process.argv[3]||'out/sculta-lab/mcp'));
+    } catch (err) {
+      const message = String(err?.message ?? err).split(/\r?\n/, 1)[0];
+      console.error("Sculta mcp-check: " + message);
+      process.exitCode = 3;
+    }
+  }
 }
