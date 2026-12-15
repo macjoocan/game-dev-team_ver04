@@ -138,5 +138,5 @@ export function makeEquipment(root) {
       item.model.getObjectByName('Equipped_'+source.name).matrixWorld.elements.map((n,i)=>Math.abs(n-source.matrixWorld.elements[i]))));
     return out;
   }
-  return {mounts,equip,isolate,read,seeGrip,gripSize:[size.x,size.y,size.z],frames:{right:rightLocal,left:leftLocal}};
+  return {mounts,equip,isolate,read,seeGrip,getTemplate:key=>Object.hasOwn(templates,key)?templates[key]:null,gripSize:[size.x,size.y,size.z],frames:{right:rightLocal,left:leftLocal}};
 }

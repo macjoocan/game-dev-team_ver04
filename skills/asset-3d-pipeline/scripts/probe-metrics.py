@@ -10,7 +10,7 @@ Rig + motion check (blender-rig-check.py output, one model per file, clips as co
     python probe-metrics.py --rig-check w0.json --rig-check w3.json [--keys Chase,G_Chase_b]
 
 Thresholds are provisional flags, not verdicts. Override with --thresholds t.json.
-Exit: 0 = no flag exceeded / 1 = some flag exceeded / 3 = nothing measurable.
+Exit: 0 = no flag exceeded / 1 = some flag exceeded / 3 = no measurements or incomplete requested clips.
 Standard library + numpy only. Input format: references/propose-probe-compose.md.
 """
 import argparse
@@ -236,9 +236,13 @@ def rig_rows(d, keys, prefix):
             + f"·끝 {cr.get('trim_frames')}프레임 제외"]
     rows = []
     for clip, c in (d.get("clips") or {}).items():
+        if not isinstance(c, dict) or c.get("skipped") or c.get("frames") == 0:
+            continue
         if keys and clip not in keys:
             continue
         m = {k: c[src] for k, src in RIG_MAP.items() if c.get(src) is not None}
+        if keys and not m:
+            continue
         for k in ("open_edges", "triangles"):
             if model.get(k) is not None:
                 m[k] = model[k]
@@ -307,16 +311,27 @@ def main():
         d = load(c)
         m, notes = raw_metrics(d, ref, a)
         cols.append((d.get("candidate") or os.path.basename(c), m, [f"clip {d.get('clip', '?')}"] + notes))
-    keys = set(filter(None, a.keys.split(",")))
+    keys = {k.strip() for k in a.keys.split(",") if k.strip()}
+    missing = []
+
+    def add_rows(rows, tag, prefix):
+        cols.extend((f"{tag}:{k}" if prefix else k, m, notes) for k, m, notes in rows)
+        available = {k for k, metrics, _ in rows if metrics}
+        for key in sorted(keys - available):
+            name = f"{tag}:{key}"
+            missing.append(name)
+            if not any(k == key for k, _, _ in rows):
+                cols.append((name, {}, ["요청한 클립 없음"]))
+
     for u in a.unity_metrics:
         with open(u, encoding="utf-8") as fp:
             rows = unity_rows(json.load(fp), keys)
         tag = os.path.basename(os.path.dirname(os.path.abspath(u)))
-        cols += [(f"{tag}:{k}" if len(a.unity_metrics) > 1 else k, m, n) for k, m, n in rows]
+        add_rows(rows, tag, len(a.unity_metrics) > 1)
     for r in a.rig_check:
         d = load(r)
         tag = d.get("candidate") or os.path.splitext(os.path.basename(r))[0]
-        cols += rig_rows(d, keys, tag if len(a.rig_check) > 1 else "")
+        add_rows(rig_rows(d, keys, ""), tag, len(a.rig_check) > 1)
     if not cols:
         print("측정 불가: 입력 없음", file=sys.stderr)
         sys.exit(3)
@@ -330,6 +345,8 @@ def main():
     if a.rig_check:
         lines.append("- 리그 검사 입력: 바닥은 기본 자세 최저점. rig_* 지표는 원시 프레임 지표(foot_slide_cm 등)와 정의가 달라 따로 둔다.")
     lines.append("- 임시 기준은 표시용이다. 채택은 렌더와 함께 사람이 정한다. 수치 하나로 결론 내지 않는다.")
+    if missing:
+        lines.append("- 측정 불가 · 클립 또는 지표 누락 " + ", ".join(missing))
     text = "\n".join(lines)
     print(text)
     if a.md:
@@ -338,8 +355,8 @@ def main():
     if a.out:
         with open(a.out, "w", encoding="utf-8") as fp:
             json.dump({"candidates": [{"name": n, "metrics": m, "notes": no} for n, m, no in cols],
-                       "exceeded": over}, fp, ensure_ascii=False, indent=1)
-    if not any_m:
+                       "exceeded": over, "missing": missing}, fp, ensure_ascii=False, indent=1)
+    if not any_m or missing:
         sys.exit(3)
     sys.exit(1 if over else 0)
 

@@ -1,0 +1,129 @@
+﻿<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>은발 전령 · 손과 소품</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px;max-width:1440px;background:#0c131d;color:#eaf1f8;font:15px system-ui;font-variant-numeric:tabular-nums}
+header,nav,.row,footer{display:flex;gap:14px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between}
+h1{font-size:24px;margin:0}header span,small,footer,p{color:#a8b9cf}p{margin:8px 0 20px}
+button,select{font:inherit;cursor:pointer;background:#192534;color:inherit;border:1px solid #3a5168;padding:8px 14px;border-radius:6px}
+button:first-child{background:#83dfcc;color:#0c2131;font-weight:700}input{accent-color:#83dfcc}
+#time{flex:1;min-width:110px}.row{gap:2px;margin-top:14px}article{flex:1;background:#172536;padding:10px;text-align:center}
+h2{font-size:16px;margin:0 0 6px}strong{color:#92e7d5}canvas{display:block;width:100%;height:clamp(290px,46vh,540px)}
+#stats{margin:0}#stats article{padding:12px 14px;text-align:left}.num{display:flex;justify-content:space-between;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding-top:10px}
+.grid span{border-radius:4px;background:#213648;padding:5px 1px;text-align:center;font-size:14px}
+.grid small{display:block;font-size:12px}.grid .bad{background:#572f37;color:#ffb3a3}.grid .near{background:#164942;color:#a8ffeb}
+footer{font-size:13px;margin-top:14px}label{display:flex;align-items:center;gap:5px}
+@media(max-width:780px){body{padding:8px;font-size:12px}.grid{grid-template-columns:repeat(2,1fr)}h2{font-size:13px}#stats article{padding:5px}.num{display:block;font-size:12px}.grid span{font-size:11px}article{padding:5px}nav{gap:6px}}
+</style>
+<header><h1>은발 전령 · 오른손 접촉 비교</h1><span id="desc"></span></header>
+<p>같은 자세에서 공의 위치와 손가락·손목 피부를 비교합니다. 세 화면 모두 같은 시점입니다.</p>
+<nav><button id="play">재생</button><select id="clip" aria-label="동작"></select>
+<select id="camera" aria-label="카메라"><option value="palm">손바닥</option><option value="side">측면</option><option value="back">뒷면</option><option value="wide">전신</option></select>
+<button id="half">0.500초</button><button id="peak">0.567초</button><button id="reset">0.700초</button>
+<label><input type="checkbox" id="clear">공 반투명</label>
+<label><input type="checkbox" id="hide">공 숨기기</label>
+<input id="time" type="range" min="0" step="1" aria-label="프레임"><output id="clock"></output></nav>
+<section class="row" id="titles"></section><canvas id="screen"></canvas>
+<section class="row" id="stats"></section>
+<footer><span>손가락과 공 사이 거리(mm) · 음수는 관통, 양수는 간격</span><span>손목 늘어남은 기본 자세 대비 최대 모서리 증가량입니다.</span></footer>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+import {GLTFLoader} from './GLTFLoader.js';
+const $=id=>document.getElementById(id),data=await (await fetch('./contact.json')).json();
+const renderer=new T.WebGLRenderer({canvas:$('screen'),antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setScissorTest(true);
+$('desc').textContent='구형 소품 · 반지름 '+data.radius+'mm · '+data.fps+'fps';
+const palm=data.comparison==='palm';
+const names=palm?{base:'이전 보정본',soft:'손 가중치만 보정',smooth:'가중치 + 엄지 굽힘'}:
+ {base:'이전 위치',soft:'공 위치만 조정',smooth:'공 위치 + 손가락·손목 보정'};
+if(palm)document.querySelector('p').textContent='뼈 배치와 공 위치는 같습니다. 공을 숨기면 손목을 돌릴 때 엄지가 어떻게 움직이는지 볼 수 있습니다.';
+const rows=await Promise.all(data.models.map(async model=>{
+ const {scene,animations}=await new GLTFLoader().loadAsync('./'+model.id+'.glb');
+ let mesh;
+ scene.traverse(o=>{if(o.isSkinnedMesh)mesh=o;else if(o.isMesh)o.visible=false;});
+ const hand=mesh.skeleton.getBoneByName('RightHand');
+ const orb=new T.Mesh(new T.SphereGeometry(data.radius/1000,80,56),
+   new T.MeshStandardMaterial({color:0x28adad,roughness:.26,metalness:.25,transparent:true}));
+ orb.position.fromArray(model.center).multiplyScalar(.001);hand.add(orb);
+ const rim=new T.Mesh(new T.TorusGeometry(data.radius/1000,.00045,8,100),
+  new T.MeshStandardMaterial({color:0xf6c783,roughness:.4,metalness:.35}));
+ rim.rotation.set(.6,.2,.35);orb.add(rim);
+ const light=new T.DirectionalLight(0xffedcd,2.7);light.position.set(1,3,2);
+ const fill=new T.DirectionalLight(0xb9dcff,1.5);fill.position.set(-2,0,-2);
+ scene.add(new T.HemisphereLight(0xf6f5ff,0x8ea7ce,1.65),light,fill);
+ return {scene,hand,orb,model,animations,mixer:new T.AnimationMixer(scene)};
+}));
+for(const r of rows){
+ const title=document.createElement('article');title.innerHTML='<h2>'+names[r.model.id]+'</h2><strong></strong>';
+ $('titles').append(title);r.note=title.lastChild;
+ const panel=document.createElement('article');
+ panel.innerHTML='<div class="num"><span></span><span></span></div><div class="grid"></div>';
+ $('stats').append(panel);r.panel=panel;
+ for(const label of ['엄지','검지','중지','약지','새끼']){
+  const col=document.createElement('span');col.innerHTML='<small>'+label+'</small><b></b>';panel.lastChild.append(col);
+ }
+}
+for(const c of rows[0].model.clips)$('clip').add(new Option(c.name,c.name));
+let playing=false,clock=0,active;
+const camera=new T.OrthographicCamera(-1,1,1,-1,.001,10);
+function render(){
+ const frame=Number($('time').value),t=active.frames[frame].t;
+ const w=$('screen').clientWidth/rows.length,h=$('screen').clientHeight;
+ $('clock').value=t.toFixed(3)+'초 · '+frame+'f';
+ for(const [i,r] of rows.entries()){
+  r.mixer.setTime(t);r.scene.updateMatrixWorld(true);
+  const row=r.model.clips.find(c=>c.name===active.name).frames[frame];
+  r.note.textContent='최대 관통 '+row.depth.toFixed(2)+' mm';
+  r.note.style.color=row.depth>.1?'#ffab94':'';
+  r.panel.firstChild.firstChild.textContent='손목 늘어남 '+row.wrist.toFixed(2)+' mm';
+  r.panel.firstChild.lastChild.textContent='손 늘어남 '+row.hand.toFixed(2)+' mm';
+  for(const [j,cell] of [...r.panel.lastChild.children].entries()){
+   const v=row.gaps[j];cell.lastChild.textContent=v.toFixed(1);cell.className=v<-.1?'bad':v<1?'near':'';
+  }
+  const mode=$('camera').value,wide=mode==='wide';
+  const dir=new T.Vector3(...({side:[1,.2,0],back:[0,.15,-1],wide:[0,0,1],palm:[-.9,.7,.45]})[mode]);
+  const target=new T.Vector3(-.025,.063,0).applyMatrix4(r.hand.matrixWorld);
+  camera.up.set(0,1,0);
+  if(mode==='palm'){
+   const q=r.hand.getWorldQuaternion(new T.Quaternion());
+   dir.applyQuaternion(q);camera.up.applyQuaternion(q);
+  }
+  if(wide)target.set(0,1,0);
+  const span=(wide?1.12:.107)*Math.max(1,h/w);
+  camera.left=-(camera.right=span*w/h);camera.bottom=-(camera.top=span);
+  camera.position.copy(dir.normalize().multiplyScalar(wide?3:.175)).add(target);
+  camera.lookAt(target);camera.updateProjectionMatrix();
+  r.orb.visible=!$('hide').checked;r.orb.material.opacity=$('clear').checked ? .28 : 1;
+  r.orb.material.depthWrite=!$('clear').checked;
+  renderer.setScissor(i*w,0,w-2,h);renderer.setViewport(i*w,0,w-2,h);
+  renderer.setClearColor(0x121f30);renderer.render(r.scene,camera);
+ }
+}
+function stop(){playing=false;$('play').textContent='재생';}
+function reset(){
+ stop();active=rows[0].model.clips.find(c=>c.name===$('clip').value);
+ $('time').max=active.frames.length-1;$('time').value=active.name==='Attack'?Math.round(.7*data.fps):0;
+ for(const r of rows){
+  r.mixer.stopAllAction();const a=r.mixer.clipAction(r.animations.find(c=>c.name===active.name)).setLoop(T.LoopOnce,1);
+  a.clampWhenFinished=true;a.play();
+ }
+ render();
+}
+function animate(){
+ if(!playing)return;
+ const next=Math.floor((performance.now()-clock)*data.fps/1000)%active.frames.length;
+ if(next!==Number($('time').value)){$('time').value=next;render();}
+ requestAnimationFrame(animate);
+}
+$('play').onclick=()=>{if(playing)return stop();playing=true;$('play').textContent='정지';clock=performance.now()-Number($('time').value)*1000/data.fps;animate();};
+function focusFrame(t){
+ $('clip').value='Attack';reset();$('time').value=Math.round(t*data.fps);render();
+}
+for(const [id,t] of [['half',.5],['peak',17/30],['reset',.7]])$(id).onclick=()=>focusFrame(t);
+$('clip').onchange=reset;$('time').oninput=()=>{stop();render();};
+for(const id of ['camera','clear','hide'])$(id).onchange=render;
+function size(){renderer.setSize($('screen').clientWidth,$('screen').clientHeight,false);}
+window.onresize=()=>{size();render();};size();focusFrame(palm?.5:.7);document.body.dataset.ready='yes';
+</script></html>

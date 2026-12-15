@@ -1,0 +1,13 @@
+﻿{
+ "heroTypes":{"courier":"bladeShield"},
+ "types":{"bladeShield":{"right":"weapon_attach_r","left":"shield_attach_l"}},
+ "models":{"original":{"side":"right"},"shield":{"side":"left"},"short":{"side":"right"},"wide":{"side":"right"}},
+ "entries":[
+  {"id":"paired","label":"기본 검 + 방패","type":"bladeShield","hands":{"right":"original","left":"shield"},"profile":"normal"},
+  {"id":"light","label":"청록 단검 + 방패","type":"bladeShield","hands":{"right":"short","left":"shield"},"profile":"normal"},
+  {"id":"heavy","label":"넓은 손잡이 + 방패","type":"bladeShield","hands":{"right":"wide","left":"shield"},"profile":"wide"},
+  {"id":"short","label":"청록 단검만","type":"bladeShield","hands":{"right":"short"},"profile":"normal"},
+  {"id":"shield","label":"방패만","type":"bladeShield","hands":{"left":"shield"},"profile":"open"},
+  {"id":"empty","label":"장착 해제","type":"bladeShield","hands":{},"profile":"open"}
+ ]
+}

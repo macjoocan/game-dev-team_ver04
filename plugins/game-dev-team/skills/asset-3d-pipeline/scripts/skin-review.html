@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>캐릭터 · 변형 비교</title>
+<style>
+*{box-sizing:border-box}body{background:#101722;color:#edf3fb;font:15px system-ui;margin:0 auto;max-width:1440px;padding:22px}
+header,nav,footer,#titles{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}
+h1{font-size:23px;margin:0}p,small{color:#adc1d5}small{display:block;margin-top:5px;font-size:13px}
+button,select{background:#202e41;color:inherit;border:1px solid #435067;padding:9px 12px;border-radius:7px;font:inherit;cursor:pointer}
+button:first-child{background:#92edd6;color:#142e30;font-weight:bold}input{accent-color:#81e4cd}#time{flex:1;min-width:130px}
+#titles{gap:0;margin:17px 0 0}article{flex:1;background:#192433;text-align:center;padding:12px;border-right:2px solid #101722}
+canvas{width:100%;height:min(60vh,630px);display:block}footer{justify-content:space-between;font-size:14px;color:#bfd1e4;padding-top:12px}
+#flag{color:#ff9986}output{font-variant-numeric:tabular-nums}
+@media(max-width:760px){body{padding:8px;font-size:13px}canvas{height:43vh}article{padding:6px}button,select{padding:7px}small{font-size:11px}}
+</style>
+<header><h1>캐릭터 · 피부 변형 비교</h1><span id="flag">데이터를 읽고 있어요</span></header>
+<p>같은 시점의 모서리를 비교합니다. 붉을수록 기본 자세보다 많이 늘어났거나 이음새가 벌어진 곳입니다.</p>
+<nav><select id="mode" aria-label="비교 대상"><option value="skin">가중치 비교</option><option value="combined">경량화와 손 비교</option><option value="fix">오른손 수정 전후</option></select><button id="play">재생</button><select id="clip" aria-label="동작"></select>
+<button id="worst">원본 최대 변형</button>
+<select id="angle" aria-label="시점"><option value="0">정면</option><option value="1.57">측면</option><option value="3.14159" selected>뒷면</option></select>
+<label><input id="zoom" type="checkbox" checked> 변형 부위·손 확대</label>
+<label><input id="map" type="checkbox" checked> 열 지도</label>
+<input type="range" min="0" step="1" id="time" aria-label="프레임"><output id="at"></output></nav>
+<section id="titles"></section><canvas id="view"></canvas>
+<footer><span id="scale"></span><span>표시값은 현재 프레임의 최대 변화량입니다.</span></footer>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+import {GLTFLoader} from './GLTFLoader.js';
+import {topology,strain} from './skin-strain.mjs';
+const $=id=>document.getElementById(id);
+const report=await (await fetch('report.json')).json();
+const renderer=new T.WebGLRenderer({canvas:$('view'),antialias:true});
+renderer.setPixelRatio(Math.min(2,devicePixelRatio));
+const titles={original:'원본',soft:'약한 보정',joint:'강한 보정',combined:'경량화 합본',hand:'오른손 보정',previous:'이전 손 자세',lod:'경량화'};
+const all=await Promise.all(report.models.map(async data=>{
+  const {scene,animations}=await new GLTFLoader().loadAsync(data.id+'.glb');
+  const mixer=new T.AnimationMixer(scene);
+  let mesh;
+  scene.traverse(o=>{if(o.isSkinnedMesh)mesh=o;else if(o.isMesh)o.visible=false;});
+  scene.updateMatrixWorld(true);
+  const geo=mesh.geometry,base=mesh.material;
+  const pts=Array.from({length:geo.attributes.position.count},(_,i)=>new T.Vector3().fromBufferAttribute(geo.attributes.position,i).applyMatrix4(mesh.matrixWorld));
+  const top=topology(pts,geo.index.array),heat=new Float32Array(pts.length);
+  const colors=new T.BufferAttribute(new Float32Array(pts.length*3),3);geo.setAttribute('color',colors);
+  const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.84,side:T.DoubleSide});
+  scene.add(new T.HemisphereLight(0xffffff,0xa5bacc,1.7));
+  for(const z of [-3,3]){const light=new T.DirectionalLight(0xfff8eb,1.65);light.position.set(2,3,z);scene.add(light);}
+  return {scene,mixer,animations,mesh,base,pts,top,heat,colors,mat,data};
+}));
+let list;
+const canCompare=all.some(r=>r.data.id==='combined'||r.data.id==='hand');
+$('mode').hidden=!canCompare;
+const hasPrevious=all.some(r=>r.data.id==='previous');
+$('mode').querySelector('[value=fix]').disabled=!hasPrevious;
+if(hasPrevious&&new URLSearchParams(location.search).get('mode')==='fix'){
+  $('mode').value='fix';$('map').checked=false;$('angle').value='1.57';
+}
+function arrange(){
+ const ids={skin:['original','soft','joint'],combined:['original','combined','hand'],fix:['original','previous','hand']};
+ list=all.filter(r=>ids[$('mode').value].includes(r.data.id));
+ $('titles').replaceChildren();
+ for(const row of list){
+ const box=document.createElement('article');box.textContent=titles[row.data.id]||row.data.id;
+ row.note=document.createElement('small');box.append(row.note);$('titles').append(box);
+}
+ }
+arrange();
+for(const c of list[0].data.clips)$('clip').add(new Option(c.name,c.name));
+if(list[0].data.clips.some(c=>c.name==='Attack'))$('clip').value='Attack';
+let active,running=false,origin=0;
+const cold=new T.Color(0x769bb3),warm=new T.Color(0xffb456),hot=new T.Color(0xfb261f),color=new T.Color();
+$('scale').textContent='청회색 0mm · 주황 '+report.thresholdMm+'mm · 빨강 '+2*report.thresholdMm+'mm 이상';
+function resize(){
+ const canvas=$('view');renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
+}
+function draw(){
+ const frame=Number($('time').value),t=active.frames[frame][0];
+ $('at').value=t.toFixed(3)+'초 · '+frame+'f';
+ const w=$('view').clientWidth/list.length,h=$('view').clientHeight;
+ const camera=new T.OrthographicCamera(),target=new T.Vector3();
+ renderer.setScissorTest(true);
+ for(const [i,r] of list.entries()){
+   r.mixer.setTime(t);r.scene.updateMatrixWorld(true);
+   r.heat.fill(0);
+   for(let j=0;j<r.pts.length;j++)r.mesh.getVertexPosition(j,r.pts[j]).applyMatrix4(r.mesh.matrixWorld);
+   const s=strain(r.pts,r.top,r.heat);
+   r.note.textContent='늘어남 '+s.stretch.toFixed(1)+' mm · 틈 '+s.gap.toFixed(2)+' mm';
+   r.mesh.material=$('map').checked?r.mat:r.base;
+   if($('map').checked){
+    for(let j=0;j<r.pts.length;j++){
+      const v=Math.min(2,r.heat[j]/report.thresholdMm);
+      if(v>1)color.copy(warm).lerp(hot,v-1);else color.copy(cold).lerp(warm,v);
+      r.colors.setXYZ(j,color.r,color.g,color.b);
+    }
+    r.colors.needsUpdate=true;
+   }
+   const hand=$('mode').value!=='skin'&&r.mesh.skeleton.getBoneByName('RightHand');
+   const zoom=$('zoom').checked&&(hand||active.peak);
+   if(!i){
+    if(zoom&&hand)hand.getWorldPosition(target);
+    else if(zoom)target.lerpVectors(r.pts[active.peak.a],r.pts[active.peak.b],.5);
+    else new T.Box3().setFromPoints(r.pts).getCenter(target);
+   }
+   const a=Number($('angle').value),span=(zoom ? (hand ? .15 : .245) : 1.06)*Math.max(1,h/w*.77);
+   camera.left=-(camera.right=span*w/h);camera.bottom=-(camera.top=span);
+   camera.position.set(Math.sin(a)*4,0,Math.cos(a)*4).add(target);
+   camera.lookAt(target);camera.updateProjectionMatrix();
+   renderer.setScissor(i*w,0,w-2,h);renderer.setViewport(i*w,0,w-2,h);
+   renderer.setClearColor(0x17202c);renderer.render(r.scene,camera);
+ }
+}
+function stop(){running=false;$('play').textContent='재생';}
+function reset(){
+ stop();active=list[0].data.clips.find(c=>c.name===$('clip').value);
+ for(const r of list){
+  r.mixer.stopAllAction();
+  const a=r.mixer.clipAction(r.animations.find(c=>c.name===active.name)).setLoop(T.LoopOnce,1);
+  a.clampWhenFinished=true;a.play();
+ }
+ $('time').max=active.frames.length-1;$('time').value=active.peak?.frame??0;
+ $('flag').textContent='원본 최대 늘어남 '+active.maxStretchMm.toFixed(2)+' mm';draw();
+}
+function animate(){
+ if(!running)return;
+ const f=Math.floor((performance.now()-origin)*report.fps/1000)%active.frames.length;
+ if(f!==Number($('time').value)){$('time').value=f;draw();}
+ requestAnimationFrame(animate);
+}
+$('play').onclick=()=>{if(running)return stop();running=true;$('play').textContent='정지';origin=performance.now()-Number($('time').value)*1000/report.fps;animate();};
+$('time').oninput=()=>{stop();draw();};
+function focusHand(){
+ if($('mode').value!=='fix')return;
+ $('map').checked=false;$('zoom').checked=true;
+ if(active.name==='Attack')$('time').value=Math.round(.7*report.fps);
+ draw();
+}
+$('mode').onchange=()=>{arrange();reset();focusHand();};
+$('clip').onchange=reset;$('worst').onclick=reset;
+for(const id of ['map','zoom','angle'])$(id).onchange=draw;
+window.onresize=()=>{resize();draw();};
+resize();reset();focusHand();document.body.dataset.ready='yes';
+</script></html>

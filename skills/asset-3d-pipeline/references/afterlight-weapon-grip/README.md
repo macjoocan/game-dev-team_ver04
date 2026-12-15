@@ -66,3 +66,31 @@ Traveler 첫 베기 37프레임에서는 손가락이 같은 쥐기 자세를 �
 | 54.0mm | 24.1mm에서 12.6mm |
 
 이 깊이는 같은 검지 표면 정점을 사각 손잡이와 비교한 값이다. 손잡이 폭을 바꾼 실험에서는 길이를 유지했다. 두 손이 같은 무기를 쥐는 대검과 활시위는 별도의 보조손 목표와 모션 검수가 필요하다.
+
+## 장비 ID로 양손을 함께 바꾸기
+
+[장비 표 예제](courier-equipment.json)는 은발 전령의 모델 네 개로 여섯 조합을 만든다.
+[장비 표 연결 도구](../../scripts/equipment-catalog.mjs)는 캐릭터에 맞는 항목만 반환한다.
+Silent Hope의 직업별 장비 종류와 손별 연결 구조를 참고했다.
+모델과 자세는 은발 전령의 것을 쓴다. 원본 게임 자료는 필요 없다.
+
+`heroTypes`는 캐릭터별 장비 종류를 정한다.
+`types`는 종류별 좌우 연결점 이름을 정한다.
+`models`는 모델마다 허용하는 손을 지정한다.
+`entries`의 ID를 고르면 양손 모델을 한 번에 교체한다.
+손을 생략하거나 null로 두면 해당 손에서 장비를 뺀다.
+
+```js
+import {bindEquipmentCatalog} from '../../scripts/equipment-catalog.mjs';
+
+const rig = {weapon_attach_r:'right', shield_attach_l:'left'};
+const sets = bindEquipmentCatalog(data, 'courier', rig, gear.getTemplate, gear.mounts);
+const profile = sets.equip('light');
+```
+
+data는 예제 JSON을 읽은 값이다. gear는 makeEquipment가 반환한 객체다.
+재생 중인 동작을 그대로 두고 반환값 profile에 맞는 손가락 자세를 적용한다.
+모델은 미리 불러온다. 오른손은 RightHand, 왼쪽 방패는 LeftForeArm을 따른다.
+모델이 없거나 손이 뒤바뀐 경우에는 교체 전에 오류를 낸다.
+모델 크기를 바꾸면 기존 ID와 겹치지 않는 별도 모델 ID를 쓴다.
+양손 연결 검사와 손가락이 모델에 파묻히는 검사는 따로 진행한다.

@@ -47,6 +47,17 @@ Blender MCP가 붙어 있으면 모델링·머티리얼 세팅·리깅/애니메
 - 시작 전에 `references/lessons/`를 훑고, 끝나면 채택 이유와 교훈을 같은 형식으로 남긴다. 검사 통과는 외형 승인이 아니다.
 - 절차·지표 표준표·입력 형식: [references/propose-probe-compose.md](references/propose-probe-compose.md)
 
+## 모션 중 메시가 늘어날 때
+
+[피부 변형 비교와 경량화](references/lessons/2026-12-15-skin-review.md)에서 원본과 보정본을 같은 시점에 본다. 손 자세와 경량화 후보는 따로 검수한다.
+
+- [변형 비교](scripts/skin-review.mjs)는 [모서리와 이음새 계산](scripts/skin-strain.mjs)을 이용해 보정 후보와 열 지도를 만든다.
+- [캐릭터 경량화](scripts/protected-lod.mjs)는 이음새와 관절 부근의 정점을 보호한다.
+- 사람형 GLB의 자세와 장착을 함께 보정할 때는 [자동 검수 절차](references/rig-pipeline.md)를 따른다. [실행 도구](scripts/rig-pipeline.mjs)가 [뼈와 관절](scripts/rig-solver.mjs), [손과 소품](scripts/rig-contact.mjs)을 검사한다. [비교 화면](scripts/rig-review.html)에서 세 후보를 확인한다.
+- [손 표면 접촉 검사](scripts/hand-contact.mjs)는 은발 전령과 구형 소품의 간격을 잰다. [비교 화면](scripts/hand-contact.html)에서 손가락별 거리와 손목 변형을 확인한다.
+- [오른손 자세 시험](scripts/hand-fit.mjs)은 엄지를 유지하고 네 손가락의 굽힘을 조절한다. 은발 전령 리그에서 쓴다.
+- [동작 보정](scripts/motion-filter.mjs)은 지정한 프레임의 자세를 보존하며 회전 변화를 줄인다.
+
 ## 전투 모션과 손목 보정
 
 게임에서 쓰는 체형·무기·연타 순서를 먼저 고정한다. 손목이 접히는 프레임에서 두 뼈의 가중치만 바꾼 후보를 원본과 비교한다. 무기가 몸을 통과하면 장착 위치와 공격 궤적도 따로 확인한다. [보정 도구와 인게임 비교 방법](references/combat-motion-review.md)
@@ -58,7 +69,9 @@ Blender MCP가 붙어 있으면 모델링·머티리얼 세팅·리깅/애니메
 - 몸과 옷이 같은 기본 자세에 있으면 [가중치 전사 도구](scripts/transfer-skin-weights.py)로 최근접 표면과 신뢰도 기반 보정을 비교한다. 별도 Blender 파일에 저장한다.
 - [Toyxyz 베이크 도구](scripts/bake-toyxyz.py)는 같은 기준 자세와 뼈 매핑으로 회전 복사와 보정 후보를 만든다. 원본에서 디딘 구간을 한 번 정하고 두 후보의 같은 발끝을 잰다. 검사기 `--contact-reference`는 원본 검사 JSON을 받는다. `--embedded-world`는 클립에 월드 이동이 들어 있을 때 쓴다. 게임이 캐릭터를 이동시키면 `--stage-motion`으로 프레임별 이동·회전을 전달한다.
 - [동작 전환 도구](scripts/bake-motion-transition.py)는 재생 순서를 정한 JSON을 받아 기본 전환과 관성 보정 클립을 GLB에 추가한다. 도트 모션은 게임 표시 속도에서 `STEP`으로 비교한다. 베기 진입과 대기 복귀는 각각 판정한다. [은발 전령 실측과 후보 선택](references/lessons/2026-12-04-afterlight-courier.md)
+- [장비 표 연결](scripts/equipment-catalog.mjs)은 캐릭터에 맞는 장비 ID를 고른다. [예제 표](references/afterlight-weapon-grip/courier-equipment.json)에서 손별 모델과 자세를 지정한다.
 - [무기 교체 모듈](scripts/weapon-attachment.mjs)은 무기의 손잡이 기준점을 캐릭터의 장착 뼈에 맞춘다. 검과 방패를 함께 바꿀 수 있다. 손잡이 굵기가 바뀌면 그 규격의 손가락 자세를 고른다. [은발 전령의 검 두 자루와 방패로 확인하기](references/afterlight-weapon-grip/README.md)
+- 장착 무기가 깜빡이면 칼날·손잡이·가드를 함께 검사한다. Blender 검사는 같은 평면에 겹친 삼각형과 UV 누락을 보고한다. 수정 후에는 같은 입력을 재생해 손과 칼끝의 궤적도 비교한다. [장비 메시 검사](scripts/blender-prop-qa.py) · [선택 도구 설치와 실행](../../scripts/art-tools-guide.md#장착-무기의-면-겹침-검사)
 - 달리기·연타·무기 교체는 같은 입력으로 두 번 재생한다. 처음 갈리는 프레임에서 전신과 손을 함께 본다. [은발 전령 3D 전투 리플레이](references/afterlight-weapon-grip/combat-replay.md)
 
 ## 3D 모델로 도트 스프라이트 만들기

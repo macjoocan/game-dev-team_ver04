@@ -1,0 +1,119 @@
+﻿<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D 모션 검수</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1450px;padding:22px;background:#0c1621;color:#eee;font:15px system-ui;font-variant-numeric:tabular-nums}
+h1{font-size:22px;margin:0 auto 0 0}header,nav,footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#panels, #stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}article{background:#1c3144;padding:11px;text-align:center}
+#panels{margin-top:18px}small,footer,p{color:#b4cadd}strong{color:#8de7d3}button,select{font:inherit;padding:7px 11px;border-radius:6px;background:#192e40;color:inherit;border:1px solid #446075;cursor:pointer}
+button:first-child{background:#86e3ce;color:#102838;font-weight:700}button:disabled{opacity:.55;cursor:auto}
+input{accent-color:#86e3ce;flex:1;min-width:110px}canvas{display:block;width:100%;height:clamp(265px,46vh,650px)}
+nav{margin-top:14px}footer{margin-top:14px;font-size:13px}a{color:inherit}small{display:block;margin-top:5px}
+em{color:#ffc38f;font-style:normal}#tracks{display:flex;gap:1px;height:12px;margin:10px 0}#tracks span{flex:1;background:#345267;cursor:pointer}#tracks .flag{background:#b47550}#tracks .on{background:#95ffdc}
+@media(max-width:780px){body{font-size:12px;padding:8px}article{padding:6px}button,select{padding:5px}nav{gap:4px}}
+</style>
+<header><h1>3D 모션 검수</h1><span id="clip"></span><a href="report.json">측정 기록</a></header>
+<p id="info"></p>
+<div id="panels"></div><canvas id="screen"></canvas><div id="stats"></div>
+<nav><button id="play">재생</button><select id="speed" aria-label="배속"><option value=".25">0.25배속</option><option value=".5">0.5배속</option><option value="1">1배속</option></select>
+<select id="view" aria-label="시점"><option value="full">전신</option><option value="front">정면</option><option value="wrist">손목 확대</option><option value="hand">오른손</option></select>
+<input type="range" id="frame" min="0" value="0" aria-label="시점 선택"><output id="clock"></output></nav>
+<div id="tracks"></div>
+<nav><select id="which" aria-label="검수 후보"></select><select id="reason" aria-label="검수 항목"></select>
+<button id="prev">이전 경고</button><button id="next">다음 경고</button><button id="peak">최댓값</button><span id="issues"></span></nav>
+<footer>주황색은 기준을 넘은 측정 시점입니다. 수치가 낮아도 장비가 자연스럽게 보이는지 직접 확인하세요.</footer>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script><script type="module">
+import * as T from 'three';
+import {GLTFLoader} from './GLTFLoader.js';
+const $=id=>document.getElementById(id),report=await (await fetch('./report.json')).json();
+const labels={base:'변환 직후',soft:'약한 보정',strong:'강한 보정'};
+const metrics={inset:'손잡이 겹침',worstGap:'손가락 간격',gap:'평균 간격',bend:'손목 꺾임',twistRate:'손목 비틀림',worldRate:'손 전체 회전',elbow:'팔꿈치 꺾임',reverse:'팔꿈치 역꺾임'};
+const label=k=>k.includes('.')?(k[0]==='R'?'오른쪽 ':'왼쪽 ')+metrics[k.split('.')[1]]:metrics[k];
+const render=new T.WebGLRenderer({canvas:$('screen'),antialias:true});
+const eye=new T.OrthographicCamera(-1,1,1,-1,.001,100),height=report.target.height;
+render.setScissorTest(true);
+const list=await Promise.all(report.models.map(async model=>{
+ const {scene,animations}=await new GLTFLoader().loadAsync('./'+model.id+'.glb');
+ scene.traverse(o=>o.frustumCulled=false);
+ const hand=scene.getObjectByName(T.PropertyBinding.sanitizeNodeName(report.target.joints.handR.name));
+ const mixer=new T.AnimationMixer(scene),action=mixer.clipAction(animations[0]).setLoop(T.LoopOnce,1);
+ action.clampWhenFinished=true;action.play();
+ scene.add(new T.HemisphereLight(0xfafaff,0x99b4cd,1.8));
+ const light=new T.DirectionalLight(0xffefd5,2.6);light.position.set(-3,4,3);scene.add(light);
+ scene.add(new T.GridHelper(12,24,0x436176,0x253849));
+ return {model,scene,hand,mixer};
+}));
+const rows=list[0].model.rows;
+for(const r of list){
+ const m=r.model,title=document.createElement('article');
+ title.innerHTML='<a href="'+m.id+'.glb">'+labels[m.id]+'</a>　'+m.flagged+' / '+rows.length+' 경고';
+ if(m.id===report.firstReview)title.style.color='#8de7d3';
+ $('panels').append(title);r.note=document.createElement('article');$('stats').append(r.note);
+ $('which').add(new Option(labels[m.id],m.id));
+}
+$('clip').textContent=report.clip+' · '+(report.prop.proxy?'검사용 상자':report.prop.name);
+$('info').textContent='먼저 볼 후보는 '+labels[report.firstReview]+'입니다. '+(report.tradeoffs.length?'기존보다 최대치가 커진 항목은 '+report.tradeoffs.map(label).join(', ')+'입니다.':'')+
+ (Object.values(report.elbow).some(v=>v.mode==='unknown')?' 팔꿈치 방향 미확인.':'');
+for(const k of Object.keys(report.models[0].peaks))if(k!=='gap')$('reason').add(new Option(label(k),k));
+$('which').value=report.firstReview;$('reason').value='R.twistRate';
+let playing=false,last=0,i=0,filtered=[];
+const active=()=>report.models.find(m=>m.id===$('which').value);
+$('frame').max=rows.length-1;
+function draw(index){
+ i=index;$('frame').value=i;const t=rows[i].t;
+ $('clock').textContent=t.toFixed(4)+'초';
+ const w=Math.floor(render.domElement.width/3),h=render.domElement.height,mode=$('view').value;
+ for(const [k,r] of list.entries()){
+  r.mixer.setTime(t);r.scene.updateMatrixWorld(true);
+  const near=mode==='hand',zoom=mode==='wrist';
+  const target=new T.Vector3(0,height*1.32,.1);
+  const dir=new T.Vector3(mode==='front'?0:-.8,.21,1);eye.up.set(0,1,0);
+  if(near||zoom)r.hand.getWorldPosition(target);
+  if(near){
+    const q=r.hand.getWorldQuaternion(new T.Quaternion());
+    dir.set(-.9,.7,.45).applyQuaternion(q);eye.up.applyQuaternion(q);
+    target.copy(r.hand.localToWorld(new T.Vector3(0,.065,0)));
+  }
+  const span=(near?.18:zoom?.38:height*1.82)*Math.max(1,h/w);
+  eye.left=-(eye.right=span*w/h);eye.bottom=-(eye.top=span);
+  eye.position.copy(target).addScaledVector(dir.normalize(),near?.133:7);
+  eye.lookAt(target);eye.updateProjectionMatrix();
+  render.setViewport(k*w,0,w-1,h);render.setScissor(k*w,0,w-1,h);render.setClearColor(0x152638);render.render(r.scene,eye);
+  const row=r.model.rows[i],metric=$('reason').value;
+  const value=metric.split('.').reduce((o,k)=>o[k],row),unit=metric.endsWith('Rate')?'°/s':metric.includes('.')?'°':' mm';
+  r.note.innerHTML='<strong>'+label(metric)+' '+value.toFixed(1)+unit+'</strong><small>손목 '+row.R.bend.toFixed(1)+'° · 겹침 '+row.inset.toFixed(2)+' mm</small><em>'+row.flags.map(label).join(' · ')+'</em>';
+ }
+ $('tracks').querySelector('.on')?.classList.remove('on');$('tracks').children[i].classList.add('on');
+}
+function jump(k){playing=false;$('play').textContent='재생';draw(k)}
+function update(){
+ const flags=active().rows.map(r=>r.flags.includes($('reason').value));
+ filtered=[];$('tracks').replaceChildren();
+ flags.forEach((flag,k)=>{const bar=document.createElement('span');if(flag){filtered.push(k);bar.className='flag'}bar.onclick=()=>jump(k);$('tracks').append(bar)});
+ $('prev').disabled=$('next').disabled=!filtered.length;$('issues').textContent=filtered.length+'곳';
+ jump(i);
+}
+$('next').onclick=()=>jump(filtered.find(k=>k>i)??filtered[0]);
+$('prev').onclick=()=>jump(filtered.findLast(k=>k<i)??filtered.at(-1));
+$('peak').onclick=()=>jump(rows.findIndex(r=>r.t===active().peaks[$('reason').value].t));
+$('frame').oninput=()=>jump(+$('frame').value);
+$('view').onchange=()=>draw(i);$('which').onchange=$('reason').onchange=update;
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'정지':'재생';last=performance.now()};
+function tick(now){
+ if(playing){
+  const d=(now-last)*Number($('speed').value)/1000,t=rows[i].t+d;
+  if(t>rows.at(-1).t){draw(0);last=now}
+  else if(i<rows.length-1&&t>=rows[i+1].t){const k=rows.findLastIndex(r=>r.t<=t);last+=(rows[k].t-rows[i].t)*1000/Number($('speed').value);draw(k)}
+ }
+ requestAnimationFrame(tick);
+}
+window.onresize=()=>{render.setSize($('screen').clientWidth,$('screen').clientHeight,false);draw(i)};
+const params=new URLSearchParams(location.search);
+if(['full','front','wrist','hand'].includes(params.get('view')))$('view').value=params.get('view');
+update();window.onresize();
+if(params.has('t')&&Number.isFinite(Number(params.get('t')))){
+ const t=Number(params.get('t'));
+ jump(rows.reduce((best,r,k)=>Math.abs(r.t-t)<Math.abs(rows[best].t-t)?k:best,0));
+}else $('peak').click();
+requestAnimationFrame(tick);document.body.dataset.ready='yes';
+</script></html>
