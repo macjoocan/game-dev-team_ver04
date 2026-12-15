@@ -1,8 +1,20 @@
 ﻿import assert from 'node:assert/strict';
 import test from 'node:test';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 const T=await import('three').catch(e=>{if(e.code!=='ERR_MODULE_NOT_FOUND')throw e;});
 const api=T&&await import('../skills/asset-3d-pipeline/scripts/hand-contact.mjs');
 const opts={skip:!T&&'Install three to measure skin contact'};
+
+test('hand contact CLI prints usage without a stack trace',opts,()=>{
+  const cli=fileURLToPath(new URL('../skills/asset-3d-pipeline/scripts/hand-contact.mjs',import.meta.url));
+  for(const [args,code] of [[[],3],[['--help'],0],[['-h'],0],[['--bad-option'],3]]){
+    const {status,stdout,stderr}=spawnSync(process.execPath,[cli,...args],{encoding:'utf8'});
+    assert.equal(status,code);
+    assert.doesNotMatch(stdout+stderr,/node:internal|    at /);
+    if(args[0]!=='--bad-option')assert.match(code?stderr:stdout,/hand-contact\.mjs .*--out .*--palm/);
+  }
+});
 
 test('triangle interiors detect penetration even with all corners outside the sphere',opts,()=>{
   const surface=[[-10,-10,0],[10,-10,0],[0,10,0]].map(p=>new T.Vector3(...p));

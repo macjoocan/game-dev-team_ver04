@@ -311,9 +311,11 @@ export function withSphere(raw,center,radius){
 }
 
 async function run(){
-  const {values,positionals}=parseArgs({allowPositionals:true,options:{out:{type:'string'},radius:{type:'string',default:'28'},palm:{type:'boolean'}}});
+  const usage='node hand-contact.mjs courier.glb --out new-folder [--radius 28] [--palm]';
+  const {values,positionals}=parseArgs({allowPositionals:true,options:{out:{type:'string'},radius:{type:'string',default:'28'},palm:{type:'boolean'},help:{type:'boolean',short:'h'}}});
+  if(values.help){console.log(usage);return;}
   const radius=Number(values.radius),dir=values.out,fps=30;
-  if(!dir||positionals.length!==1||!(radius>=15&&radius<=40))throw Error('hand-contact.mjs courier.glb --out new-folder [--radius 28]');
+  if(!dir||positionals.length!==1||!(radius>=15&&radius<=40))throw Error(usage);
   if(fs.existsSync(dir)&&fs.readdirSync(dir).length)throw Error('Use a new folder');
   if(values.palm&&radius!==28)throw Error('--palm requires the 28 mm courier orb');
   const raw=fs.readFileSync(positionals[0]),base=await readSkin(raw),region=prepare(base);
@@ -361,5 +363,5 @@ async function run(){
   }
 }
 if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url){
-  run().catch(e=>{console.error(e.stack);process.exitCode=3;});
+  run().catch(e=>{console.error(e.message);process.exitCode=3;});
 }
