@@ -148,3 +148,9 @@ node sim/curve-check.mjs sim-out/results.json
 ## 후보 비교 연결
 
 기준안과 대안 1~2개를 비교할 때 공통 CLI로 입력·평가·시드를 고정하고 원시 증거를 남긴다. 기존 시뮬레이션·95% 구간·사람 플레이 판정은 유지한다. [기획·개발 후보 비교 지침](references/candidate-harness.md)을 따른다.
+
+## 기획 후보와 플레이 기록 연결
+
+기준안과 대안의 A/B 결과가 있으면 [기획안 비교](references/idea-review.md)를 사용한다.
+`scripts/idea-review.mjs`는 시뮬레이션을 다시 실행하지 않는다.
+조건과 기준 설정이 다르면 비교를 보류한다. 사람 행동과 봇 승률은 별도 판정한다.

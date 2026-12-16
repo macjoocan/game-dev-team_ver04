@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "seed": 42,
+  "games": [
+    {
+      "genre": "action",
+      "title": "노을 지붕 달리기",
+      "settings": {
+        "hp": 2,
+        "speed": 4,
+        "count": 8
+      }
+    },
+    {
+      "genre": "rogue",
+      "title": "이끼탑의 열쇠",
+      "settings": {
+        "hp": 4,
+        "floors": 3,
+        "traps": 6
+      }
+    },
+    {
+      "genre": "puzzle",
+      "title": "별빛 수리소",
+      "settings": {
+        "scramble": 5
+      }
+    },
+    {
+      "genre": "idle",
+      "title": "태양 조각 공방",
+      "settings": {
+        "target": 360,
+        "base": 2,
+        "price": 12,
+        "step": 8,
+        "limit": 60
+      }
+    }
+  ]
+}

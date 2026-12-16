@@ -14,9 +14,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findLog, reserveSimulation, finishSimulation } from './lib-playfeel.mjs';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { makeRng, runSeed } from './rng.mjs';
 import { POLICIES } from './policies.mjs';
-import { simulateRun, defaultConfig, PLACEHOLDER } from './game.mjs';
+import * as game from './game.mjs';
+const { simulateRun, defaultConfig, PLACEHOLDER } = game;
 import {
   wilson, requiredN, judgeAgainstTarget, pairedDiff, histogram, quantile, mean,
   pct, textTable, METRIC_TABLE_HEAD, metricRow,
@@ -57,7 +59,12 @@ const dirty = (git(['status', '--porcelain']) || '').length > 0;
 function batch(config) {
   const runs = [];
   for (let i = 0; i < RUNS; i++) {
-    runs.push(simulateRun({ rng: makeRng(runSeed(SEED, i)), config, policy }));
+    const run = simulateRun({ rng: makeRng(runSeed(SEED, i)), config, policy });
+    if (typeof run?.win !== 'boolean' || !Number.isFinite(run.length) || run.length < 0) {
+      console.error(`측정 불가 — ${i + 1}번째 판에서 win 또는 length가 잘못됐습니다. 시드 ${SEED}`);
+      process.exit(3);
+    }
+    runs.push(run);
   }
   return runs;
 }
@@ -72,6 +79,7 @@ function aggregate(runs) {
   for (const r of runs) if (!r.win && r.exitStage) exits.set(r.exitStage, (exits.get(r.exitStage) || 0) + 1);
   return {
     n: runs.length,
+    wins,
     winRate: wilson(wins, runs.length),
     lengthMean: mean(lengths),
     lengthP10: quantile(lengths, 0.1),
@@ -101,12 +109,16 @@ function strip(a) {
 
 const baseConfig = { ...defaultConfig };
 let abConfig = null;
+let change = null;
 if (AB) {
   const eq = AB.indexOf('=');
   if (eq < 0) { console.error('--ab 형식: key=value'); process.exit(2); }
   const k = AB.slice(0, eq);
   const v = AB.slice(eq + 1);
   abConfig = { ...baseConfig, [k]: isNaN(Number(v)) ? v : Number(v) };
+  if (Object.hasOwn(baseConfig, k) && ['number','string'].includes(typeof baseConfig[k])) {
+    change = { key: k, before: baseConfig[k], after: abConfig[k] };
+  }
 }
 
 if (!Number.isSafeInteger(RUNS) || RUNS < 1 || !Number.isFinite(SEED)) {
@@ -123,6 +135,12 @@ try {
 } catch (e) { console.error('측정 불가: 플레이 기록 확인 실패 — ' + e.message); process.exit(3); }
 
 const t0 = Date.now();
+// Bind both arms to the starting configuration, before any game callback runs.
+let configHash = null;
+if (AB) {
+  try { configHash = createHash('sha256').update(JSON.stringify(baseConfig)).digest('hex'); }
+  catch { console.warn('Cannot fingerprint the baseline configuration.'); }
+}
 const A = aggregate(batch(baseConfig));
 const B = abConfig ? aggregate(batch(abConfig)) : null;
 const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
@@ -228,6 +246,9 @@ if (OUT) {
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(OUT + '/report.md', report);
   fs.writeFileSync(OUT + '/results.json', JSON.stringify({
+    placeholder: PLACEHOLDER !== false,
+    synthetic: game.SYNTHETIC === true,
+    configHash, change,
     meta: { seed: SEED, runs: RUNS, policy: POLICY_NAME, commit, dirty, ab: AB, at: new Date().toISOString() },
     targets: TARGETS,
     a: strip(A),

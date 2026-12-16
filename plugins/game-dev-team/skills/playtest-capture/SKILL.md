@@ -133,3 +133,9 @@ ORCHESTRATION.md §5의 5섹션. balance-sim·econ-sim과 같은 형식이다.
 - `polish`(연출)·`visual-qa`(보이는 것)와 다른 축이다. 여기선 **사람이 무엇을 했고 왜
   막혔는지**만 본다.
 - 경제 축의 사람 검증(과금 의향·체감 공정성)은 `econ-sim`의 페르소나 가정을 보정하는 데 쓴다.
+
+## 대안을 함께 검토할 때
+
+[기획안 비교](../balance-sim/references/idea-review.md)의 `--protocol`로 관찰 계획을 만든다.
+참여자에게는 과제만 읽어 준다. 익명 세션 이벤트로 도달과 완료를 기록한다.
+`playfeel.md`의 자유 의견만으로는 행동 변화율을 계산하지 않는다.

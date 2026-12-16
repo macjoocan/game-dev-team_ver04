@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<title>구름섬 체험실</title>
+<style>
+*{box-sizing:border-box}body{--t:#ffb589;color:#f7f4e8;background:#111320;margin:0;font:15px/1.55 system-ui,'Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+body[data-game=rogue]{--t:#83e4b7}body[data-game=puzzle]{--t:#8cddfc}body[data-game=idle]{--t:#ffd270}
+main{width:min(1100px,100% - 40px);margin:30px auto}header,nav,.row,.spread,.stats,#controls,footer{display:flex;align-items:center;gap:10px}
+header,.spread,footer{justify-content:space-between}h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:-1px}
+h1 svg{height:25px;vertical-align:-4px;margin-right:12px;fill:var(--t)}button{color:inherit;background:#272b42;border:1px solid #424860;padding:10px 14px;border-radius:9px;font:inherit;font-weight:650;cursor:pointer;min-height:42px;touch-action:manipulation}
+button:hover:enabled{border-color:var(--t);filter:brightness(1.08)}button:focus-visible{outline:3px solid #fff1a4;outline-offset:2px}button:disabled{cursor:default;color:#929bb3}
+button[aria-pressed=true]{border-color:var(--t);color:var(--t);background:color-mix(in srgb,var(--t) 9%,#1d2233)}
+nav{margin:24px 0 18px}nav button{flex:1;text-align:left;padding:13px 18px}nav span{color:var(--t);font:600 12px monospace;letter-spacing:2px;margin-right:14px}
+.layout{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(275px,1fr);gap:18px;align-items:start}
+article,aside,dialog{border:1px solid #373b51;background:#1d2134;border-radius:15px;overflow:hidden}
+.stage{position:relative}canvas{width:100%;display:block;image-rendering:pixelated}
+#grid{position:absolute;inset:6.25% 26.6667%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr)}
+#grid:empty{display:none}#grid button{border:0;min-height:0;padding:0;background:transparent;border-radius:0}
+#grid button:hover:enabled,#grid button:focus-visible{outline:2px solid white;outline-offset:-3px}
+.stats{padding:12px 15px;justify-content:space-around;background:#2b3049;color:#c4cbe1;font-size:14px}
+.stats b{color:white;margin-left:8px;font-size:17px;font-variant-numeric:tabular-nums}
+.play{padding:18px 20px}h2{font-size:22px;letter-spacing:-.8px}#status{font-size:14px;color:var(--t);font-weight:700}
+#note{color:#c2c9dd;font-size:14px;margin:5px 0 16px;min-height:22px}
+#controls{gap:8px}#controls button{flex:1;min-height:50px;padding:9px 6px}
+.primary{color:#172032;background:var(--t);border-color:transparent}
+aside{padding:22px}h3{font-size:16px}small,footer,#guide,#effects{font-size:14px;color:#b8c0d8}
+#cards{display:grid;gap:9px;margin:14px 0}#cards button{text-align:left;padding:13px;display:flex;align-items:center;gap:14px;font-size:14px}
+#cards b{font:700 18px monospace}#effects{color:var(--t);font-weight:600}#guide{border-top:1px solid #393e54;padding:15px 0;margin-top:15px}
+#compare{width:100%}footer{margin-top:16px;flex-wrap:wrap}.row{flex-wrap:wrap;gap:7px}
+footer button,header button{font-size:14px;min-height:37px;padding:7px 12px}
+dialog{width:min(92%,560px);color:inherit;padding:22px;overflow:auto}dialog::backdrop{background:#090b17cc}
+section{border-top:1px solid #3b415b;margin:14px 0;padding-top:14px}section p{color:#c7cee2;font-size:14px;margin:4px 0}
+@media(max-width:840px){main{width:min(680px,100% - 20px);margin:14px auto}.layout{display:flex;flex-direction:column;gap:10px}article,aside{width:100%}
+aside{padding:12px;display:grid;grid-template-columns:1fr auto;align-items:center}#cards{grid-column:1/-1;grid-template-columns:repeat(3,1fr);gap:5px;margin:8px 0}
+#cards button{display:block;font-size:12px;padding:7px 3px;text-align:center}#cards b{display:block;margin-bottom:4px;font-size:14px}#guide,#effects{grid-column:1/-1;font-size:13px}
+#guide{margin-top:8px;padding:8px 0 0}#compare{grid-column:2;grid-row:1;font-size:13px;padding:5px 9px;min-height:33px}
+nav{margin:14px 0 10px;gap:5px}nav button{text-align:center;font-size:14px;padding:8px 3px}nav span{display:none}
+h1{font-size:19px}h1 svg{height:19px;margin-right:7px}h2{font-size:18px}.stats{font-size:12px;padding:8px 5px;gap:4px}.stats b{font-size:14px;margin-left:4px}.play{padding:12px}
+#controls{gap:5px}#controls button{font-size:14px;min-height:44px}#note{font-size:13px;margin-bottom:10px}
+footer{margin-top:10px}footer button{font-size:13px;padding:7px 10px}#status{font-size:12px}}
+</style></head>
+<body><main>
+<header><h1><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M6 3h24v3h3v6h3v9h-9v-3h-3v-3H12v3H9v3H0v-9h3V6h3z"/><path fill="#182035" d="M8 6h3v3h3v3h-3v3H8v-3H5V9h3zM22 10h3v3h-3zm5-4h3v3h-3z"/></svg>구름섬 체험실</h1><button id="save" disabled>기록 저장</button></header>
+<nav aria-label="장르"></nav>
+<div class="layout">
+<article><div class="stage"><canvas width="360" height="192" aria-label="게임 화면"></canvas><div id="grid"></div></div>
+<div class="stats"></div>
+<div class="play"><div class="spread"><h2 id="title"></h2><span id="status"></span></div>
+<p id="note" role="status"></p><div id="controls"></div></div></article>
+<aside><h3>어떤 안으로 해볼까요?</h3><div id="cards"></div><p id="effects"></p><p id="guide"></p><button id="compare">세 안 비교</button></aside>
+</div>
+<footer><span id="seed"></span><div class="row"><button id="retry">같은 판 재시작</button><button id="next">다음 판</button></div></footer>
+<dialog aria-labelledby="heading"><div class="spread"><h2 id="heading"></h2><button id="close">닫기</button></div><div id="results"></div>
+<small>각 안의 최근 시도입니다. 기록 저장은 이전 시도도 포함합니다. 탭을 닫거나 새로고침하면 기록이 사라집니다.</small></dialog>
+</main><script>
+/* GAME */
+</script></body></html>

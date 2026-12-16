@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>항로 비교</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121524;color:#fff4da;font:15px/1.55 system-ui,'Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{width:min(100% - 36px,1000px);margin:24px auto 48px}header,nav,.bar,.row,.act,footer,.dialogHead{display:flex;align-items:center;gap:10px}
+header,footer,.bar,.dialogHead{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:27px;letter-spacing:-1.4px}h1 svg{width:35px;vertical-align:-3px;margin-right:12px}
+button{font:inherit;font-weight:650;cursor:pointer;background:#252a41;color:inherit;border:1px solid #414765;border-radius:9px;min-height:42px;padding:8px 15px}
+button:hover:enabled{border-color:#ffd592;filter:brightness(1.09)}button:focus-visible,summary:focus-visible{outline:3px solid #84e6d4;outline-offset:3px}
+button:disabled{cursor:default;color:#8f95ac;background:#24283b;border-color:#383c54}
+nav{align-items:stretch;margin:17px 0 12px;display:grid;grid-template-columns:repeat(3,1fr)}
+nav button{text-align:left;padding:10px 14px;display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;line-height:1.5}
+nav b{grid-row:span 2;color:#bec2dd;font-size:20px}nav small{color:#b4b8d0}
+nav button[aria-pressed=true]{background:#433041;border-color:#ffbe77;color:#ffe6a4}
+nav button[aria-pressed=true] b,nav button[aria-pressed=true] small{color:#ffc788}
+.panel{background:#1e2237;border:1px solid #393e58;border-radius:15px;overflow:hidden}
+canvas{width:100%;display:block;image-rendering:pixelated}
+.bar{padding:12px 22px;color:#bfc4e1;background:#292d47;font-size:14px;flex-wrap:wrap}
+.bar b{color:#fff0d5;font-size:17px;margin-left:6px}#hp{color:#ffad85;letter-spacing:2px}#weather{color:#97e2ce;font-weight:bold}
+.deck{padding:18px 22px 22px}h2{font-size:20px;letter-spacing:-.6px}#message{color:#c6cce6;margin:3px 0 16px}
+.act{align-items:stretch}.act button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;font-size:16px}
+.primary{background:#ffca80;color:#372234;border-color:#ffdb9e}.act button:not(.primary):enabled{background:#27474e;color:#bdf4de;border-color:#538f90}
+kbd{font:bold 12px monospace;border:1px solid;border-radius:4px;padding:2px 5px}
+footer{margin:14px 0;flex-wrap:wrap}footer span,small,#trail{color:#b4bbd7;font-size:13px}
+footer button,header button,.dialogHead button{font-size:14px;padding:7px 12px;min-height:38px}
+#trail{margin-top:14px}details{margin-top:14px;border-top:1px solid #393e58;padding:14px 0;color:#c2c7de}
+summary{cursor:pointer;font-size:14px}details p{margin:8px 0}dialog{color:#fff4da;padding:22px;background:#20253c;width:min(92%,610px);border-radius:16px;border:1px solid #645a71}
+dialog::backdrop{background:#070a17bb}#list section{margin:16px 0;padding-top:14px;border-top:1px solid #454b69}
+#list p{font-size:14px;color:#c6cae3;margin:4px 0}.row{flex-wrap:wrap}
+@media(max-width:700px){main{width:calc(100% - 20px);margin-top:12px}h1{font-size:22px}h1 svg{width:28px;margin-right:7px}nav{gap:5px;margin-top:10px}nav button{display:block;text-align:center;padding:6px 3px;font-size:12px}nav b{display:block;font-size:15px}nav small{display:block;font-size:11px}.bar{font-size:12px;gap:4px;padding:10px 12px}.bar b{font-size:14px;margin-left:4px}#weather{width:100%;margin-top:4px}.deck{padding:14px}.act{gap:6px;flex-wrap:wrap}.act button{min-width:40%;padding:8px 5px;font-size:14px;min-height:46px}.act button.primary{min-width:100%}kbd{display:none}h2{font-size:18px}#message{font-size:14px}footer .row{gap:6px}footer button{font-size:13px;padding:8px 9px}header button{font-size:13px}#hp{letter-spacing:0}}
+</style></head>
+<body><main>
+<header><h1><svg aria-hidden="true" viewBox="0 0 34 24" fill="none" stroke="#ffca80" stroke-width="2.4"><path d="M9 2h23v19H9V9M9 2l12 10L32 2M1 8h5m-6 5h6m-3 5h3"/></svg><span id="title"></span></h1><button id="compare">세 안 비교</button></header>
+<nav aria-label="기획안 선택"></nav>
+<div class="panel">
+<canvas width="500" height="178" role="img" aria-label="하늘섬을 잇는 항로와 우편선"></canvas>
+<div class="bar"><span>배달<b id="score"></b></span><span>기낭<b id="hp"></b></span><span>남은 종<b id="bells"></b></span><span id="weather"></span></div>
+<div class="deck">
+<div role="status"><h2 id="headline"></h2><p id="message"></p></div>
+<div class="act" id="actions"></div>
+<div id="trail"></div>
+</div></div>
+<footer><span id="course"></span><div class="row"><button id="retry">같은 항로 재시작</button><button id="next">다음 항로</button><button id="save" disabled>기록 저장</button></div></footer>
+<details><summary>운항 방법과 이번 안의 규칙</summary><div id="how"></div></details>
+<dialog id="report" aria-labelledby="reportTitle"><div class="dialogHead"><h2 id="reportTitle">같은 날씨에서의 선택</h2><button id="close">닫기</button></div>
+<div id="list"></div><small>현재 항로에서 각 안의 마지막 시도만 보여 줍니다. 기록 저장은 이전 시도까지 포함합니다. 이 시제품은 정식 플레이테스트와 별개입니다.</small></dialog>
+</main><script>
+/* GAME */
+</script></body></html>

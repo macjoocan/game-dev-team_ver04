@@ -1,5 +1,25 @@
 # game-dev-team
 
+## v0.57.0 기획안 비교와 플레이
+
+저장소를 내려받으면 아래 HTML 파일을 브라우저에서 바로 열 수 있다.
+별도 서버나 유료 API는 필요 없다.
+
+| 해 보고 싶은 일 | 시작할 곳 |
+|---|---|
+| 액션·로그라이크·퍼즐·방치형의 세 안을 각각 조작하기 | [구름섬 체험실](samples/genre-play/README.md) · `samples/genre-play/index.html` |
+| 같은 날씨에서 배달 경로 바꿔 보기 | [새벽 우체국](samples/reference-ideas/README.md) · `samples/reference-ideas/play.html` |
+| 게임에서 확인한 선택 세 가지를 새 규칙으로 조합하기 | [조사표와 비교 화면](skills/concept-discovery/references/reference-ideas.md) |
+| 기획 수치를 바꾸고 새 시제품 만들기 | [장르별 시제품 생성](skills/concept-discovery/references/genre-play.md) |
+| 기능을 뺄 때 막히는 선행 조건과 QA 사례 찾기 | [범위 검사](skills/gdd-completeness-checker/references/scope-check.md) |
+| 봇 결과와 실제 참가자의 행동 기록을 구분해서 비교하기 | [기획안 비교](skills/balance-sim/references/idea-review.md) |
+
+예제 수치와 자동 조작 기록은 도구를 검증하는 데 썼다.
+사람이 플레이한 결과와 채택 여부는 따로 기록한다.
+
+## 이전 제작 사례
+
+
 **[AFTERLIGHT 수정항](https://github.com/macjoocan/game-dev-team_ver04/tree/main/samples/sculta-village)**에서 Sculta 소품으로 만든 마을을 둘러볼 수 있다.
 저장소를 내려받고 `samples/sculta-pixel/index.html`을 열면 같은 장면을 도트 세 가지와 3D로 비교할 수 있다.
 

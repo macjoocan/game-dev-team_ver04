@@ -1,0 +1,85 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>새벽 우체국 · 기획 비교</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1e9;color:#173633;font:15px/1.65 system-ui,'Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header{background:#123e40;color:#f9f5e7}main,.head{max-width:1250px;margin:auto;padding:32px 4%}.head{display:flex;gap:28px;justify-content:space-between;align-items:center}
+.head div{max-width:770px}.head p{margin:0;color:#d8e7de}.head svg{width:200px;flex:none}h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.05em;line-height:1.1;margin:14px 0}header b{color:#eab970;letter-spacing:2px;font-size:12px}
+h2,h3,p{margin:0}h2{font-size:23px;line-height:1.35;letter-spacing:-.05em}h3{font-size:14px;margin:14px 0 6px;color:#136e65}
+nav,.stat,.cap,.axis,.chips{display:flex;align-items:center;gap:8px}nav{justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
+nav div{display:flex;gap:5px}button{border:1px solid #ccd5ce;background:transparent;color:inherit;border-radius:6px;padding:8px 14px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#153f40;color:white}button:focus-visible,summary:focus-visible{outline:3px solid #d77942}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}article{display:flex;flex-direction:column;padding:24px;border:1px solid #deded4;border-radius:14px;background:#fffefa;box-shadow:0 4px 12px #172e2a06}
+.cap{font-size:13px;color:#58716b;margin-bottom:20px}.cap b{display:grid;place-items:center;background:#e8e7db;color:#2e4947;width:29px;height:29px;border-radius:50%}
+em,i{margin-left:auto;font-style:normal;font-size:12px}i{font-weight:700;color:#884619}i.ok{color:#0b6958}
+.chips{margin:14px 0;flex-wrap:wrap}.chips span{padding:3px 10px;border-radius:4px;background:#e0f1ea;color:#105648;font-size:13px;font-weight:600}
+.fork{flex:1;margin-bottom:20px}.meter{border-top:1px solid #dadfd7;border-bottom:1px solid #dadfd7;padding:16px 0}
+.stat{color:#52695e;font-size:13px}.stat strong{color:#123e40;font-size:30px;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.rail{position:relative;height:10px;border-radius:5px;background:#ebece5;margin:10px 0}
+.target,.range,.dot{position:absolute}.target{height:16px;top:-3px;background:#9dd2bd;border-radius:3px}.range{top:3px;height:4px;background:#152f35}.dot{top:-2px;transform:translateX(-50%);height:14px;width:14px;border-radius:50%;background:#ed9044;border:2px solid #153f40}
+.axis{justify-content:space-between;margin:0 0 8px;font-size:12px;color:#4b625b}small,footer{color:#52635f;font-size:13px}
+article p+p{margin-top:9px}section:not(.meter){font-size:14px}footer{margin-top:24px;padding-top:18px}details{border-top:1px solid #ced4c9;padding:12px 0}summary{cursor:pointer;font-weight:bold}summary span{margin-left:10px;color:#52665e;font-weight:400}details p{margin:8px 0}a{color:#00675c}
+body[data-mode=rules] .watch,body[data-mode=watch] .rules{display:none}.sources{margin:30px 0 10px}.notice{margin-bottom:22px;font-size:14px;color:#4e6259}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.head svg{display:none}.head,main{padding:24px 5%}article{padding:20px}button{padding:7px 12px}}
+@media print{nav div,.head svg{display:none}body[data-mode] .grid section{display:block}article{break-inside:avoid}}
+</style><header><div class="head"><div><b>기획 비교　/　합성 예제　/　dawn-post-01</b>
+<h1>새벽 우체국</h1><p>해가 뜨기 전에 하늘섬 네 곳에 아침빛을 배달한다. 안개가 섬을 가리면 빛을 건넬 수 없다.</p></div>
+<svg viewBox="0 0 220 110" aria-hidden="true" fill="none" stroke="#94c5b4" stroke-width="1.7"><path d="M8 91Q105 84 48 51T124 42L194 20" stroke-dasharray="5 5"/><g fill="#edb86d" stroke="none"><circle cx="9" cy="91" r="5"/><circle cx="57" cy="77" r="5"/><circle cx="124" cy="42" r="5"/><circle cx="194" cy="20" r="7"/></g><path d="M121 88l79-31-37 45-11-19zM152 83l48-26" stroke="#f7e6bb" stroke-width="2"/></svg></div></header>
+<main><nav><b>어떤 선택이 달라질까?</b><div><button data-view="rules" aria-pressed="true">규칙</button><button data-view="watch" aria-pressed="false">관찰</button><button data-view="all" aria-pressed="false">전체</button></div></nav>
+<p class="notice">한 번 더 날 기회가 있으면, 첫 운항을 마친 뒤 스스로 다시 도전하는 사람이 늘어날까?<br>목표 승률(녹색) 35.0~55.0% · 안마다 1,000판 · 시드 42 · 눈앞의 이득을 고르는 봇(greedy)</p>
+<div class="grid"><article>
+      <div class="cap"><b>A</b>기준안<em>잔광 제외</em></div>
+      <h2>종이 울리기 전에</h2><div class="chips"><span>바람종</span><span>빛실</span></div>
+      <p class="fork">종은 두 번, 배달은 한 곳 남았다. 돌풍을 피할까, 기낭부터 꿰맬까?</p>
+      <section class="meter"><div class="stat"><strong>33.8%</strong>봇 승률<i class="">판정 보류</i></div>
+        <div class="rail"><div class="target" style="left:35.000%;width:20.000%"></div>
+        <div class="range" style="left:30.935%;width:5.854%"></div><div class="dot" style="left:33.800%"></div></div>
+        <div class="axis"><span>0%</span>95% 신뢰구간 30.9% – 36.8%<span>100%</span></div>
+        <small>신뢰구간(30.9~36.8%)이 목표 하한 35.0%에 걸쳐 있다. 판수를 늘려야 판정할 수 있다.</small>
+      </section>
+      <section class="rules"><h3>플레이 규칙</h3><p>바람종이 돌풍을 예고한다. 한 번만 배달을 쉬고 안전한 구름길로 돌아갈 수 있다.</p><p>한 번만 정박해 빛실로 찢어진 기낭을 꿰맨다. 종 한 번만큼 시간을 쓰고 내구도를 한 칸 되찾는다.</p></section>
+      <section class="watch"><h3>확인할 위험</h3><p>종이 울릴 때마다 돌아가는 것이 정답처럼 보일 수 있다.</p><p>첫 손상 뒤에 늘 멈춘다면 정비가 숙제처럼 느껴진다.</p>
+      <h3>플레이에서 볼 것</h3><p>다음 돌풍을 기다리며 정비를 미뤘는지 묻는다.</p><small>B와 C를 이 안과 비교한다.</small></section>
+    </article><article>
+      <div class="cap"><b>B</b>대안 1<em>빛실 제외</em></div>
+      <h2>안개 너머의 마지막 집</h2><div class="chips"><span>바람종</span><span>잔광</span></div>
+      <p class="fork">종이 울렸다. 지금 돌아가면 마지막 집은 짙은 안개 속에서 찾아야 한다. 그대로 지나갈까?</p>
+      <section class="meter"><div class="stat"><strong>39.9%</strong>봇 승률<i class="ok">목표 안</i></div>
+        <div class="rail"><div class="target" style="left:35.000%;width:20.000%"></div>
+        <div class="range" style="left:36.909%;width:6.059%"></div><div class="dot" style="left:39.900%"></div></div>
+        <div class="axis"><span>0%</span>95% 신뢰구간 36.9% – 43.0%<span>100%</span></div>
+        <small>신뢰구간 전체가 목표 안에 있다.</small>
+      </section>
+      <section class="rules"><h3>플레이 규칙</h3><p>바람종이 돌풍을 예고한다. 한 번만 배달을 쉬고 안전한 구름길로 돌아갈 수 있다.</p><p>마지막 종이 울리면 남은 빛을 태워 한 번 더 날 수 있다. 짙은 안개 속에서 돌풍이 더 자주 분다.</p></section>
+      <section class="watch"><h3>확인할 위험</h3><p>종이 울릴 때마다 돌아가는 것이 정답처럼 보일 수 있다.</p><p>마지막까지 남아 한 번 더 나는 데 대가가 없으면 늘 그 선택만 하게 된다.</p>
+      <h3>플레이에서 볼 것</h3><p>마지막 비행을 생각해 앞 경로를 바꿨는지 본다.</p><small>사람 플레이 결과는 없다. 합성 예제라 사람 검증을 하지 않는다.</small></section>
+    </article><article>
+      <div class="cap"><b>C</b>대안 2<em>바람종 제외</em></div>
+      <h2>한 땀 더, 한 섬 더</h2><div class="chips"><span>빛실</span><span>잔광</span></div>
+      <p class="fork">기낭이 한 번만 더 찢어지면 멈춘다. 지금 내려서 꿰매고 안개 속으로 갈까, 해 뜨기 전에 바로 떠날까?</p>
+      <section class="meter"><div class="stat"><strong>52.5%</strong>봇 승률<i class="">판정 보류</i></div>
+        <div class="rail"><div class="target" style="left:35.000%;width:20.000%"></div>
+        <div class="range" style="left:49.401%;width:6.178%"></div><div class="dot" style="left:52.500%"></div></div>
+        <div class="axis"><span>0%</span>95% 신뢰구간 49.4% – 55.6%<span>100%</span></div>
+        <small>신뢰구간(49.4~55.6%)이 목표 상한 55.0%에 걸쳐 있다. 판수를 늘려야 판정할 수 있다.</small>
+      </section>
+      <section class="rules"><h3>플레이 규칙</h3><p>한 번만 정박해 빛실로 찢어진 기낭을 꿰맨다. 종 한 번만큼 시간을 쓰고 내구도를 한 칸 되찾는다.</p><p>마지막 종이 울리면 남은 빛을 태워 한 번 더 날 수 있다. 짙은 안개 속에서 돌풍이 더 자주 분다.</p></section>
+      <section class="watch"><h3>확인할 위험</h3><p>첫 손상 뒤에 늘 멈춘다면 정비가 숙제처럼 느껴진다.</p><p>마지막까지 남아 한 번 더 나는 데 대가가 없으면 늘 그 선택만 하게 된다.</p>
+      <h3>플레이에서 볼 것</h3><p>수선할 때 어떤 위험을 떠올렸는지 듣는다.</p><small>사람 플레이 결과는 없다. 합성 예제라 사람 검증을 하지 않는다.</small></section>
+    </article></div><footer>대안마다 기준안에서 규칙 하나를 빼고 다른 하나를 넣었다. 그래서 승률 차이는 두 규칙을 함께 바꾼 결과다. 봇 승률로 재미를 판정하지 않는다.</footer>
+<h2 class="sources">참고한 게임과 해석</h2><details><summary>바람종 <span>Into the Breach</span></summary>
+    <p><a href="https://store.steampowered.com/app/590380/Into_the_Breach/" target="_blank" rel="noreferrer">출처 ↗</a>　상대의 다음 공격을 미리 알려 준다.</p>
+    <p><b>선택</b>　다가올 위험을 보고 미리 자리를 바꿀까? 그러려면 지금 하려던 행동을 포기해야 한다.</p><p><b>가설</b>　실패하기 전에 단서를 보면 다음 시도에서 스스로 계획을 고치기 쉽다.</p>
+    <p><b>제외</b>　격자 전투와 기계 병기</p></details><details><summary>빛실 <span>FAR: Lone Sails</span></summary>
+    <p><a href="https://store.steampowered.com/app/609320/FAR_Lone_Sails/" target="_blank" rel="noreferrer">출처 ↗</a>　탈것을 고치고 개조하면서 지형과 날씨가 막는 길을 넘는다.</p>
+    <p><b>선택</b>　고장 난 채 계속 갈까, 여기서 멈춰 손볼까? 고치는 동안에는 목적지에 가까워지지 않는다.</p><p><b>가설</b>　직접 고친 배가 위기를 넘기는 순간에 애착이 생길 수 있다.</p>
+    <p><b>제외</b>　말라붙은 바다와 원작 탈것의 외형</p></details><details><summary>잔광 <span>DREDGE</span></summary>
+    <p><a href="https://www.team17.com/news/dredge-is-out-now" target="_blank" rel="noreferrer">출처 ↗</a>　밤이 되면 물 위에서 살아남으려고 능력을 쓴다.</p>
+    <p><b>선택</b>　마지막 기회를 노릴까, 지금 돌아갈까? 더 머물수록 위험도 오래 겪는다.</p><p><b>가설</b>　스스로 마감을 넘기기로 한 선택은 성공 직전의 긴장감을 높일 수 있다.</p>
+    <p><b>제외</b>　낚시와 공포 연출</p></details></main>
+<script>
+const buttons=document.querySelectorAll('button[data-view]');
+for(const button of buttons) button.onclick=()=>{
+  document.body.dataset.mode=button.dataset.view;
+  for(const b of buttons)b.setAttribute('aria-pressed',String(b===button));
+};
+buttons[0].click();
+</script></html>

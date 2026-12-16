@@ -40,3 +40,20 @@ description: >
 
 ## 하지 않는 것
 - 밸런스 수치 확정(1번 game-designer 소관), 구현(developer). 여기섬 "무엇을/왜"만 정한다.
+
+
+## 레퍼런스로 기획안을 비교할 때
+
+사용자가 준 자료와 공식 출처를 확인한다. 관찰한 사실과 재미에 관한 가설을 나눠 적는다.
+플레이어가 무엇을 포기하는지 서로 다른 선택 세 가지에서 찾는다.
+프로젝트의 목표와 세계에 맞게 각 선택을 새 규칙으로 바꾼다.
+
+[레퍼런스 기획안 비교](references/reference-ideas.md)에 따라 `scripts/reference-ideas.mjs`로 세 안을 만든다.
+실험할 때는 `scripts/idea-review.mjs`로 조건을 확인한다.
+비교 화면에서 위험과 검증 공백을 함께 보여 준다. 채택 여부는 사람이 정한다.
+
+턴제 항로 기획을 직접 비교하려면 `scripts/reference-play.mjs`로 검토용 HTML을 만든다.
+기록을 재현해도 실제 사람의 검증으로 집계하지 않는다.
+
+액션·로그라이크·퍼즐·방치형은 [장르별 시제품 안내](references/genre-play.md)를 따른다.
+`scripts/genre-play.mjs`로 세 안을 묶는다. 조사표와 실제 조작의 차이를 먼저 확인한다.

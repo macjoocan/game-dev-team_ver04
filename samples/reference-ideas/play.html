@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>항로 비교</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121524;color:#fff4da;font:15px/1.55 system-ui,'Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{width:min(100% - 36px,1000px);margin:24px auto 48px}header,nav,.bar,.row,.act,footer,.dialogHead{display:flex;align-items:center;gap:10px}
+header,footer,.bar,.dialogHead{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:27px;letter-spacing:-1.4px}h1 svg{width:35px;vertical-align:-3px;margin-right:12px}
+button{font:inherit;font-weight:650;cursor:pointer;background:#252a41;color:inherit;border:1px solid #414765;border-radius:9px;min-height:42px;padding:8px 15px}
+button:hover:enabled{border-color:#ffd592;filter:brightness(1.09)}button:focus-visible,summary:focus-visible{outline:3px solid #84e6d4;outline-offset:3px}
+button:disabled{cursor:default;color:#8f95ac;background:#24283b;border-color:#383c54}
+nav{align-items:stretch;margin:17px 0 12px;display:grid;grid-template-columns:repeat(3,1fr)}
+nav button{text-align:left;padding:10px 14px;display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;line-height:1.5}
+nav b{grid-row:span 2;color:#bec2dd;font-size:20px}nav small{color:#b4b8d0}
+nav button[aria-pressed=true]{background:#433041;border-color:#ffbe77;color:#ffe6a4}
+nav button[aria-pressed=true] b,nav button[aria-pressed=true] small{color:#ffc788}
+.panel{background:#1e2237;border:1px solid #393e58;border-radius:15px;overflow:hidden}
+canvas{width:100%;display:block;image-rendering:pixelated}
+.bar{padding:12px 22px;color:#bfc4e1;background:#292d47;font-size:14px;flex-wrap:wrap}
+.bar b{color:#fff0d5;font-size:17px;margin-left:6px}#hp{color:#ffad85;letter-spacing:2px}#weather{color:#97e2ce;font-weight:bold}
+.deck{padding:18px 22px 22px}h2{font-size:20px;letter-spacing:-.6px}#message{color:#c6cce6;margin:3px 0 16px}
+.act{align-items:stretch}.act button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;font-size:16px}
+.primary{background:#ffca80;color:#372234;border-color:#ffdb9e}.act button:not(.primary):enabled{background:#27474e;color:#bdf4de;border-color:#538f90}
+kbd{font:bold 12px monospace;border:1px solid;border-radius:4px;padding:2px 5px}
+footer{margin:14px 0;flex-wrap:wrap}footer span,small,#trail{color:#b4bbd7;font-size:13px}
+footer button,header button,.dialogHead button{font-size:14px;padding:7px 12px;min-height:38px}
+#trail{margin-top:14px}details{margin-top:14px;border-top:1px solid #393e58;padding:14px 0;color:#c2c7de}
+summary{cursor:pointer;font-size:14px}details p{margin:8px 0}dialog{color:#fff4da;padding:22px;background:#20253c;width:min(92%,610px);border-radius:16px;border:1px solid #645a71}
+dialog::backdrop{background:#070a17bb}#list section{margin:16px 0;padding-top:14px;border-top:1px solid #454b69}
+#list p{font-size:14px;color:#c6cae3;margin:4px 0}.row{flex-wrap:wrap}
+@media(max-width:700px){main{width:calc(100% - 20px);margin-top:12px}h1{font-size:22px}h1 svg{width:28px;margin-right:7px}nav{gap:5px;margin-top:10px}nav button{display:block;text-align:center;padding:6px 3px;font-size:12px}nav b{display:block;font-size:15px}nav small{display:block;font-size:11px}.bar{font-size:12px;gap:4px;padding:10px 12px}.bar b{font-size:14px;margin-left:4px}#weather{width:100%;margin-top:4px}.deck{padding:14px}.act{gap:6px;flex-wrap:wrap}.act button{min-width:40%;padding:8px 5px;font-size:14px;min-height:46px}.act button.primary{min-width:100%}kbd{display:none}h2{font-size:18px}#message{font-size:14px}footer .row{gap:6px}footer button{font-size:13px;padding:8px 9px}header button{font-size:13px}#hp{letter-spacing:0}}
+</style></head>
+<body><main>
+<header><h1><svg aria-hidden="true" viewBox="0 0 34 24" fill="none" stroke="#ffca80" stroke-width="2.4"><path d="M9 2h23v19H9V9M9 2l12 10L32 2M1 8h5m-6 5h6m-3 5h3"/></svg><span id="title"></span></h1><button id="compare">세 안 비교</button></header>
+<nav aria-label="기획안 선택"></nav>
+<div class="panel">
+<canvas width="500" height="178" role="img" aria-label="하늘섬을 잇는 항로와 우편선"></canvas>
+<div class="bar"><span>배달<b id="score"></b></span><span>기낭<b id="hp"></b></span><span>남은 종<b id="bells"></b></span><span id="weather"></span></div>
+<div class="deck">
+<div role="status"><h2 id="headline"></h2><p id="message"></p></div>
+<div class="act" id="actions"></div>
+<div id="trail"></div>
+</div></div>
+<footer><span id="course"></span><div class="row"><button id="retry">같은 항로 재시작</button><button id="next">다음 항로</button><button id="save" disabled>기록 저장</button></div></footer>
+<details><summary>운항 방법과 이번 안의 규칙</summary><div id="how"></div></details>
+<dialog id="report" aria-labelledby="reportTitle"><div class="dialogHead"><h2 id="reportTitle">같은 날씨에서의 선택</h2><button id="close">닫기</button></div>
+<div id="list"></div><small>현재 항로에서 각 안의 마지막 시도만 보여 줍니다. 기록 저장은 이전 시도까지 포함합니다. 이 시제품은 정식 플레이테스트와 별개입니다.</small></dialog>
+</main><script>
+function routeCore(c, rng) {
+  const weather = Array.from({length:c.beats+1}, (_,i)=>({
+    storm:rng.chance(i===c.beats ? c.finalStorm : c.storm),
+    fog:rng.chance(i===c.beats ? c.finalFog : c.fog)
+  }));
+  function start(kit) {
+    const tools=kit.split('-');
+    if (new Set(tools).size!==2 || tools.length!==2 ||
+        tools.some(k=>!['bell','mend','night'].includes(k))) throw Error('알 수 없는 항로 조합');
+    return {tools,turn:0,hull:c.hull,delivered:0,end:null};
+  }
+  function forecast(s) {
+    return !s.end && s.tools.includes('bell') && weather[s.turn].storm;
+  }
+  function actions(s) {
+    if (s.end) return [];
+    const last=s.turn===c.beats;
+    const choices=last ? ['overtime','return'] : ['fly'];
+    if (!last && forecast(s)) choices.push('detour');
+    if (!last && s.tools.includes('mend') && s.hull<c.hull) choices.push('repair');
+    return choices;
+  }
+  function move(s, action) {
+    if (!actions(s).includes(action)) throw Error('지금 할 수 없는 행동입니다. '+action);
+    if (action==='return') return {...s,end:'return'};
+    const next={...s,turn:s.turn+1};
+    if (action==='detour' || action==='repair') {
+      const used=action==='detour'?'bell':'mend';
+      next.tools=s.tools.filter(k=>k!==used);
+      if (used==='mend') next.hull++;
+    } else {
+      const sky=weather[s.turn];
+      if (sky.storm) next.hull--;
+      if (next.hull>0 && !sky.fog) next.delivered++;
+    }
+    const limit=c.beats+Number(next.tools.includes('night'));
+    if (!next.hull) next.end='hull';
+    else if (next.delivered===c.stops) next.end='win';
+    else if (next.turn>=limit) next.end='deadline';
+    return next;
+  }
+  function greedy(s) {
+    const options=actions(s);
+    if (c.beats+Number(s.tools.includes('night'))-s.turn>c.stops-s.delivered) {
+      if (options.includes('detour')) return 'detour';
+      if (options.includes('repair')) return 'repair';
+    }
+    return options[0];
+  }
+  return {start,actions,forecast,move,greedy};
+}
+function makeRng(seed) {
+  let a = seed >>> 0;
+  const rng = () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  rng.int = (n) => Math.floor(rng() * n);
+  rng.pick = (arr) => arr[rng.int(arr.length)];
+  rng.range = (lo, hi) => lo + rng() * (hi - lo);
+  rng.chance = (p) => rng() < p;
+  /** 배열을 제자리 섞기 (Fisher-Yates). */
+  rng.shuffle = (arr) => {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = rng.int(i + 1);
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  };
+  return rng;
+}
+function runSeed(baseSeed, runIndex) {
+  let h = (baseSeed >>> 0) ^ Math.imul(runIndex + 1, 0x9e3779b9);
+  h = Math.imul(h ^ (h >>> 16), 0x21f0aaad);
+  h = Math.imul(h ^ (h >>> 15), 0x735a2d97);
+  return (h ^ (h >>> 15)) >>> 0;
+}
+function paintSky(canvas,c) {
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const box=(x,y,w,h,color)=>{
+    ctx.fillStyle=color;
+    ctx.fillRect(Math.round(x),Math.round(y),w,h);
+  };
+  function oval(x,y,rx,ry,color) {
+    for(let k=-ry;k<=ry;k++){
+      const w=Math.round(rx*Math.sqrt(1-(k/ry)**2));
+      box(x-w,y+k,2*w+1,1,color);
+    }
+  }
+  const noise=i=>Math.abs(Math.sin(i*382.5+1)*718.13)%1;
+  function cloud(x,y,size,shade,lit){
+    for(let j=0;j<6;j++){
+      const r=Math.floor(size*(.35+noise(j)*.75));
+      oval(x+j*size,y,r+5,r,lit);
+      oval(x+j*size,y+2,r+6,r,shade);
+    }
+    box(x-size,y+4,size*7,4,shade);
+  }
+  function island(x,y,on,index){
+    const dark='#26264b';
+    const wall=on?'#ffcf7d':'#af8093';
+    const roof=on?'#d94e45':'#684a70';
+    for(let j=0;j<23;j++) {
+      const r=Math.floor(23-j*.87-noise(j+index)*4);
+      if(r<=0) break;
+      box(x-r,y+j,r*2,1,dark);
+      box(x-r,y+j,Math.ceil(r*.65),1,'#574270');
+      if(j<12) box(x+3,y+j,3,1,'#413358');
+    }
+    for(const dx of [-12,10,15]){
+      box(x+dx,y+1,1,7+Math.floor(noise(dx)*10),'#295660');
+      box(x+dx-1,y+6,3,2,'#40817d');
+    }
+    box(x-23,y-2,46,4,'#295362');
+    box(x-21,y-4,42,3,on?'#7dd69c':'#4e9792');
+    box(x-18,y-4,26,1,on?'#faef9a':'#a5c599');
+    for(const dx of [-16,14,18]){
+      const h=dx===14?20:13;
+      box(x+dx,y-h,2,h-4,dark);
+      for(let j=0;j<10;j++){
+        const w=Math.floor(j/2);
+        box(x+dx-w,y-h+j,w*2+1,2,'#214555');
+        box(x+dx-w,y-h+j,w+1,1,'#407574');
+      }
+    }
+    box(x-9,y-19,19,15,dark);
+    box(x-8,y-18,16,13,wall);
+    box(x+4,y-18,5,13,'#845277');
+    box(x+4,y-27,3,8,dark);
+    for(let i=0;i<=9;i++){
+      box(x-i-2,y-28+i,2*i+5,2,dark);
+      box(x-i-1,y-28+i,2*i+2,1,roof);
+      box(x-i-1,y-28+i,2,1,'#ffa566');
+    }
+    box(x-6,y-13,4,8,dark);
+    box(x,y-14,5,6,dark);
+    box(x+1,y-13,3,4,on?'#fff6a8':'#525379');
+    if(on){
+      box(x-1,y-38,1,11,dark);
+      box(x,y-38,9,4,'#ffdf6c');
+      box(x-5,y-12,2,3,'#fff4bc');
+      for(let i=0;i<5;i++) box(x-15+i*8,y-31-Math.round(6*noise(i)),1,2,'#fffcb4');
+    }
+  }
+  function ship(x,y){
+    const ink='#282444';
+    box(x-29,y-7,11,14,ink);
+    box(x-28,y-6,9,12,'#ee6851');
+    box(x-27,y-3,6,3,'#ffd671');
+    oval(x,y,25,14,ink);
+    oval(x,y-1,23,12,'#bc444e');
+    oval(x,y-3,22,10,'#f77954');
+    oval(x,y-6,19,6,'#ffb960');
+    for(const off of [-12,0,12]){
+      for(let i=-12;i<=10;i++){
+        const d=Math.round(off*Math.sqrt(1-(i/14)**2));
+        box(x+d,y+i,3,1,i<=-3?'#fff2bc':'#ffcc74');
+      }
+    }
+    box(x-16,y-8,7,2,'#fff8ce');
+    box(x-22,y+3,45,2,'#863550');
+    box(x-10,y+11,2,7,ink);
+    box(x+9,y+11,2,7,ink);
+    box(x-13,y+16,27,5,ink);
+    box(x-10,y+21,20,3,ink);
+    box(x-10,y+18,22,2,'#bf7252');
+    for(let i=0;i<4;i++) box(x-8+5*i,y+17,3,2,'#fff6a6');
+    box(x-17,y+16,4,2,ink);
+    box(x-18,y+13,2,8,'#e1edf1');
+    box(x+14,y+15,3,4,'#fff4a5');
+  }
+  let pos=0,to=0,lit=0,last=0;
+  const stop=i=>Math.round(47+i*(W-91)/c.stops);
+  const level=i=>[128,111,134,103,123,109,130][i];
+  function frame(t) {
+    const time=reduced.matches?0:t/1000;
+    pos+= (to-pos)*(reduced.matches?1:Math.min(1,(t-last)/130));
+    last=t;
+    const sky=ctx.createLinearGradient(0,0,0,H);
+    for(const [p,color] of [[0,'#242551'],[.26,'#635591'],[.54,'#d97a93'],[.74,'#ffbf87'],[1,'#fff2b9']]) sky.addColorStop(p,color);
+    box(0,0,W,H,sky);
+    for(let i=0;i<90;i++){
+      const x=Math.floor(W*noise(i)),y=Math.floor(70*noise(i+300));
+      box(x,y,1,1,'#fff4cd');
+      if(i%11===0 && Math.sin(time+i)>-.2){
+        box(x-1,y,3,1,'#fff4cd');box(x,y-2,1,5,'#fff4cd');
+      }
+    }
+    oval(372,78,35,35,'#ffbf8f');oval(372,78,32,32,'#ffe9ae');
+    for(let i=0;i<8;i++){
+      const x=(i*147+time*2)%610-80;
+      cloud(x,52+i*9,6+i%4,'#e691a0','#ffc9a4');
+    }
+    for(let i=0;i<W;i++){
+      const y=Math.round(122+12*Math.sin(i*.036)+11*Math.sin(i*.08)+3*noise(i));
+      box(i,y,1,H-y,'#9b668e');
+    }
+    for(let i=0;i<12;i++) cloud(i*49-30,144+Math.round(11*Math.sin(i)),14,'#725b90','#e5a4ac');
+    for(let j=1;j<=c.stops;j++){
+      const a=stop(j-1),b=stop(j);
+      for(let i=0;i<b-a;i+=6){
+        const f=i/(b-a);
+        box(a+i,level(j-1)*(1-f)+level(j)*f-9-16*Math.sin(f*Math.PI),3,2,j<=lit?'#fffda9':'#fff3da');
+      }
+    }
+    for(let i=0;i<=c.stops;i++) island(stop(i),level(i),i<=lit,i);
+    for(let i=0;i<8;i++)cloud(i*78-82+Math.round(6*Math.cos(time*.4)),177+Math.round(9*Math.cos(i)),17,'#383761','#54517c');
+    const left=Math.floor(pos),f=pos-left;
+    ship(Math.round(stop(left)*(1-f)+stop(left+1)*f),
+      Math.round(level(left)*(1-f)+level(left+1)*f-68+2*Math.sin(time*2)));
+  }
+  let next=0;
+  function draw(t) {
+    if(t-last>=32 || reduced.matches) frame(t);
+    if(!reduced.matches) next=requestAnimationFrame(draw);
+  }
+  reduced.addEventListener('change',()=>{cancelAnimationFrame(next);draw(performance.now());});
+  frame(0);
+  if(!reduced.matches) next=requestAnimationFrame(draw);
+  return (delivered,snap)=>{
+    to=lit=delivered;
+    if(snap||reduced.matches) pos=to;
+    frame(performance.now());
+  };
+}
+function play(data) {
+  const {cards,config:c,tools}=data;
+  const $=id=>document.getElementById(id);
+  function el(tag,txt) {
+    const n=document.createElement(tag);
+    n.textContent=txt;
+    return n;
+  }
+  const letters='ABC', labels={fly:'배달',repair:'수선',detour:'우회',overtime:'추가 비행',return:'귀환'};
+  const ends={win:'배달 완료',return:'귀환 완료',hull:'기낭 손상으로 운항 중단',deadline:'해가 떴어요'};
+  const attempts=[];
+  const draw=paintSky(document.querySelector('canvas'),c);
+  let course=data.course,selected=0,game,slots;
+  document.title=data.title+' · 항로 비교';
+  $('title').textContent=data.title;
+  const tabs=cards.map((card,i)=>{
+    const button=el('button','');
+    button.append(el('b',letters[i]),el('span',card.title),el('small',card.kit.split('-').map(k=>tools[k]).join(' + ')));
+    button.onclick=()=>{selected=i;render(true);};
+    document.querySelector('nav').append(button);
+    return button;
+  });
+  const fresh=card=>({id:card.id,course,actions:[],state:game.start(card.kit)});
+  function reset(){
+    game=routeCore(c,makeRng(runSeed(data.seed,course-1)));
+    slots=cards.map(fresh);
+    render(true);
+  }
+  function choose(action){
+    const slot=slots[selected], old=slot.state;
+    if(!game.actions(old).includes(action)) return;
+    const next=game.move(old,action);
+    if(!slot.actions.length) attempts.push(slot);
+    slot.actions.push(action);
+    slot.state=next;
+    slot.outcome= action==='detour' ? '구름길로 우회해 돌풍을 피했어요.' :
+      action==='repair' ? '기낭 한 칸을 수선했어요.' :
+      action==='return' ? '추가 비행을 포기하고 돌아왔어요.' :
+      (next.hull<old.hull?'돌풍으로 기낭 한 칸을 잃었어요. ':'')+
+      (!next.hull?'더 날 수 없어요.':next.delivered>old.delivered?
+        next.delivered+'번째 섬에 불을 켰어요.':'안개 때문에 집을 찾지 못했어요.');
+    render(false);
+  }
+  function render(snap){
+    const slot=slots[selected],s=slot.state,card=cards[selected];
+    const options=game.actions(s),extra=options.includes('overtime');
+    const storm=game.forecast(s);
+    tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));
+    draw(s.delivered,snap);
+    $('course').textContent='항로 '+course+'  ·  시드 '+data.seed+'  ·  세 안의 날씨는 같아요';
+    $('score').textContent=s.delivered+' / '+c.stops;
+    $('hp').textContent='♥'.repeat(s.hull)+'♡'.repeat(c.hull-s.hull);
+    $('hp').setAttribute('aria-label',s.hull+' / '+c.hull);
+    $('bells').textContent=Math.max(0,c.beats-s.turn)+'회';
+    $('weather').textContent=s.end?'운항 종료':extra?'마지막 기회':storm?'⚠ 돌풍 예고':s.tools.includes('bell')?'돌풍 없음':'예보 없음';
+    $('headline').textContent=s.end?ends[s.end]:extra?'한 번 더 날까요, 돌아갈까요?':
+      storm?'돌풍이 다가와요. 우회할까요?':'해 뜨기 전에 '+c.stops+'곳에 빛을 배달하세요';
+    const hint=s.end?(s.end==='win'?'모든 섬이 밝아졌어요.':'배달하지 못한 섬이 '+(c.stops-s.delivered)+'곳 남았어요.'):
+      extra?'추가 비행의 돌풍 확률은 '+Number((c.finalStorm*100).toFixed(2))+'%예요.':
+      storm?'우회하면 한 차례 쉬고 기낭을 지켜요.':'행동할 때마다 종이 한 번 울려요. 기낭이 다 찢어지면 멈춥니다.';
+    $('message').textContent=(slot.outcome?slot.outcome+' ':'')+hint;
+    $('trail').textContent=slot.actions.length?'선택 순서  ·  '+slot.actions.map(a=>labels[a]).join('  /  '):
+      '버튼이나 숫자 키로 선택하세요. 위에서 안을 바꿔도 진행 상황은 그대로예요.';
+    $('save').disabled=!attempts.length;
+    $('actions').replaceChildren();
+    function button(label,invoke,enabled=true) {
+      const index=$('actions').children.length;
+      const b=el('button',label);
+      if(!index)b.className='primary';
+      b.prepend(el('kbd',String(index+1)));
+      b.disabled=!enabled;
+      b.onclick=()=>{
+        const focus=b.matches(':focus-visible');
+        invoke();
+        if(focus && !$('report').open) $('actions').firstElementChild.focus({preventScroll:true});
+      };
+      $('actions').append(b);
+    }
+    if(s.end) {
+      button('다시 도전',retry);
+      button('다음 안 보기',()=>{selected=(selected+1)%3;render(true);});
+      button('결과 비교',compare);
+    } else if(extra){
+      button('추가 비행',()=>choose('overtime'));
+      button('귀환',()=>choose('return'));
+    } else {
+      button('배달하기',()=>choose('fly'));
+      for(const k of card.kit.split('-')){
+        const a={bell:'detour',mend:'repair',night:'overtime'}[k];
+        const reason=!s.tools.includes(k)?'사용함':k==='night'?'마지막 종 이후':k==='bell'?'돌풍 때':'손상 시';
+        const active=options.includes(a);
+        button(labels[a]+(active?'':' · '+reason),()=>choose(a),active);
+      }
+    }
+    $('how').replaceChildren(...card.rules.map(r=>el('p',r)),
+      el('p','배달 중 돌풍을 만나면 기낭 한 칸을 잃습니다. 안개 속에서는 배달할 수 없습니다. 우회와 수선은 한 차례를 씁니다.'),
+      el('p','같은 항로 재시작은 현재 안만 초기화합니다. 다음 항로에서는 세 안이 모두 새로 시작합니다. 이전 시도는 탭을 닫거나 새로고침하기 전에 저장하세요.'));
+  }
+  function compare(){
+    $('list').replaceChildren(...slots.map((slot,i)=>{
+      const section=el('section',''),s=slot.state;
+      const status=s.end?ends[s.end]:slot.actions.length?'운항 중':'시작 전';
+      section.append(el('b',letters[i]+' · '+cards[i].title),
+        el('p',status+' · 배달 '+s.delivered+'/'+c.stops+' · 기낭 '+s.hull+'/'+c.hull),
+        el('p',slot.actions.map(a=>labels[a]).join(' / ')),el('small',cards[i].probe));
+      return section;
+    }));
+    $('report').showModal();
+  }
+  function retry(){
+    slots[selected]=fresh(cards[selected]);
+    render(true);
+  }
+  $('compare').onclick=compare;
+  $('close').onclick=()=>$('report').close();
+  $('retry').onclick=retry;
+  $('next').onclick=()=>{course=course%1000000+1;reset();};
+  $('save').onclick=()=>{
+    const log={version:1,kind:'route-preview',build:data.build,seed:data.seed,
+      attempts:attempts.map(({id,course,actions,state})=>({id,course,actions,state}))};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(log,null,2)],{type:'application/json'}));
+    const a=el('a','');
+    a.href=url;
+    a.download='route-'+course+'.json';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),10000);
+  };
+  document.addEventListener('keydown',e=>{
+    if(e.repeat || e.ctrlKey || e.metaKey || e.altKey || $('report').open) return;
+    if(/^[1-3]$/.test(e.key)) $('actions').children[Number(e.key)-1]?.click();
+  });
+  reset();
+}
+play({"title":"새벽 우체국","seed":42,"course":52,"config":{"stops":4,"beats":5,"hull":2,"storm":0.42,"fog":0.16,"finalStorm":0.75,"finalFog":0.25},"tools":{"bell":"바람종","mend":"빛실","night":"잔광"},"cards":[{"id":"bell-mend","keys":["bell","mend"],"omitted":"night","title":"종이 울리기 전에","fork":"두 번의 종소리와 한 곳의 배달이 남았다. 돌풍을 피할까, 기낭부터 꿰맬까?","probe":"다음 돌풍을 기다리며 정비를 미뤘는지 묻는다.","rules":["바람종이 돌풍을 예고한다. 한 번만 배달을 쉬고 안전한 구름길로 우회할 수 있다.","한 번만 정박해 빛실로 찢어진 기낭을 꿰맨다. 종 한 번을 쓰고 내구도를 한 칸 되찾는다."],"risks":["종이 울릴 때마다 우회가 정답처럼 보일 수 있다.","첫 손상 직후 늘 멈춘다면 정비가 숙제가 된다."],"kit":"bell-mend"},{"id":"bell-night","keys":["bell","night"],"omitted":"mend","title":"안개 너머의 마지막 집","fork":"종이 울렸다. 지금 우회하면 마지막 집은 짙은 안개 속에서 찾아야 한다. 그대로 통과할까?","probe":"마지막 비행을 염두에 두고 앞선 경로를 바꿨는지 확인한다.","rules":["바람종이 돌풍을 예고한다. 한 번만 배달을 쉬고 안전한 구름길로 우회할 수 있다.","마지막 종이 울리면 남은 빛을 태워 한 번 더 날 수 있다. 짙은 안개 속에서 돌풍이 더 자주 분다."],"risks":["종이 울릴 때마다 우회가 정답처럼 보일 수 있다.","늦게 남는 선택에 대가가 없으면 항상 한 번 더 날게 된다."],"kit":"bell-night"},{"id":"mend-night","keys":["mend","night"],"omitted":"bell","title":"한 땀 더, 한 섬 더","fork":"기낭은 한 번만 더 찢어져도 멈춘다. 지금 정박해 수선하고 안개 속으로 갈까, 해 뜨기 전에 바로 출발할까?","probe":"수선할 때 어떤 위험을 떠올렸는지 듣는다.","rules":["한 번만 정박해 빛실로 찢어진 기낭을 꿰맨다. 종 한 번을 쓰고 내구도를 한 칸 되찾는다.","마지막 종이 울리면 남은 빛을 태워 한 번 더 날 수 있다. 짙은 안개 속에서 돌풍이 더 자주 분다."],"risks":["첫 손상 직후 늘 멈춘다면 정비가 숙제가 된다.","늦게 남는 선택에 대가가 없으면 항상 한 번 더 날게 된다."],"kit":"mend-night"}],"build":"62970f09dde3eff0bd2268ed8861e29acc01ed8a13ac45ffa764c2c3f5f52f1c"});
+</script></body></html>
