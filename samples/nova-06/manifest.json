@@ -1,0 +1,11 @@
+{
+  "id": "rig.crew.nova.concept",
+  "version": 6,
+  "status": "review",
+  "source": "GPT Image",
+  "license": "프로젝트 검수용 원화. 외부 모델과 그 출력물, 내부 리그와 동작은 포함하지 않음.",
+  "path": "samples/nova-06/nova.png",
+  "sha256": {
+    "nova.png": "072f9ad0d2520536cec60202d8d3ab247bd2051290b6ff5d6f13f23e00f97a61"
+  }
+}

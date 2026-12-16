@@ -1,0 +1,7 @@
+*.glb
+*.blend*
+*.npz
+*.ply
+*.npy
+final/
+__pycache__/

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>노바 06 · 비행선 항해사</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101a1d;color:#ebe7db;font:14px 'Malgun Gothic',sans-serif}
+main{max-width:1520px;margin:auto;padding:22px 32px 14px}
+header,nav,section,.set{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;margin:0 0 17px}
+b{color:#dfa968;letter-spacing:4px;font:600 12px system-ui;letter-spacing:.22em}
+h1{font-size:24px;margin:5px 0;letter-spacing:-1px}
+a,button{border:1px solid #456162;background:#1a2a2e;color:inherit;padding:9px 14px;text-decoration:none;border-radius:6px;font:inherit;cursor:pointer}
+button:hover,a:hover{border-color:#e5c298}
+button.on{color:#101d20;background:#92e6d2;border-color:transparent;font-weight:700}
+#canvas{width:100%;display:block;height:clamp(410px,64vh,880px);touch-action:none}
+figure{margin:0;position:relative;overflow:hidden;border-radius:12px;border:1px solid #345054;background:radial-gradient(ellipse at 50% 38%,#486166 0%,#293c40 50%,#19282c 96%)}
+#labels{position:absolute;inset:0;display:flex;pointer-events:none}
+#labels div{flex:1;padding:19px;border-right:1px solid #7eabaab0;white-space:pre-line}
+#labels div:last-child{border:0}
+small{display:block;margin-top:6px;color:#b3cfcd;font:12px system-ui;letter-spacing:.05em}
+nav{margin:14px 0;gap:20px}
+section{gap:16px}
+input{flex:1;min-width:60px;accent-color:#92e6d2}
+output{font-variant-numeric:tabular-nums}
+footer{color:#abc2c1;font-size:12px;margin-top:15px}
+@media(max-width:740px){main{padding:10px}nav{gap:7px}button,a{padding:8px 10px;font-size:12px}#labels div{padding:12px 7px;font-size:12px}small{font-size:10px}h1{font-size:20px}#canvas{height:52vh}}
+#grid{display:flex;gap:10px}#grid figure{flex:1;min-width:0}#reference{position:relative;width:27%;border:1px solid #456162;border-radius:12px;overflow:hidden;background:#212f34}#reference img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain}#reference.bust img{width:175%;left:-37.5%;height:auto;top:50%;transform:translateY(-24%)}#reference span{position:absolute;left:12px;top:14px;padding:6px 10px;background:#142025cf;color:white;border-radius:5px}#labels div{padding:15px;color:#f3eee0;text-shadow:0 1px 4px #152322}#canvas{height:clamp(400px,62vh,810px)}@media(max-width:780px){#reference{display:none}#ref{display:none}#grid{gap:0}#grid figure{width:100%}#canvas{height:50vh}}#reference{background:#fff7ef}#reference.bust img{width:159%;left:-29.5%;transform:translateY(-23%)}#reference.bust.long img{width:200%;left:-50%;transform:translateY(-16%)}#reference span{font-weight:600}#canvas{height:clamp(380px,65vh,820px)}#labels div{font-weight:600}#labels div:last-child{color:#9df4da}header{gap:12px}h1{font-weight:650}footer{font-size:13px;line-height:1.65}@media(max-width:780px){#change{display:none}#canvas{height:48vh}}#reference img{width:280%;left:-2%;top:0;height:100%;object-fit:contain}
+#reference.bust img{width:475%;left:-38.5%;height:auto;top:50%;transform:translateY(-21%)}
+#reference.all img{width:100%;height:100%;object-fit:contain;left:0;top:0;transform:none}
+#reference{background:#f5eddb}#reference span{top:10px}#canvas{height:clamp(400px,67vh,850px)}@media(max-width:740px){#canvas{height:49vh}}</style>
+<main><header><div><b>NOVA　 /　 FLIGHT CREW    /    06</b><h1>노바 06 · 비행선 항해사</h1></div><div class="set"><button id="ref" class="on">원화</button><button id="change">원화 전체</button><button id="solo">새 모델만 보기</button></div></header>
+<div id="grid"><a id="reference" href="nova.png" target="_blank"><img src="nova.png" alt="노바 정면 시안 A"><span>세 방향 원화 ↗</span></a><figure><canvas id="canvas"></canvas><div id="labels">모델을 불러오는 중…</div></figure></div>
+<nav><div class="set" id="focus"><button data-v="full">전신</button><button data-v="hands">양손</button><button data-v="L">왼손</button><button data-v="R">오른손</button><button data-v="face">얼굴</button><button data-v="neck">상체</button></div>
+<div class="set" id="views"><button data-v="front">정면</button><button data-v="side">측면</button><button data-v="back">뒤</button></div>
+<div class="set" id="clips"><button data-v="Hit">피격</button><button data-v="Idle">대기</button><button data-v="Walk">걷기</button><button data-v="Run">달리기</button><button data-v="Attack">공격</button></div></nav>
+<section><button id="play">재생</button><input id="time" type="range" min="0" max="1000" value="0" aria-label="재생 위치"><output id="clock"></output><button id="slow">0.25배</button></section>
+<footer>비교할 두 모델은 직접 준비하세요. 손과 옷깃은 피격 동작에서 확인할 수 있습니다. 드래그로 회전하고 휠로 확대하세요.</footer></main>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+import {GLTFLoader} from '../../node_modules/three/examples/jsm/loaders/GLTFLoader.js';
+const $=id=>document.getElementById(id),canvas=$('canvas'),r=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=T.SRGBColorSpace;
+const cam=new T.OrthographicCamera(-1,1,1,-1,.01,20),loader=new GLTFLoader(),models={};
+
+const ids=['before','after'];
+try { await Promise.all(ids.map(async id=>{
+ const {scene,animations}=await loader.loadAsync(id+'.glb'),mixer=new T.AnimationMixer(scene);
+ for(const prefix of ['Idle','Walk','Run','Hit','Attack']){
+  if(!animations.some(a=>a.name.startsWith(prefix)&&a.duration>0))throw Error(id+' / '+prefix);
+ }
+ for(const joint of ['neck','spine02','handL_base','handR_base','handL_middle01','handR_middle01']){
+  if(!scene.getObjectByName('bip_'+joint))throw Error(id+' / bip_'+joint);
+ }
+ scene.add(new T.HemisphereLight(0xfff7f3,0xffe4da,1.93));
+ for(const [color,k,x,y,z] of [[0xfff0e1,2.25,-2,4,3],[0xd1eeff,1.2,2,1,3],[0xb9eaff,2.7,1,3,-3]]){
+ const l=new T.DirectionalLight(color,k); l.position.set(x,y,z);scene.add(l)}
+ scene.traverse(o=>{if(o.isSkinnedMesh)o.frustumCulled=false});models[id]={scene,animations,mixer}
+}));
+} catch (error) {
+ $('labels').textContent='비교할 before.glb와 after.glb가 필요합니다. README에서 입력 규격을 확인하세요.';
+ console.warn(error);
+ for(const el of document.querySelectorAll('button,input'))el.disabled=true;
+ $('reference').classList.add('all');
+ $('labels').textContent+=' '+error.message;
+}
+if (models.before && models.after) {
+$('labels').innerHTML='<div>이전 모델</div><div>새 모델</div>';
+let solo=false;
+$('change').onclick=()=>{
+ const el=$('reference'),long=el.classList.toggle('long');
+ el.hidden=false;$('ref').classList.add('on');
+ el.classList.toggle('all',long);
+ el.querySelector('img').alt=long?'세 방향 원화':'정면 원화';
+ el.querySelector('span').textContent='세 방향 원화 ↗';
+ $('change').textContent=long?'정면 확대':'원화 전체';dirty=true;
+};
+$('ref').onclick=()=>{$('reference').hidden=!$('reference').hidden;$('ref').classList.toggle('on',!$('reference').hidden);dirty=true};
+
+$('solo').onclick=()=>{solo=!solo;$('solo').textContent=solo?'두 모델 비교':'새 모델만 보기';$('labels').firstElementChild.hidden=solo;dirty=true};
+$('solo').click();
+let t=0,playing=false,slow=false,zoom=1,yaw=0,pitch=0,duration=1,focus='full',dirty=true;
+function select(key,v){
+ for(const el of $(key).children)el.classList.toggle('on',el.dataset.v===v);
+ if(key==='clips'){
+ for(const m of Object.values(models)){
+ m.mixer.stopAllAction();const clip=m.animations.find(a=>a.name.startsWith(v));m.duration=clip.duration;
+ m.mixer.clipAction(clip).reset().setLoop(T.LoopOnce,1).play().clampWhenFinished=true;
+ }duration=models.after.duration;t=duration*(v==='Hit'?6/28:v==='Attack'?.48:.12);
+ }
+ if(key==='focus'){focus=v;zoom=1;$('reference').classList.toggle('bust',v==='face'||v==='neck')}
+ if(key==='views'){yaw={front:0,side:-Math.PI/2,back:Math.PI}[v];pitch=0}
+ dirty=true;
+}
+for(const key of ['views','focus','clips'])for(const el of $(key).children)el.onclick=()=>select(key,el.dataset.v);
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'정지':'재생'};
+$('slow').onclick=()=>{slow=!slow;$('slow').classList.toggle('on',slow)};
+$('time').oninput=()=>{if(playing)$('play').click();t=duration*$('time').value/1000;dirty=true};
+canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId);
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){yaw-=e.movementX*.011;pitch=T.MathUtils.clamp(pitch+e.movementY*.008,-1.3,1.3);dirty=true}};
+canvas.onwheel=e=>{e.preventDefault();zoom=T.MathUtils.clamp(zoom*Math.exp(-e.deltaY*.001),.5,4);dirty=true};
+window.onresize=()=>dirty=true;
+let last=performance.now();
+function tick(now){
+ requestAnimationFrame(tick);
+ const dt=Math.min(.1,(now-last)*.001);last=now;if(playing)t=(t+dt*(slow?.25:1))%duration;
+ if(!dirty&&!playing)return;dirty=false;
+ const width=canvas.clientWidth,h=canvas.clientHeight,w=width/(solo?1:2);
+ if(canvas.width!==Math.floor(width*r.getPixelRatio())||canvas.height!==Math.floor(h*r.getPixelRatio()))r.setSize(width,h,false);r.setScissorTest(true);
+ let center=null;for(const [i,id] of (solo?['after']:ids).entries()){
+  let m=models[id];m.mixer.setTime(Math.min(t/duration,.999999)*m.duration);m.scene.updateMatrixWorld(true);
+  const pos=k=>m.scene.getObjectByName('bip_'+k).getWorldPosition(new T.Vector3());
+  const palm=s=>pos('hand'+s+'_base').lerp(pos('hand'+s+'_middle01'),.85);
+  let target=new T.Vector3(0,.876+Math.max(0,pos('spine02').y-.94)*.94,0),span=2.13;
+  if(focus==='hands'){let l=palm('L'),r=palm('R');span=l.distanceTo(r)+.43;target=l.lerp(r,.5)}
+  if(focus==='L'||focus==='R'){span=.43;target=palm(focus)}
+  if(focus==='neck'){span=1.55;target=pos('spine02');target.y+=.28}
+  if(focus==='face'){span=.98;target=pos('neck');target.y+=.307}
+  if(focus==='hands'){if(i===0)center={target,span};else {target=center.target;span=center.span}}
+  span*=Math.max(1,(focus==='full'?.59:1)*h/w)/zoom;
+  cam.top=span/2;cam.bottom=-cam.top;cam.right=cam.top*w/h;cam.left=-cam.right;
+  cam.position.set(Math.sin(yaw)*5,pitch*5,Math.cos(yaw)*5).add(target);cam.lookAt(target);cam.updateProjectionMatrix();
+  r.setScissor(i*w,0,w,h);r.setViewport(i*w,0,w,h);r.render(m.scene,cam);
+ }
+ $('time').value=t/duration*1000;$('clock').textContent=t.toFixed(2)+' / '+duration.toFixed(2)+'초';
+}
+select('clips','Idle');select('focus','full');select('views','front');tick(last);document.body.dataset.ready='yes';
+}
+</script></html>
