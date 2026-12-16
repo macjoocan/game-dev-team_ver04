@@ -1,0 +1,4 @@
+# Keep ZIP inputs identical across checkouts.
+character_rig_tools/* text eol=lf
+livecargo_crew_rig/* text eol=lf
+*.zip binary
