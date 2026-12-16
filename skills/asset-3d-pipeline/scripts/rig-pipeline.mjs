@@ -8,12 +8,30 @@ import {AnimationMixer,LoopOnce} from 'three';
 import {pack} from './motion-filter.mjs';
 import {loadRig,retarget,calibrate,correct,jointMetrics,protectedKey,rot,sides,degrees,digits,smoothWorld} from './rig-solver.mjs';
 import {auditWeights,attachment,fit,handSurface,measure,writeProp} from './rig-contact.mjs';
+import {snapshot,fidelity,intervals,compareCandidates} from './rig-fidelity.mjs';
+import {distribute,plant,slip} from './rig-ik.mjs';
+import {dynamicFit,surfaceFor,localGrip,supportHand} from './rig-grip.mjs';
+import {calibrateSkin} from './rig-calibrate.mjs';
+import {sequence,compareCuts} from './rig-transition.mjs';
+import {godotProbe} from './rig-godot.mjs';
 
 const sha=b=>createHash('sha256').update(b).digest('hex');
 export const defaults={borrowPose:true,bend:55,elbow:140,reverse:10,twistRate:1200,worldRate:4000,
+  rollDeg:24,worldBlend:.45,gripSec:.10,gripBlend:[],bothHands:false,support:null,repairSkin:false,pivotMm:2,
+  contacts:[],lockMm:35,groundMm:40,releaseSec:.06,fidelity:{pathMm:12,limbMm:45,extentMm:100,orientationDeg:55,peakShiftMs:25,speedChange:.12},
   inset:2,worstGap:10,curl:30,travelMm:6,proxyTravelMm:28,boxMm:[35,35,155],hold:[],poles:{},sourceMap:{},targetMap:{}};
 export function settings(input={}){
   const o={...defaults,...input};
+  for(const k of ['bothHands','repairSkin'])if(typeof o[k]!=='boolean')throw Error('Invalid '+k);
+  if(!o.fidelity||typeof o.fidelity!=='object'||Array.isArray(o.fidelity))throw Error('Invalid fidelity');
+  o.fidelity={...defaults.fidelity,...o.fidelity};
+  for(const [k,v] of Object.entries(o.fidelity))if(!Object.hasOwn(defaults.fidelity,k)||!Number.isFinite(v)||v<=0)throw Error('Invalid fidelity '+k);
+  if(o.pivotMm>5||o.rollDeg>45||o.lockMm>150||o.worldBlend>1)throw Error('Unsafe rig correction range');
+  if(!Array.isArray(o.contacts)||o.contacts.some((c,i)=>!sides.includes(c.side)||!Number.isFinite(c.start)||
+    !Number.isFinite(c.end)||c.start<0||c.end<=c.start||o.contacts.slice(0,i).some(x=>x.side===c.side&&x.start<=c.end&&c.start<=x.end)))
+    throw Error('Invalid or overlapping contacts');
+  if(!Array.isArray(o.gripBlend)||o.gripBlend.some(({t,amount},i)=>!Number.isFinite(t)||t<0||
+    (i&&t<=o.gripBlend[i-1].t)||!Number.isFinite(amount)||amount<0||amount>1))throw Error('Invalid gripBlend');
   if(typeof o.borrowPose!=='boolean')throw Error('Expected boolean borrowPose');
   for(const k of Object.keys(input))if(!Object.hasOwn(defaults,k)&&!['parts','grip','inspectTimes'].includes(k))throw Error('Unknown option '+k);
   if(o.inspectTimes!==undefined&&(!Array.isArray(o.inspectTimes)||!o.inspectTimes.every(t=>Number.isFinite(t)&&t>=0)))throw Error('Invalid inspection times');
@@ -22,6 +40,7 @@ export function settings(input={}){
   }
   if(o.bend>180||o.elbow>180||o.reverse>90||o.curl>90||o.travelMm>50||o.proxyTravelMm>50)throw Error('Invalid limits');
   const triple=a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite);
+  if(o.support!==null&&(!o.bothHands||!triple(o.support.propMm)||!triple(o.support.palmMm)))throw Error('Invalid support hand anchors');
   if(!triple(o.boxMm)||o.boxMm.some(n=>n<=0)||!Array.isArray(o.hold)||!o.hold.every(t=>Number.isFinite(t)&&t>=0))
     throw Error('Invalid box or hold');
   for(const [side,p] of Object.entries(o.poles))if(!sides.includes(side)||!triple(p))throw Error('Invalid elbow pole');
@@ -77,8 +96,9 @@ async function review(raw,axes,config,prop,expected){
   const clip=rig.animations[0],mixer=new AnimationMixer(rig.scene);
   const action=mixer.clipAction(clip).setLoop(LoopOnce,1);action.clampWhenFinished=true;action.play();
   const body=handSurface(rig),rows=[],peaks={},counts={};
+  const left=config.bothHands?surfaceFor(rig,'L'):null;
   const actual=attachment(rig,{grip:prop.name,parts:prop.ids.length?config.parts:[prop.name]});
-  if(actual.center.distanceTo(prop.center)>1e-5||actual.half.distanceTo(prop.half)>1e-5)throw Error('Exported prop drift');
+  if(actual.center.distanceTo(prop.center)>1e-5+(config.repairSkin?config.pivotMm*.001:0)||actual.half.distanceTo(prop.half)>1e-5)throw Error('Exported prop drift');
   const times=clip.tracks[0].times;
   if(times.length!==expected.length)throw Error('Exported frame count changed');
   const samples=Array.from(times).flatMap((t,i)=>i?[{t:(times[i-1]+t)/2,key:null},{t,key:i}]:[{t,key:0}]);
@@ -97,7 +117,13 @@ async function review(raw,axes,config,prop,expected){
         Object.keys(q).some(k=>q[k].angleTo(ref.q[k])>.0001))throw Error('Exported pose mismatch at '+key);
     }
     body.update(actual);
-    const row={t,key,...measure(body.triangles,actual.half)};
+    const row={t,key,pose:snapshot(rig.bones,rig.meshes),...measure(body.triangles,actual.half)};
+    if(left){
+      left.update(localGrip(rig.bones,actual,'L'));
+      row.leftContact=measure(left.triangles,actual.half);
+      row.rightContact={inset:row.inset,worstGap:row.worstGap,gap:row.gap};
+      for(const k of ['inset','worstGap','gap'])row[k]=Math.max(row[k],row.leftContact[k]);
+    }
     const current={t,q,world:{}};
     for(const side of sides){
       const world=rot(rig.bones['hand'+side]);
@@ -119,11 +145,13 @@ async function review(raw,axes,config,prop,expected){
   return {samples:rows.length,flagged:rows.filter(r=>r.flags.length).length,score,counts,peaks,rows};
 }
 
-export async function runPipeline({source,target,clip,out,config={}}){
+export async function runPipeline({source,target,clip,out,config={},sequence:specFile}){
   const o=settings(config);
-  if(!out||!target||!source||!clip)throw Error('rig-pipeline.mjs source.glb --target model.glb --clip name --out new-folder [--config options.json]');
+  if(!out||!target||!source||Boolean(clip)===Boolean(specFile))throw Error('Choose one of --clip name or --sequence file.json and supply --target and --out');
   if(fs.existsSync(out))throw Error('Use a new output directory');
-  const from=fs.readFileSync(source),to=fs.readFileSync(target);
+  const seq=specFile?sequence(source,specFile):null;
+  if(seq)clip=seq.clip;
+  const from=seq?.raw??fs.readFileSync(source),to=fs.readFileSync(target);
   const a=await loadRig(from,o.sourceMap),b=await loadRig(to,o.targetMap,true);
   const match=a.animations.filter(c=>c.name===clip);
   if(match.length!==1||o.hold.some(t=>t>match[0].duration))throw Error('Missing or ambiguous clip, or hold outside clip');
@@ -133,6 +161,8 @@ export async function runPipeline({source,target,clip,out,config={}}){
   }
   const weights=auditWeights(b),surface=handSurface(b),prop=attachment(b,o),origin=prop.center.clone();
   const {frames,ratio,mapped}=retarget(a,b,match[0]),times=frames.map(f=>f.t);
+  if(o.gripBlend.some(k=>k.t>times.at(-1)))throw Error('Grip profile outside clip');
+  const left=o.bothHands?surfaceFor(b,'L'):null;
   const axes=calibrate(frames,b.bones,o.poles);
   const report={status:'review',id:'rig-'+sha(Buffer.from([sha(from),sha(to),clip,JSON.stringify(o)].join('|'))).slice(0,16),
     rights:'Input rights not verified',clip,config:o,source:{sha256:sha(from),...a.report},
@@ -140,19 +170,32 @@ export async function runPipeline({source,target,clip,out,config={}}){
     elbow:Object.fromEntries(sides.map(s=>[s,{mode:o.poles[s]?'manual':axes[s].pole?'estimated':'unknown',pole:axes[s].pole?.toArray()}])),
     prop:{name:prop.name,sizeMm:prop.half.clone().multiplyScalar(2000).toArray(),proxy:!prop.ids.length},models:[]};
   const files=new Map();
+  if(seq)report.transition={spec:seq.spec,sourceSha256:sha(fs.readFileSync(source)),
+    cuts:await compareCuts(seq.spec,from,to,clip,o)};
   for(const [id,strength] of [['base',0],['soft',.5],['strong',1]]){
     prop.center.copy(origin);
     const poses=correct(frames,axes,o,strength);
     smoothWorld(poses,b.bones,axes,o,strength);
+    const arms=distribute(poses,frames,b,axes,o,strength);
+    const ranges=plant(poses,b,o,strength);
     const fitResult=fit(b,poses,prop,surface,strength,o);
+    const grip={R:dynamicFit(b,poses,frames,prop,surface,'R',o,strength)};
+    if(left){
+      grip.support=supportHand(b,poses,prop,o,strength);
+      grip.L=dynamicFit(b,poses,frames,prop,left,'L',o,strength);
+    }
     for(const [i,f] of poses.entries())if(protectedKey(times,i,o.hold))f.q={...frames[i].q};
-    const raw=bake(b,prop,fitResult.shift,poses,clip);
+    const baked=bake(b,prop,fitResult.shift,poses,clip);
+    const {raw,report:skin}=strength&&o.repairSkin?await calibrateSkin(baked,poses,o):{raw:baked};
     const qa=await review(raw,axes,o,prop,poses);
-    report.models.push({id,path:id+'.glb',strength,sha256:sha(raw),...fitResult,...qa});
+    const preservation=fidelity(report.models[0]?.rows??qa.rows,qa.rows,o);
+    const groups=intervals(qa.rows,o),severity=groups.reduce((n,g)=>n+g.severity,0);
+    report.models.push({id,path:id+'.glb',strength,sha256:sha(raw),arms,grip,skin,contacts:slip(qa.rows,ranges),
+      fidelity:preservation,intervals:groups,severity,...fitResult,...qa});
     files.set(id+'.glb',raw);
     console.log(id,qa.samples,'flagged',qa.flagged,'events',qa.score,'inset mm',qa.peaks.inset.value.toFixed(2),'R twist deg/s',qa.peaks['R.twistRate'].value.toFixed(1));
   }
-  const ordered=report.models.slice().sort((a,b)=>a.score-b.score||a.strength-b.strength);
+  const ordered=report.models.slice().sort(compareCandidates);
   report.firstReview=ordered[0].id;
   report.tradeoffs=Object.keys(ordered[0].peaks).filter(k=>ordered[0].peaks[k].value>report.models[0].peaks[k].value+.001);
   files.set('report.json',JSON.stringify(report,null,2));
@@ -169,8 +212,9 @@ export async function runPipeline({source,target,clip,out,config={}}){
 if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url){
   try{
     const {values:v,positionals}=parseArgs({allowPositionals:true,options:Object.fromEntries(
-      ['target','clip','out','config'].map(k=>[k,{type:'string'}]))});
+      ['target','clip','out','config','sequence','godot'].map(k=>[k,{type:'string'}]))});
     if(positionals.length!==1)throw Error('Provide one source GLB');
     await runPipeline({...v,source:positionals[0],config:v.config?JSON.parse(fs.readFileSync(v.config,'utf8').replace(/^\uFEFF/,'')):{}});
+    if(v.godot)process.exitCode=godotProbe(v.out,v.godot);
   }catch(e){console.error(e.message);process.exitCode=3}
 }

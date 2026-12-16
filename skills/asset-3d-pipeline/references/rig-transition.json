@@ -1,0 +1,9 @@
+{
+  "name": "WalkRun",
+  "fps": 30,
+  "outputInterpolation": "LINEAR",
+  "segments": [
+    {"clip":"Walk_Loop", "frames":14},
+    {"clip":"Sprint_Loop", "frames":12, "blendFrames":5}
+  ]
+}

@@ -1,5 +1,7 @@
 # 현재 작업 메모: 2D 모션과 2.5D 씬
 
+[노바 05의 3D 제작 기록과 검수 결과](3d-character-current-memory.md)에서 최신 승무원 모델을 확인한다.
+
 2026-12-04에 3D 관절 보정과 방향별 도트 제작 가이드를 배포본에 추가했다. 2D 모션부터 AFTERLIGHT와 3D 리그까지의 결과는 [아트 제작 이력과 재사용 방법](art-production-history-2026-12-04.md)에서 찾을 수 있다.
 
 업데이트: 2026-11-18. 최신 인수인계: [AFTERLIGHT 아트풍 어드벤처 제작](../handoffs/2026-11-18-afterlight-adventure.md). 구현 기준: [AFTERLIGHT 씬·입체 연출·인물 조명](../handoffs/2026-11-17.md). 이전 기록: [은발 v8·적발 비율 비교·동작 연결](../handoffs/2026-11-13.md), [은발 베기와 팔 중복 수정](../handoffs/2026-11-11-slash.md), [스프라이트 검사 개선과 은발 v3](../handoffs/2026-11-11.md), [액션 1스테이지](../handoffs/2026-11-10.md).

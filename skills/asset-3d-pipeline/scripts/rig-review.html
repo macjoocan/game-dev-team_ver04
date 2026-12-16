@@ -6,7 +6,7 @@
 h1{font-size:22px;margin:0 auto 0 0}header,nav,footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #panels, #stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}article{background:#1c3144;padding:11px;text-align:center}
 #panels{margin-top:18px}small,footer,p{color:#b4cadd}strong{color:#8de7d3}button,select{font:inherit;padding:7px 11px;border-radius:6px;background:#192e40;color:inherit;border:1px solid #446075;cursor:pointer}
-button:first-child{background:#86e3ce;color:#102838;font-weight:700}button:disabled{opacity:.55;cursor:auto}
+#play,#focus button[aria-pressed=true]{background:#86e3ce;color:#102838;font-weight:700}button:disabled{opacity:.55;cursor:auto}
 input{accent-color:#86e3ce;flex:1;min-width:110px}canvas{display:block;width:100%;height:clamp(265px,46vh,650px)}
 nav{margin-top:14px}footer{margin-top:14px;font-size:13px}a{color:inherit}small{display:block;margin-top:5px}
 em{color:#ffc38f;font-style:normal}#tracks{display:flex;gap:1px;height:12px;margin:10px 0}#tracks span{flex:1;background:#345267;cursor:pointer}#tracks .flag{background:#b47550}#tracks .on{background:#95ffdc}
@@ -14,6 +14,7 @@ em{color:#ffc38f;font-style:normal}#tracks{display:flex;gap:1px;height:12px;marg
 </style>
 <header><h1>3D 모션 검수</h1><span id="clip"></span><a href="report.json">측정 기록</a></header>
 <p id="info"></p>
+<nav id="focus"></nav>
 <div id="panels"></div><canvas id="screen"></canvas><div id="stats"></div>
 <nav><button id="play">재생</button><select id="speed" aria-label="배속"><option value=".25">0.25배속</option><option value=".5">0.5배속</option><option value="1">1배속</option></select>
 <select id="view" aria-label="시점"><option value="full">전신</option><option value="front">정면</option><option value="wrist">손목 확대</option><option value="hand">오른손</option></select>
@@ -47,6 +48,11 @@ const rows=list[0].model.rows;
 for(const r of list){
  const m=r.model,title=document.createElement('article');
  title.innerHTML='<a href="'+m.id+'.glb">'+labels[m.id]+'</a>　'+m.flagged+' / '+rows.length+' 경고';
+ const f=m.fidelity;
+ const summary=document.createElement('small');
+ summary.textContent='손 경로 최대 차이 '+f.pathMm.toFixed(1)+' mm · 최고 속도 시점 차이 '+f.peakShiftMs.toFixed(1)+' ms'+
+   (f.exceeded.length?' · 원형 재검토':'')+(m.contacts.length?' · 발 이동 평균 '+m.contacts.map(c=>c.meanMm.toFixed(1)).join(', ')+' mm':'');
+ title.append(summary);
  if(m.id===report.firstReview)title.style.color='#8de7d3';
  $('panels').append(title);r.note=document.createElement('article');$('stats').append(r.note);
  $('which').add(new Option(labels[m.id],m.id));
@@ -58,10 +64,16 @@ for(const k of Object.keys(report.models[0].peaks))if(k!=='gap')$('reason').add(
 $('which').value=report.firstReview;$('reason').value='R.twistRate';
 let playing=false,last=0,i=0,filtered=[];
 const active=()=>report.models.find(m=>m.id===$('which').value);
+for(const t of report.config.inspectTimes??[]){
+ const button=document.createElement('button');button.textContent=t+'초';
+ button.dataset.time=t;button.onclick=()=>jump(rows.findIndex(r=>Math.abs(r.t-t)<1e-6));$('focus').append(button);
+}
+if(!report.config.inspectTimes?.length)$('focus').hidden=true;
 $('frame').max=rows.length-1;
 function draw(index){
  i=index;$('frame').value=i;const t=rows[i].t;
  $('clock').textContent=t.toFixed(4)+'초';
+ for(const btn of $('focus').children)btn.setAttribute('aria-pressed',String(Math.abs(Number(btn.dataset.time)-t)<1e-6));
  const w=Math.floor(render.domElement.width/3),h=render.domElement.height,mode=$('view').value;
  for(const [k,r] of list.entries()){
   r.mixer.setTime(t);r.scene.updateMatrixWorld(true);
@@ -82,6 +94,9 @@ function draw(index){
   const row=r.model.rows[i],metric=$('reason').value;
   const value=metric.split('.').reduce((o,k)=>o[k],row),unit=metric.endsWith('Rate')?'°/s':metric.includes('.')?'°':' mm';
   r.note.innerHTML='<strong>'+label(metric)+' '+value.toFixed(1)+unit+'</strong><small>손목 '+row.R.bend.toFixed(1)+'° · 겹침 '+row.inset.toFixed(2)+' mm</small><em>'+row.flags.map(label).join(' · ')+'</em>';
+  const detail=document.createElement('small');
+  detail.textContent='손 위치 차이 '+row.delta.pathMm.toFixed(2)+' mm · 회전 차이 '+row.delta.orientationDeg.toFixed(1)+'°';
+  r.note.append(detail);
  }
  $('tracks').querySelector('.on')?.classList.remove('on');$('tracks').children[i].classList.add('on');
 }

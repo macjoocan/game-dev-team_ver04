@@ -9,6 +9,11 @@ description: >
 
 # 3D 에셋 파이프라인
 
+메시와 UV를 비교하거나 동작의 정면·측면·후면을 확인할 때는 [Baku 검수 절차](references/baku-review.md)를 따른다.
+다른 사람형 GLB와 FBX는 [캐릭터 보정 도구](references/character-workbench.md)에서 원본 의상과 뼈를 유지하며 검사한다.
+은발 전령 v2의 의상과 배달 가방은 [제작 절차](references/night-post.md)와 [Blender 애드온](scripts/night_post.py)으로 만든다.
+체형과 가중치를 함께 보정하고 Godot에서 확인할 때는 [전령 통합 패널](references/night-post.md#통합-패널로-만들기)을 쓴다.
+
 엔진에 깨끗하게 안착해야 하는 3D 게임 에셋에 쓴다.
 
 ## 필요한 스펙
@@ -54,6 +59,8 @@ Blender MCP가 붙어 있으면 모델링·머티리얼 세팅·리깅/애니메
 - [변형 비교](scripts/skin-review.mjs)는 [모서리와 이음새 계산](scripts/skin-strain.mjs)을 이용해 보정 후보와 열 지도를 만든다.
 - [캐릭터 경량화](scripts/protected-lod.mjs)는 이음새와 관절 부근의 정점을 보호한다.
 - 사람형 GLB의 자세와 장착을 함께 보정할 때는 [자동 검수 절차](references/rig-pipeline.md)를 따른다. [실행 도구](scripts/rig-pipeline.mjs)가 [뼈와 관절](scripts/rig-solver.mjs), [손과 소품](scripts/rig-contact.mjs)을 검사한다. [비교 화면](scripts/rig-review.html)에서 세 후보를 확인한다.
+- [동작 원형](scripts/rig-fidelity.mjs), [팔과 발 IK](scripts/rig-ik.mjs), [손가락](scripts/rig-grip.mjs), [리깅과 메시 변형](scripts/rig-calibrate.mjs)을 함께 비교한다. [은발 검수 설정](references/rig-focus.json)으로 네 시점을 확인한다.
+- [전환 예제](references/rig-transition.json)를 [동작 연결 도구](scripts/rig-transition.mjs)에 전달한다. Godot에서는 [엔진 검사](scripts/rig-godot.mjs)와 [재생 코드](scripts/rig-godot.gd)로 반입 전후를 확인한다. [모델 제작과 도구 선택](references/godot-modeling.md)도 참고한다.
 - [손 표면 접촉 검사](scripts/hand-contact.mjs)는 은발 전령과 구형 소품의 간격을 잰다. [비교 화면](scripts/hand-contact.html)에서 손가락별 거리와 손목 변형을 확인한다.
 - [오른손 자세 시험](scripts/hand-fit.mjs)은 엄지를 유지하고 네 손가락의 굽힘을 조절한다. 은발 전령 리그에서 쓴다.
 - [동작 보정](scripts/motion-filter.mjs)은 지정한 프레임의 자세를 보존하며 회전 변화를 줄인다.

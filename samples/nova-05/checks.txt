@@ -1,0 +1,48 @@
+[qa]
+GLB tracks 1050 mismatch 0 identical True
+source Attack__Puncha 37 selfCross=0 / 0 between=0 / 0 torso=0 / 0 face=0 / 0 pants=0 / 0 neckDriftMm 0.0003
+source Hit_Candidate__HandHurt 57 selfCross=0 / 0 between=9 / 154 torso=4 / 325 face=0 / 0 pants=0 / 0 neckDriftMm 0.0005
+source Idle__Idle 541 selfCross=0 / 0 between=0 / 0 torso=0 / 0 face=0 / 0 pants=0 / 0 neckDriftMm 0.0005
+source Run__RunCycle 31 selfCross=0 / 0 between=0 / 0 torso=0 / 0 face=0 / 0 pants=0 / 0 neckDriftMm 0.0003
+source Walk__Walk 37 selfCross=0 / 0 between=0 / 0 torso=2 / 66 face=0 / 0 pants=0 / 0 neckDriftMm 0.0003
+nova Attack__Puncha 37 selfCross=0 / 0 between=0 / 0 torso=0 / 0 face=0 / 0 pants=0 / 0 neckDriftMm 0.0003
+nova Hit_Candidate__HandHurt 57 selfCross=0 / 0 between=0 / 0 torso=0 / 0 face=0 / 0 pants=0 / 0 neckDriftMm 0.0004
+nova Idle__Idle 541 selfCross=0 / 0 between=0 / 0 torso=0 / 0 face=0 / 0 pants=0 / 0 neckDriftMm 0.0005
+nova Run__RunCycle 31 selfCross=0 / 0 between=0 / 0 torso=0 / 0 face=0 / 0 pants=0 / 0 neckDriftMm 0.0003
+nova Walk__Walk 37 selfCross=0 / 0 between=0 / 0 torso=0 / 0 face=0 / 0 pants=0 / 0 neckDriftMm 0.0003
+
+[compare]
+before {'bytes': 13865604, 'meshes': 9, 'materials': 21, 'normals': 17, 'metallicRoughness': 17, 'tangents': 39, 'primitives': 39, 'images': 26}
+after {'bytes': 15556044, 'meshes': 9, 'materials': 21, 'normals': 17, 'metallicRoughness': 17, 'tangents': 41, 'primitives': 41, 'images': 26}
+vertex and weight set differences {'Nova_Face': 29648, 'Nova_FlightCap': 11702, 'Nova_Glove_L': 0, 'Nova_Glove_R': 0, 'Nova_Hair': 34730, 'Nova_Jacket': 10459, 'Nova_Neck': 0, 'Nova_Sleeves': 1032, 'Nova_Trousers': 5264}
+PASS
+
+[godot]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SKELETON 70 MESHES 9 SKINS 9
+CHECK Attack__Puncha samples=31 moving=true
+CHECK Hit_Candidate__HandHurt samples=31 moving=true
+CHECK Idle__Idle samples=31 moving=true
+CHECK Run__RunCycle samples=31 moving=true
+CHECK Walk__Walk samples=31 moving=true
+PASS
+
+[sheet]
+{"top":1.6534994193267976,"base":0.0019998776965322778,"chin":1.1029995954717238,"ratio":3.000000127275325}
+
+[web]
+face 1.08 / 9.00초
+profile 1.08 / 9.00초
+body 1.08 / 9.00초
+rear 1.08 / 9.00초
+hurt 0.20 / 0.93초
+walk 0.07 / 0.60초
+attack 0.27 / 0.57초
+run 0.06 / 0.50초
+PASS
+
+[export-checked]
+17:54:02 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+NOVA STATIC OK 13230048 bytes 26 packed images
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)

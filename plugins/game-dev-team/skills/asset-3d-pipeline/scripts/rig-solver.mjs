@@ -60,7 +60,16 @@ export async function loadRig(raw,mapping={},target=false){
   const lengths={},warnings=[];
   for(const [a,b] of Object.entries(links)){
     if(!bones[b])continue;
-    if(bones[b].parent!==bones[a])throw Error('Expected direct joint chain: '+a+' / '+b);
+    if(bones[b].parent!==bones[a]){
+      // One coaxial twist helper. Keep its authored rest transform and bind weights.
+      const extra=bones[b].parent,key='twist'+a.at(-1),id=nodes.indexOf(extra);
+      if(!a.startsWith('fore')||id<0||!extra.isBone||!doc.nodes[id].name||
+        !/twist|roll/i.test(doc.nodes[id].name)||extra.parent!==bones[a]||doc.nodes[id].matrix||
+        extra.scale.distanceTo(vec(1,1,1))>.0001||extra.quaternion.angleTo(quat())>.0001||
+        bones[b].position.length()<1e-5||extra.position.length()>1e-6&&extra.position.angleTo(bones[b].position)>.0001)
+        throw Error('Expected direct joint chain or one aligned forearm twist: '+a+' / '+b);
+      bones[key]=extra;ids[key]=id;
+    }
     const length=pos(bones[b]).distanceTo(pos(bones[a]));
     if(!(length>1e-5))throw Error('Zero length '+a+' (export the rest skeleton)');
     lengths[a]=length;
@@ -72,7 +81,8 @@ export async function loadRig(raw,mapping={},target=false){
   const joints=Object.fromEntries(Object.entries(bones).map(([k,b])=>[k,{
     name:doc.nodes[ids[k]].name,position:pos(b).toArray(),rotation:rot(b).toArray()}]));
   if(target&&(!meshes.length||!meshes.some(m=>m.skeleton.bones.includes(bones.handR))))throw Error('Target needs a skinned hand');
-  return {scene,doc,bin,meshes,animations,nodes,names,bones,ids,report:{joints,lengths,height,warnings}};
+  const primitives=meshes.map(m=>parser.associations.get(m));
+  return {scene,doc,bin,meshes,primitives,animations,nodes,names,bones,ids,report:{joints,lengths,height,warnings}};
 }
 
 function bodyFrame(b){
@@ -93,7 +103,8 @@ export function retarget(source,target,clip){
   const basis=bodyFrame(b).multiply(bodyFrame(a).invert());
   const ratio=target.report.height/source.report.height;
   const rootA=pos(a.hip),rootB=pos(b.hip);
-  const mapped=Object.keys(b).filter(k=>a[k]);
+  // The source hand world orientation already contains any helper rotation.
+  const mapped=Object.keys(b).filter(k=>a[k]&&!k.startsWith('twist'));
   const offsets={};
   for(const k of mapped){
     const offset=basis.clone().multiply(rot(a[k])).invert();
@@ -220,7 +231,7 @@ export function smoothWorld(poses,bones,axes,opts,strength){
     const speed=degrees*Math.max(a.angleTo(current.world)/dt,b.angleTo(current.world)/next);
     if(speed<=opts.worldRate)continue;
     const mean=a.clone().slerp(b,dt/(dt+next));
-    const q=current.parent.clone().invert().multiply(current.world.clone().slerp(mean,.45*strength));
+    const q=current.parent.clone().invert().multiply(current.world.clone().slerp(mean,opts.worldBlend*strength));
     poses[i].q['hand'+side]=limitAxis(q,axes[side].palm,axes[side].fore,opts.bend,strength);
   }
 }

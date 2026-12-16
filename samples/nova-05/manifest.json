@@ -1,0 +1,47 @@
+{
+  "id": "rig.crew.nova.static",
+  "version": 5,
+  "status": "review",
+  "source": [
+    "GPT Image 노바 원화 A와 B",
+    "노바 전용 Blender 모델 생성 코드"
+  ],
+  "license": "프로젝트 검수용. 원본 리그와 애니메이션 데이터는 포함하지 않음.",
+  "path": "samples/nova-05/nova.glb",
+  "unit": "m",
+  "format": "glb",
+  "pivot": "원본 장면 기준",
+  "lod": "single",
+  "collisionProxy": null,
+  "meshes": 9,
+  "materials": [
+    "Nova_portrait",
+    "Nova_skin",
+    "Nova_rose",
+    "Nova_gold",
+    "Nova_iris",
+    "Nova_cap",
+    "Nova_leather",
+    "Nova_teal",
+    "Nova_brass",
+    "Nova_glove",
+    "Nova_hair",
+    "Nova_shade",
+    "Nova_ginger",
+    "Nova_copper",
+    "Nova_belt",
+    "Nova_ivory",
+    "Nova_red",
+    "Nova_orange",
+    "Nova_mint",
+    "Nova_navy",
+    "Nova_sole"
+  ],
+  "images": 26,
+  "sha256": {
+    "long.png": "c5da3998458b1e1db79f8c38907404919a145ef76d91735aba781c9bf296cb79",
+    "nova.glb": "c0bdd0db265e24b07cea4e71604d13c2e608ce9da654be14f3a6fefcb2ea8ee2",
+    "reference.png": "8bc8fc26d7544288152716e6e1936149094e1ad4d766d6f1f576576749105ca6",
+    "turnaround.png": "0be2a0ffe0edc0528efe69d59cd9545331bd490533c05d05c18a54e8e7fd5667"
+  }
+}
