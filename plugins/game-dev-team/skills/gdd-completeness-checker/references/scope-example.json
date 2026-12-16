@@ -1,0 +1,78 @@
+{
+  "owner": "기획 리드",
+  "pillars": [
+    "항로 선택",
+    "기상 판단",
+    "화물 관리"
+  ],
+  "features": [
+    {
+      "id": "route",
+      "priority": "must",
+      "pillars": [
+        "항로 선택"
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "forecast",
+      "priority": "must",
+      "pillars": [
+        "기상 판단"
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "cargo",
+      "priority": "must",
+      "pillars": [
+        "화물 관리"
+      ],
+      "dependsOn": [
+        "route"
+      ]
+    },
+    {
+      "id": "detour",
+      "priority": "should",
+      "pillars": [
+        "기상 판단",
+        "항로 선택"
+      ],
+      "dependsOn": [
+        "route",
+        "forecast"
+      ]
+    },
+    {
+      "id": "journal",
+      "priority": "could",
+      "pillars": [
+        "항로 선택"
+      ],
+      "dependsOn": [
+        "route"
+      ]
+    },
+    {
+      "id": "postcard",
+      "priority": "could",
+      "pillars": [
+        "항로 선택"
+      ],
+      "dependsOn": [
+        "journal"
+      ]
+    },
+    {
+      "id": "guild",
+      "priority": "wont",
+      "pillars": [],
+      "dependsOn": []
+    }
+  ],
+  "cutOrder": [
+    "postcard",
+    "journal"
+  ]
+}
