@@ -33,6 +33,7 @@ Claude Code 세션과 병행한다면 파일 소유권 계약을 먼저 확인�
 ## 오케스트레이션
 
 - 세션 재개 시 `node <플러그인>/scripts/team-work.mjs brief --project <프로젝트>`로 로컬 작업 기록과 열린 게이트·검수 피드백을 함께 읽는다. 원장 없음/손상은 미확인으로 남긴다.
+- 연결한 프로젝트에서 새 작업을 시작할 때는 `brief`에 `--focus "작업 주제"`를 붙인다. `personal`의 출처와 누락 사유를 확인한다. 취향과 교훈은 참고만 하며 스킬 초안은 사람 검토 전까지 적용하지 않는다. [개인 기록 안내](scripts/team-personal.md)
 - 장기 작업은 `add`로 등록하고 중단 전 `checkpoint`, 역할을 바꿀 때 `handoff`, 검증 뒤 `evidence`를 기록한다. 사용법: `scripts/team-work.md`. 기존 검증 도구를 실행한 원시 자료를 첨부하며 첨부만으로 통과를 주장하지 않는다.
 - 기존 작업 원장 변경에는 brief에서 읽은 `work.revision`을 `--revision`으로 전달한다. 충돌하면 최신 번호만 자동 재주입하지 말고 변경된 지시부터 읽는다. 실험 폴더는 정본·공용 스킬과 분리한다. 담당 범위: `scripts/team-architecture.md`.
 - `done`은 담당 작업 완료 기록일 뿐 사람 승인이나 게이트 통과가 아니다. 교훈은 `lesson` 제안으로 남기고 공통 규칙은 기존 review-loop의 사람 승인 기록만 재사용한다.

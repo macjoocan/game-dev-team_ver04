@@ -16,7 +16,7 @@ function run(root, action, ...args) {
   if (action !== 'brief' && !args.includes('--revision')) {
     try { args.push('--revision', String(JSON.parse(fs.readFileSync(path.join(root, '.team-work/state.json'), 'utf8')).revision)); } catch { /* new or damaged store */ }
   }
-  return spawnSync(process.execPath, [cli, action, '--project', root, ...args], { encoding: 'utf8', timeout: 5000 });
+  return spawnSync(process.execPath, [cli, action, '--project', root, ...args], { encoding: 'utf8', timeout: process.platform === 'win32' ? 20000 : 5000 });
 }
 function add(root) { return run(root, 'add', '--id', 'hero-walk', '--title', 'Hero walk', '--role', 'artist', '--next', 'Inspect feet', '--actor', 'codex'); }
 const stateFile = root => path.join(root, '.team-work/state.json');
