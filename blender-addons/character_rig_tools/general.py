@@ -1,11 +1,6 @@
-"""Generic entry points over the preserved Crew Rig editing implementation.
-
-New namespace allows installation beside LIVE CARGO. Registration-time adapters
-keep the original edit/compare/probe implementation together in the fork.
-"""
+"""Character Rig model import, ownership and export."""
 import importlib,json,os,re,uuid
 import bpy
-from bpy.props import BoolProperty,EnumProperty,PointerProperty,StringProperty
 from mathutils import Vector
 from mathutils.kdtree import KDTree
 
@@ -19,7 +14,7 @@ def arm_from(obj):
     return None
 
 def meshes_for(scene,arm):
-    return sorted([o for o in scene.objects if o.type=='MESH' and (arm_from(o)==arm or (o.parent==arm and o.parent_type=='BONE'))],key=lambda o:-len(o.data.vertices))
+    return sorted([o for o in scene.objects if o.type=='MESH' and (arm_from(o)==arm or (o.parent==arm and o.parent_type=='BONE'))],key=lambda o:(not core().is_skinned(o,arm),-len(o.data.vertices)))
 
 def find_rig(context):
     c=core();settings=getattr(context.scene,'crt_rig',None)
@@ -69,7 +64,8 @@ def register_action(arm,action,copy=False):
     owner=arm.get('crt_uuid') or str(uuid.uuid4());arm['crt_uuid']=owner
     # Never steal another character's action ownership.
     if copy or (action.get('crt_owner') and action['crt_owner']!=owner):action=action.copy()
-    action[c.TAKE_KEY]=action.name.split('|')[-1];action[c.EXPORT_KEY]=True
+    if c.TAKE_KEY not in action:action[c.TAKE_KEY]=action.name.split('|')[-1]
+    if c.EXPORT_KEY not in action:action[c.EXPORT_KEY]=True
     action['crt_rig']=arm.name;action['crt_owner']=owner;action.use_fake_user=True
     return action
 
@@ -77,10 +73,42 @@ def rig_actions(arm):
     c=core();owner=arm.get('crt_uuid')
     return [a for a in bpy.data.actions if a.get(c.TAKE_KEY) is not None and ((owner and a.get('crt_owner')==owner) or (not a.get('crt_owner') and a.get('crt_rig')==arm.name))]
 
-def attach(context,arm,source=''):
+def migrate_legacy(context,arm,imported):
+    if 'lc_rest' not in arm:return
+    rest=json.loads(arm['lc_rest'])
+    hierarchy=json.loads(arm['lc_hier'])
+    if not isinstance(rest,dict) or not rest or not isinstance(hierarchy,list) or set(rest)!={name for name,parent in hierarchy}:
+        raise ValueError('기존 리그의 기준 자세 또는 계층을 확인하세요')
+    # Only claim actions from this import, even when Blender has numbered a duplicate rig.
+    linked=set()
+    if arm.animation_data:
+        linked.add(arm.animation_data.action)
+        linked.update(s.action for t in arm.animation_data.nla_tracks for s in t.strips if s.action)
+    candidates=bpy.data.actions if imported is None else imported
+    names={arm.name}
+    if imported is not None:
+        names.update(a['lc_rig'] for a in linked if a and a.get('lc_rig'))
+    arm['crt_uuid']=str(uuid.uuid4())
+    for key in ('rest','hier','source','palm_flip','hand_rest','live_nla'):
+        if 'lc_'+key in arm:arm['crt_'+key]=arm['lc_'+key]
+    if 'crt_source' not in arm:arm['crt_source']=bpy.data.filepath or arm.name+'.blend'
+    for action in candidates:
+        if action.get('crt_owner') or 'lc_take' not in action:continue
+        if action.get('lc_rig') not in names and action not in linked:continue
+        for key in ('take','export','src','copy','from'):
+            if 'lc_'+key in action:action['crt_'+key]=action['lc_'+key]
+        action['crt_rig']=arm.name
+        action['crt_owner']=arm['crt_uuid']
+        action.use_fake_user=True
+    for obj in context.scene.objects:
+        for key in ('ghost','ghost_mesh'):
+            if obj.get('lc_'+key) in names:obj['crt_'+key]=arm.name
+
+def attach(context,arm,source='',imported=None):
     c=core()
     if context.mode!='OBJECT':bpy.ops.object.mode_set(mode='OBJECT')
     context.view_layer.objects.active=arm;arm.select_set(True)
+    if c.SNAPSHOT_KEY not in arm:migrate_legacy(context,arm,imported)
     if c.SNAPSHOT_KEY not in arm:
         bpy.ops.object.mode_set(mode='EDIT')
         snap={b.name:[list(b.head),list(b.tail),b.roll] for b in arm.data.edit_bones}
@@ -104,9 +132,12 @@ class CRT_OT_attach(bpy.types.Operator):
     bl_idname='crt_rig.attach_selected';bl_label='선택한 리그로 작업 시작';bl_options={'REGISTER','UNDO'}
     def execute(self,context):
         arm=context.scene.crt_rig.target or arm_from(context.active_object)
-        if not arm or arm.name not in context.scene.objects:
+        if not arm or arm.get('lc_ghost') or arm.get('crt_ghost') or arm.name not in context.scene.objects:
             self.report({'ERROR'},'현재 씬의 아마추어 또는 스킨 메시를 선택하세요');return {'CANCELLED'}
-        attach(context,arm);self.report({'INFO'},f'{arm.name}: 편집 기준과 원본 비교 저장');return {'FINISHED'}
+        try:attach(context,arm)
+        except (ValueError,KeyError,TypeError) as exc:
+            self.report({'ERROR'},str(exc));return {'CANCELLED'}
+        self.report({'INFO'},f'{arm.name}: 편집 기준과 원본 비교 저장');return {'FINISHED'}
 
 class CRT_OT_import_model(bpy.types.Operator):
     bl_idname='crt_rig.import_model';bl_label='모델·씬 불러오기';bl_options={'REGISTER','UNDO'}
@@ -115,6 +146,9 @@ class CRT_OT_import_model(bpy.types.Operator):
         if not os.path.isfile(path):self.report({'ERROR'},'파일을 찾을 수 없습니다');return {'CANCELLED'}
         ext=os.path.splitext(path)[1].lower();previous=context.window.scene;before=set(bpy.data.actions)
         include_all=settings.blend_all_actions
+        with open(path,'rb') as stream:
+            if stream.read(64).startswith(b'version https://git-lfs.github.com/spec/'):
+                self.report({'ERROR'},'Git LFS 원본을 먼저 받으세요');return {'CANCELLED'}
         if ext not in ('.fbx','.glb','.gltf','.blend'):
             self.report({'ERROR'},'FBX, GLB, glTF, Blend를 지원합니다');return {'CANCELLED'}
         try:
@@ -134,16 +168,31 @@ class CRT_OT_import_model(bpy.types.Operator):
                 if ext=='.fbx':bpy.ops.import_scene.fbx(filepath=path,automatic_bone_orientation=False,ignore_leaf_bones=False)
                 else:bpy.ops.import_scene.gltf(filepath=path)
             context.window.scene=scene;scene.crt_rig.source_path=path
+            if ext!='.blend':
+                scene.crt_rig.export_dir=settings.export_dir
+                scene.crt_rig.export_suffix=settings.export_suffix
             if hasattr(scene,'blendermcp_server_running'):
                 srv=getattr(bpy.types,'blendermcp_server',None);scene.blendermcp_server_running=bool(srv and srv.running)
-            arms=[o for o in scene.objects if o.type=='ARMATURE' and not o.get(c.GHOST_KEY)]
+            arms=[o for o in scene.objects if o.type=='ARMATURE' and not o.get(c.GHOST_KEY) and not o.get('lc_ghost')]
             if len(arms)!=1:
                 self.report({'WARNING'},'불러왔습니다. 대상 리그를 선택하고 작업 시작을 누르세요');return {'FINISHED'}
             arm=arms[0]
+            imported=set(bpy.data.actions)-before
             if arm.get('crt_uuid') and any(o!=arm and not o.get(c.GHOST_KEY) and o.get('crt_uuid')==arm['crt_uuid'] for o in bpy.data.objects):
+                previous_owner=arm['crt_uuid']
                 arm['crt_uuid']=str(uuid.uuid4())
-            arm=attach(context,arm,path)
-            for action in set(bpy.data.actions)-before:
+                for action in imported:
+                    if action.get('crt_owner')==previous_owner:
+                        action['crt_owner']=arm['crt_uuid']
+                        action['crt_rig']=arm.name
+                for obj in scene.objects:
+                    if obj.get('crt_uuid')==previous_owner and obj.get(c.GHOST_KEY):
+                        obj['crt_uuid']=arm['crt_uuid']
+                        obj[c.GHOST_KEY]=arm.name
+            arm=attach(context,arm,path,imported)
+            owned=set(rig_actions(arm))
+            for action in imported:
+                if action.get('lc_rig') or action in owned or action.get('crt_owner'):continue
                 if action_paths(action).issubset(set(arm.data.bones.keys())) and action_paths(action):register_action(arm,action)
             actions=rig_actions(arm)
             if actions:
@@ -214,25 +263,37 @@ class CRT_OT_export_glb(bpy.types.Operator):
         errors,notes=c.check_rig(arm,meshes,s.max_influence)
         if errors:self.report({'ERROR'},errors[0]);return {'CANCELLED'}
         folder=bpy.path.abspath(s.export_dir) if s.export_dir else c.DEFAULT_EXPORT_DIR;os.makedirs(folder,exist_ok=True)
+        if any(ch in s.export_suffix for ch in ('/',chr(92))):
+            self.report({'ERROR'},'접미사에는 경로를 넣을 수 없습니다');return {'CANCELLED'}
         base=os.path.splitext(os.path.basename(arm[c.SOURCE_KEY]))[0]+(s.export_suffix.strip() or '_edit')
         out=os.path.join(folder,base+'.glb');idx=1
         while os.path.exists(out):out=os.path.join(folder,base+f'_{idx:02d}.glb');idx+=1
+        actions=[a for a in rig_actions(arm) if a.get(c.EXPORT_KEY,True)] if s.include_actions else []
+        if len({a[c.TAKE_KEY] for a in actions}) != len(actions):
+            self.report({'ERROR'},'같은 이름의 동작이 있습니다. 내보낼 이름을 구분하세요.');return {'CANCELLED'}
+        if actions and c.__name__ not in context.preferences.addons:
+            self.report({'ERROR'},'선택 내보내기를 위해 환경설정에서 Character Rig를 활성화하세요.');return {'CANCELLED'}
         ad=arm.animation_data or arm.animation_data_create();active=ad.action;slot=ad.action_slot;tracks=[]
         states=[(t,t.mute) for t in ad.nla_tracks];selection=list(context.selected_objects);obj=context.active_object
         try:
             ad.action=None
             for t,_ in states:t.mute=True
-            for a in rig_actions(arm) if s.include_actions else []:
-                if not a.get(c.EXPORT_KEY,True):continue
-                track=ad.nla_tracks.new();track.name=a[c.TAKE_KEY]
+            for a in actions:
+                track=ad.nla_tracks.new();tracks.append(track)
+                track.name=a[c.TAKE_KEY]
                 strip=track.strips.new(a[c.TAKE_KEY],int(a.frame_range[0]),a)
                 if a.slots:strip.action_slot=a.slots[0]
-                tracks.append(track)
+            names={t.as_pointer():a[c.TAKE_KEY] for t,a in zip(tracks,actions)}
+            selected={i:names[t.as_pointer()] for i,t in enumerate(ad.nla_tracks) if t.as_pointer() in names}
+            c.glTF2ExportUserExtension.selection=(arm,selected)
             for o in context.scene.objects:o.select_set(o==arm or o in meshes)
             context.view_layer.objects.active=arm
             fmt=next(i[0] for i in io_scene_gltf2.get_format_items(context.scene,context) if '.glb' in i[1].lower())
-            bpy.ops.export_scene.gltf(filepath=out,export_format=fmt,use_selection=True,use_active_scene=True,export_animations=bool(tracks),export_animation_mode='NLA_TRACKS')
+            result=bpy.ops.export_scene.gltf(filepath=out,export_format=fmt,use_selection=True,use_active_scene=True,export_animations=bool(tracks),export_animation_mode='NLA_TRACKS')
+            if result != {'FINISHED'}:
+                self.report({'ERROR'},'GLB 내보내기가 완료되지 않았습니다.');return {'CANCELLED'}
         finally:
+            c.glTF2ExportUserExtension.selection=None
             for t in tracks:ad.nla_tracks.remove(t)
             for t,mute in states:t.mute=mute
             ad.action=active
@@ -243,6 +304,7 @@ class CRT_OT_export_glb(bpy.types.Operator):
 
 def draw_main(self,context):
     c=core();s=context.scene.crt_rig;layout=self.layout
+    layout.operator('crt_rig.open_guide',icon='HELP')
     layout.prop(s,'source_path',text='FBX / GLB / Blend')
     if s.source_path.lower().endswith('.blend'):
         layout.prop(s,'blend_scene',text='Blend 씬 이름(선택)')
@@ -256,41 +318,7 @@ def draw_main(self,context):
     layout.operator('crt_rig.mirror_bones_generic')
     if mirror_axis(arm,context)!=0:layout.label(text='Y/Z 대칭: 위 복사 버튼 사용',icon='INFO')
     layout.prop(s,'extra_action',text='추가 동작');layout.operator('crt_rig.add_action')
-    layout.operator('crt_rig.export_glb',icon='EXPORT')
     layout.label(text='상세 편집·손가락·검사는 아래 패널')
-
-_prepared=False
-def prepare():
-    global _prepared
-    if _prepared:return
-    _prepared=True;c=core()
-    c.find_rig=find_rig;c.mirror_name=mirror_name;c.rig_actions=rig_actions
-    c.CRT_PT_main.draw=draw_main;c.CRT_PT_main.bl_label='범용 캐릭터 리그 도구'
-    c.CRT_OT_mirror_weights.execute=mirror_weights
-    c.CRT_OT_export.bl_label='FBX 내보내기'
-    c.GUIDE_STEPS=(
-        ('1. 불러오기',['FBX / GLB / Blend 파일을 고르고 [모델·씬 불러오기]','Blend에 씬이 여럿이면 씬 이름을 지정']),
-        ('2. 기존 모델',['대상 리그를 고르고 [선택한 리그로 작업 시작]','현재 씬의 스킨 메시에서도 시작 가능']),
-        ('3. 편집',['아래 패널에서 뼈·가중치·동작 편집','Y/Z 대칭은 [선택 뼈를 반대쪽에 복사] 사용']),
-        ('4. 손가락',['손가락 뼈가 있는 리그에서 손 패널 사용','자동 맞춤 후에는 손 자세를 직접 확인']),
-        ('5. 저장',['작업 중인 씬은 Blender의 다른 이름으로 저장','엔진 전달은 점검 후 GLB 또는 FBX 내보내기']))
-    c.CRT_RigSettings.__annotations__.update({
-        'target':PointerProperty(name='대상 리그',type=bpy.types.Object,poll=lambda self,o:o.type=='ARMATURE'),
-        'blend_scene':StringProperty(name='Blend 씬 이름'),
-        'blend_all_actions':BoolProperty(name='파일의 호환 동작도 가져오기',default=False,description='선택한 리그와 뼈 이름이 맞는 동작을 모두 등록합니다. 다른 캐릭터의 동작이 섞인 파일에서는 끄세요'),
-        'mirror_axis':EnumProperty(name='좌우 축',items=[(s,s,'') for s in ('AUTO','X','Y','Z')],default='AUTO'),
-        'extra_action':PointerProperty(name='추가 동작',type=bpy.types.Action)})
-    # Blender native edit/paint mirroring is X-only; explicit copy supports all axes.
-    for cls in (c.CRT_OT_edit_bones,c.CRT_OT_weight_paint):
-        def wrapper(original):
-            def execute(self,context):
-                arm,_=find_rig(context);s=context.scene.crt_rig;enabled=s.mirror
-                try:
-                    if arm and mirror_axis(arm,context)!=0:s.mirror=False
-                    return original(self,context)
-                finally:s.mirror=enabled
-            return execute
-        cls.execute=wrapper(cls.execute)
 
 classes=(CRT_OT_attach,CRT_OT_import_model,CRT_OT_add_action,CRT_OT_mirror_bones_generic,CRT_OT_export_glb)
 def register():

@@ -37,6 +37,7 @@ const TEMPLATE = {
   assets: null,
   baseline: null,
   styleProfile: null,
+  gltf: null,
   generated: null,
 };
 
@@ -54,6 +55,7 @@ if (args.includes('--help') || args.includes('-h')) {
   console.log('  feel          feel.json                -> 연출 상수 감사 (polish)');
   console.log('  fxManifest    fx-gen manifest.json     -> 광과민성 플래시 안전 판정 (polish)');
   console.log('  sprites       프레임 폴더               -> 스프라이트 정합성 판정');
+  console.log('  gltf          .gltf 또는 .glb          -> Khronos glTF 파일 검증');
   process.exit(2);
 }
 
@@ -203,6 +205,10 @@ if (cfg.sprites) {
   results.push(runTool('스프라이트 정합성', skill('sprite-pipeline', 'scripts', 'sprite-qa.mjs'), a));
 } else {
   skipped.push('스프라이트 정합성 — `sprites` 미설정. 프레임 간 정체성 드리프트·떨림을 판정하지 못했다');
+}
+
+if (cfg.gltf) {
+  results.push(runTool('glTF 내보내기', skill('asset-3d-pipeline', 'scripts', 'gltf-check.mjs'), [cfg.gltf]));
 }
 
 // ── 판정 집계 ────────────────────────────────────────────────────────────────

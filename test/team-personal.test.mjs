@@ -175,3 +175,12 @@ test('profile corruption, lock and invalid storage do not corrupt the ledger or 
   process.env.GDT_PERSONAL_HOME = path.join(a,'data');
   assert.throws(() => updateProfile(a,'connect',{ name: 'z', group: 'z' }));
 });
+
+test('only latest numeric versions enter the revision inbox',t=>{
+  const {a}=setup(t);
+  const items=[['hero@10','review'],['hero@2','revise'],['map@1','revise']].map(([key,status])=>({key,status}));
+  fs.writeFileSync(path.join(a,'.review-loop/items.json'),JSON.stringify({items}));
+  const tasks=inspect(a).inbox.filter(x=>x.kind==='revise');
+  assert.equal(tasks.length,1);
+  assert.match(JSON.stringify(tasks),/map@1/);
+});

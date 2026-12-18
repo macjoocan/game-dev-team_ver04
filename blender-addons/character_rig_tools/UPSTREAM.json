@@ -7,7 +7,7 @@
     "probe_metrics.py": "d4e37761e1c36678a1bad185a7831cf4567a229bb6ba627febb66dcda46d9a3a",
     "__init__.py": "dabd09ef71b5c16d980339ddc6d602becd16660f514cdad7356006db52419976"
   },
-  "changes": "isolated namespace crt_; generic extension in general.py; original addon unchanged",
+  "changes": "Character Rig supersedes the legacy module and reads its lc_ metadata on attach.",
   "packaged_sha256": {
     "extras.py": "41a5c6c93904d77d4631f45b9a29de926628c78cdf7dfeeaa30f1f96a72458fa",
     "hand.py": "6320bac6ef47b973808c28c7bbf260262c870f6cf470feab22ba76da86c84917",

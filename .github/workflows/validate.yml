@@ -26,6 +26,10 @@ jobs:
         with:
           node-version: '20'
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
       - name: Three.js 설치와 무기 교체 테스트
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
@@ -50,7 +54,7 @@ jobs:
       # 안 돌렸다(REVIEW.md B-20). validate-plugin §10 이 "러너를 부르는가"를 검사한다.
       - name: 테스트 전체 (러너가 test/ 를 글롭)
         run: |
-          python3 -m pip install --quiet --disable-pip-version-check pillow numpy requests
+          python3 -m pip install --quiet --disable-pip-version-check -r scripts/qa-requirements.txt
           node scripts/run-tests.mjs
 
       - name: 생성 도구 스모크 (스펙 -> 실제 산출물)
@@ -114,7 +118,7 @@ jobs:
           test $code -eq 3 || { echo "FAIL: 자리표시자인데 exit $code (3 이어야 한다)"; exit 1; }
 
           # 실제 로직을 켜면 페르소나 비교와 공정성 판정이 나와야 한다.
-          sed -i 's/export const PLACEHOLDER = true;/export const PLACEHOLDER = false;/' econ-sim/economy.mjs
+          node -e "const fs=require('node:fs'),p='econ-sim/economy.mjs',s=fs.readFileSync(p,'utf8'),t=s.replace('export const PLACEHOLDER = true;', 'export const PLACEHOLDER = false;'); if(s===t)throw Error('missing placeholder');fs.writeFileSync(p,t)"
           node econ-sim/econ-run.mjs --seed 7 --cohort 800 --days 30 --out e > real.md || true
           test -f e/econ-results.json || { echo "FAIL: econ-results.json 이 없다"; exit 1; }
           for s in '무과금 완주율' '페이투윈 격차' '페르소나별 곡선' '재화 수지'; do
@@ -449,3 +453,32 @@ jobs:
           rm -rf "$box"
           test $fail -eq 0 || exit 1
           echo "훅 명령줄 $n개 x 2조건 통과 (CLAUDE_PLUGIN_ROOT 단독 · PLUGIN_ROOT 단독)"
+
+
+  portable:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: 배포 의존성과 ZIP 검사
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          python -m pip install -r scripts/qa-requirements.txt
+          node scripts/qa-environment.mjs
+          python blender-addons/build_zips.py --check
+      - name: 플랫폼별 검증
+        run: node scripts/run-tests.mjs --report qa-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-${{ matrix.os }}
+          path: qa-report.json

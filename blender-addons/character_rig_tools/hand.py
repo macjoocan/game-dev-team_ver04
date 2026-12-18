@@ -1,5 +1,5 @@
 # 캐릭터 리그 도구 추가 기능: 손가락 있는 리그의 손 검사·손 포즈 키·손 가중치 옮겨오기.
-# 캐릭터 v6는 손가락 뼈가 없다. 손가락 있는 캐릭터(GLB·FBX 무엇이든)를 고르면 쓸 수 있다.
+# 손가락 있는 캐릭터(GLB·FBX 무엇이든)를 고르면 쓸 수 있다.
 # 가중치 옮겨오기는 Abdrashitov et al., "Robust Skin Weights Transfer via Weight Inpainting"(SIGGRAPH Asia 2023,
 # 공식 코드 MIT: github.com/rin-23/RobustSkinWeightsTransferCode)의 두 단계(가까운 면 매칭 → 못 맞춘 곳 채우기)를
 # numpy만으로 옮겼다. 논문의 cotangent 라플라시안 대신 이웃 평균(균등 가중) 라플라시안을 쓴다.
@@ -2130,7 +2130,7 @@ class CRT_PT_hand(bpy.types.Panel):
         chains = finger_chains(arm)
         if not chains:
             col.label(text=f"{arm.name}: 손가락 뼈가 없는 리그입니다", icon='INFO')
-            col.label(text="(캐릭터 v6는 손가락 없음. 손 전체가 한 뼈로 움직임)")
+            col.label(text="손가락 뼈와 이름 매핑을 확인하세요")
             return
         col.label(text=f"{arm.name}: " + " · ".join(f"{'왼손' if s == 'L' else '오른손'} 손가락 {len(c)}개" for s, c in sorted(chains.items())),
                   icon='VIEW_PAN')

@@ -40,6 +40,26 @@ export function loadSequence(source, frameCount) {
   });
 }
 
+export function loadAsepriteTag(metadataPath, tagName) {
+  const { frames, meta } = JSON.parse(fs.readFileSync(metadataPath, 'utf8'));
+  if (!Array.isArray(frames) || !Array.isArray(meta?.frameTags) || typeof meta.image !== 'string') {
+    throw new Error('Aseprite 가로 시트의 json-array 메타데이터가 필요하다.');
+  }
+  const matches = meta.frameTags.filter(tag => tag.name === tagName);
+  const [tag] = matches;
+  if (matches.length !== 1 || !Number.isInteger(tag.from) || !Number.isInteger(tag.to) ||
+      tag.from < 0 || tag.to < tag.from || tag.to >= frames.length) {
+    throw new Error(`태그가 없거나 프레임 범위가 잘못되었다: ${tagName}`);
+  }
+  const sheet = path.join(path.dirname(metadataPath), path.basename(meta.image));
+  const sequence = loadSequence(sheet, frames.length);
+  if (frames.some(({ frame }, i) => frame?.x !== sequence[i].width * i || frame?.y !== 0 ||
+      frame?.w !== sequence[i].width || frame?.h !== sequence[i].height)) {
+    throw new Error('프레임 메타데이터가 고정 크기 가로 시트와 일치하지 않는다.');
+  }
+  return sequence.slice(tag.from, tag.to + 1);
+}
+
 export function inspectSequence(frames, minimumFrames = 2) {
   const issues = [];
   if (frames.length < minimumFrames) issues.push({ code: 'frame-count', message: `프레임이 ${minimumFrames}장 이상 필요하다.` });

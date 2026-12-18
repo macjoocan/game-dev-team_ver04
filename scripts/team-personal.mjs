@@ -84,7 +84,13 @@ function recommendations(work, handoff, report, words, locked) {
     if (t.evidence.some(e => e.freshness !== 'same') || (t.status === 'done' && !t.evidence.length))
       add(4, 'evidence', t.id, '근거 파일을 다시 확인하세요.');
   }
+  const current = new Map();
   if (!locked) for (const item of handoff.review.items ?? []) {
+    const match = /^(.*)@(\d+)$/.exec(item.key);
+    const id = match?.[1] ?? item.key, version = Number(match?.[2] ?? 0);
+    if (!current.has(id) || current.get(id).version < version) current.set(id, {item, version});
+  }
+  for (const {item} of current.values()) {
     if (item.recordedStatus === 'revise') add(1, 'revise', item.key, '수정 요청을 확인하세요.');
   }
   for (const source of report.sources) {

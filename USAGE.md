@@ -7,6 +7,16 @@
 게임 개발 역할 에이전트 팀을 어느 프로젝트에서든 재사용하기 위한 플러그인.
 목적: **기획 → 게임성 검증 → 프로토타입**을 데이터 기반으로. 최종 권위자는 항상 사람(당신)이다.
 
+## 개발팀 품질 점검
+
+저장소 루트에서 실행한다. 네 검사는 프로젝트에서 필요할 때 선택한다. 공통 승인 게이트는 바뀌지 않는다.
+
+- `node skills/review-loop/scripts/review-loop.mjs verify --project . --json`은 최신 버전의 누락·변경 경로와 해시를 표시한다. `--history`는 이전 버전까지 포함한다. 조회는 원장을 수정하지 않는다.
+- `npm run qa:benchmark -- --repeat 5 --baseline <이전 소스 폴더>`는 신뢰하는 로컬 소스 두 벌에서 같은 원장·플레이 로그·UI 규격을 검사하고 실행별 시간과 성공 수를 낸다. `--trials 기록.json`에는 같은 task·inputHash·reviewer·rubric으로 수행한 plain, previous, current 세 variant의 행을 배열로 전달한다. 각 행에 trace 상대 경로, traceHash와 durationMs, tokens, rework, defects, firstApproval(참거짓), quality(1~5)를 넣는다. 해시는 SHA-256이다. 실제 기록이 없으면 모델 성능 비교는 비워 둔다.
+- `node samples/genre-play/browser-check.mjs <새 폴더>`로 Web 샘플을 실행한다. `npm run qa:game -- <새 폴더>/quality.json --html`로 같은 폴더에 검수 화면을 만들고 플레이 후 저장한 의견은 `--feedback feedback.json`으로 읽는다. 0은 지정 범위 충족, 1은 실패 기록, 3은 근거 또는 사람 평가 누락이다. 샘플 시간은 추가 퍼즐의 자동 생성·실행 시간만 잰다.
+- 다른 게임은 같은 quality.json 구조에 빌드 SHA-256, 플랫폼, 기능 지원 여부와 항목별 result(pass/fail)·file·sha256을 넣는다. scope가 release면 install·rollback과 추가 콘텐츠 제작 기록(production의 item·minutes·newCodeLines·manualSteps와 근거 파일)이 필요하다. save·background·update는 지원 시 점검한다. 실기기 결과와 사람 검수는 직접 기록한다.
+- `npm ci`와 격리된 Python 3.14 환경에서 `python -m pip install -r scripts/qa-requirements.txt`로 준비한다. `npm run qa:env -- --strict --installed`는 Blender·Chrome·PixelFX와 두 하네스의 설치본까지 확인한다. 경로를 지정하려면 PYTHON_BIN, BLENDER_BIN, CHROME_PATH를 쓴다. `npm run qa:strict`는 건너뛴 테스트도 미확인으로 보고한다.
+
 ## 1. 설치 — 어느 게임 프로젝트에든 붙이기
 
 Claude Code는 세 가지 경로가 있다. **팀에 배포할 거면 A, 플러그인을 직접 고치며 쓸 거면 B,

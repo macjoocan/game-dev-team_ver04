@@ -92,6 +92,8 @@ node skills/sprite-pipeline/scripts/sprite-qa.mjs <시트.png> --frames 8
 
 ## 잘림 경고와 모션 관찰
 
+Aseprite 원본은 [편집·내보내기 절차](references/aseprite-export.md)를 따른다. 원본에서 PNG와 메타데이터를 함께 내보내고, `sprite-qa`에서 태그별로 검사할 수 있다.
+
 ```bash
 node skills/sprite-pipeline/scripts/sprite-qa.mjs frames --out sprite-out
 node skills/sprite-pipeline/scripts/sprite-qa.mjs frames --tight-crop bottom --out sprite-out

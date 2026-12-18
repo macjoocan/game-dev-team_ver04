@@ -30,11 +30,9 @@ python skills/asset-3d-pipeline/scripts/package-courier.py out/courier-workbench
 
 ZIP에는 전령 제작 코드만 담는다. 직접 설치한 신뢰할 수 있는 모듈만 지정한다.
 확장 모듈 폴더는 `magic_uv`, `looptools` 패키지를 담은 폴더다.
-Crew Rig 상위 폴더는 `livecargo_crew_rig`를 담은 폴더다.
-Blender 애드온 경로의 `character_rig_tools`도 찾는다.
+Character Rig 상위 폴더는 `character_rig_tools`를 담은 폴더다. CLI는 `--rig-tools`와 기존 `--crew`를 받는다.
 발견한 도구와 실행 결과는 `manifest.json`에 기록한다.
 모듈을 찾지 못하면 해당 검사에 `unavailable`을 남긴다.
-LIVE CARGO 0.2.0은 걷기와 달리기를 재고 `gait.json`을 남긴다.
 
 ### 검사 결과 해석
 
@@ -69,10 +67,7 @@ LIVE CARGO 0.2.0은 걷기와 달리기를 재고 `gait.json`을 남긴다.
 
 ## 플러그인 재사용
 
-- Character Rig Tools 0.2.0에서 선택한 리그를 연결한다. 손 검사와 가중치 검사를 실행한다.
-- LIVE CARGO Crew Rig 0.1.0은 전용 뼈대 기록이 있어야 검사할 수 있다.
-  GLB를 시험할 때는 가져온 직후의 뼈 계층과 위치를 복사본에서 기록한다.
-  이 비교로 원래 FBX와의 일치 여부까지 알 수는 없다.
+- Character Rig로 리그를 연결해 손과 가중치를 검사한다. 새로 가져온 GLB만으로 원본 FBX와의 일치 여부를 판단할 수 없다.
 - [LoopTools](https://extensions.blender.org/add-ons/looptools/)의 Space로 두루마리 끝의 정점 간격을 정리했다.
 - [Magic UV](https://extensions.blender.org/add-ons/magic-uv/)의 Box Map으로 가방 본체에 UV를 투영했다.
 - [Auto Mirror](https://extensions.blender.org/add-ons/auto-mirror/)는 별도 메시에서 대칭 모디파이어를 확인했다.

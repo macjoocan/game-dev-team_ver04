@@ -94,7 +94,7 @@ export function collectHandoff(project) {
     next: [
       'Read project AGENTS.md and ORCHESTRATION.md before acting.',
       'Resolve unknown state and open gates with the responsible person; collection is not gate approval.',
-      'Read the shared review-loop summary before work; it can reconcile stale artifact hashes.',
+      'Read the shared review-loop summary before work; it reports stale artifact hashes without changing the ledger.',
       'Do not resubmit paid jobs on restart. Reconcile their existing provider job IDs separately.',
     ],
   };

@@ -33,7 +33,7 @@ class CourierSettings(bpy.types.PropertyGroup):
     output: StringProperty(name='출력 폴더', subtype='DIR_PATH')
     godot: StringProperty(name='Godot 실행 파일', subtype='FILE_PATH')
     addons: StringProperty(name='확장 모듈 폴더', subtype='DIR_PATH')
-    crew: StringProperty(name='Crew Rig 상위 폴더', subtype='DIR_PATH')
+    crew: StringProperty(name='Character Rig 상위 폴더', subtype='DIR_PATH')
     detail: EnumProperty(name='의상',items=[('night','상세형',''),('travel','경량형','')])
     mode: EnumProperty(name='밀착 · 가중치',items=[
         ('full','기본 보정',''),('light','약한 보정',''),('original','원본 비교','')])

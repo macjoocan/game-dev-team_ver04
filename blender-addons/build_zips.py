@@ -1,19 +1,18 @@
-"""Build or check the two first-party legacy Blender add-ons."""
+"""Build or check Character Rig for Blender."""
 import argparse
 import hashlib
 import io
-import json
 import re
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-PACKS = {"character_rig_tools": "0.2.0", "livecargo_crew_rig": "0.1.0"}
+PACKS = {"character_rig_tools": "0.3.0"}
 FILES = {"__init__.py", "extras.py", "hand.py", "probe.py", "probe_metrics.py", "GUIDE.md"}
 
 
 def package(module):
-    files = FILES | ({"general.py", "UPSTREAM.json"} if module == "character_rig_tools" else set())
+    files = FILES | {"general.py", "UPSTREAM.json"}
     stream = io.BytesIO()
     with zipfile.ZipFile(stream, "w") as archive:
         for name in sorted(files):
@@ -34,11 +33,6 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    source = json.loads((ROOT / "character_rig_tools/UPSTREAM.json").read_text(encoding="utf-8"))
-    for name in FILES - {"GUIDE.md"}:
-        expected = source["packaged_sha256"][name]
-        if hashlib.sha256((ROOT / "livecargo_crew_rig" / name).read_bytes()).hexdigest() != expected:
-            raise ValueError(f"Check source fingerprint for {name}")
     for module, version in PACKS.items():
         file = ROOT / f"{module}-{version}.zip"
         data = package(module)

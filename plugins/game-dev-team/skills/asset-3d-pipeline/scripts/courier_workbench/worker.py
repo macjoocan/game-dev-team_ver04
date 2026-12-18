@@ -65,30 +65,16 @@ def extensions(arm,body,kit,dest):
     if importlib.util.find_spec('character_rig_tools'):
         import character_rig_tools as crt
         crt.register()
-        plugins['character_rig_tools']={'attach':list(bpy.ops.crt_rig.attach_selected()),'hand':list(bpy.ops.crt_rig.hand_scan()),'check':crt.check_rig(arm,[body]+kit,4)}
-        if plugins['character_rig_tools']['check'][0] or plugins['character_rig_tools']['hand']!=['FINISHED']:
-            raise RuntimeError(str(plugins))
-        crt.unregister()
+        try:
+            result={'version':crt.bl_info['version'],'attach':list(bpy.ops.crt_rig.attach_selected()),
+                    'hand':list(bpy.ops.crt_rig.hand_scan()),'check':crt.check_rig(arm,[body]+kit,4)}
+            plugins['character_rig_tools']=result
+            if result['check'][0] or result['hand']!=['FINISHED'] or result['attach']!=['FINISHED']:
+                raise RuntimeError(str(plugins))
+        finally:
+            crt.unregister()
     else:
         plugins['character_rig_tools']='unavailable'
-    if importlib.util.find_spec('livecargo_crew_rig'):
-        import livecargo_crew_rig as lc
-        lc.register()
-        arm[lc.SNAPSHOT_KEY]=json.dumps({b.name:[list(b.head_local),list(b.tail_local),0] for b in arm.data.bones})
-        arm[lc.HIERARCHY_KEY]=json.dumps([[b.name,b.parent.name if b.parent else ''] for b in arm.data.bones])
-        plugins['livecargo_crew_rig']=lc.check_rig(arm,[body]+kit,4)
-        if plugins['livecargo_crew_rig'][0]:
-            raise RuntimeError(str(plugins))
-        plugins['crewVersion']=lc.bl_info['version']
-        if hasattr(lc,'rigcheck'):
-            gait=lc.rigcheck.run_check(bpy.context,arm,[body]+kit,
-                [bpy.data.actions[n] for n in ['Walk','Run']],candidate=dest.name)
-            write(dest/'gait.json',gait)
-            plugins['gait']='gait.json'
-        lc.unregister()
-        del arm[lc.SNAPSHOT_KEY];del arm[lc.HIERARCHY_KEY]
-    else:
-        plugins['livecargo_crew_rig']='unavailable'
     return plugins
 
 
@@ -214,7 +200,7 @@ def build(args,dest):
         raise ValueError('Use the humanoid profile for other sources')
     if src.suffix.lower()!='.glb' or not src.is_file():
         raise ValueError('Expected courier GLB')
-    for path in [args.addons,args.crew]:
+    for path in [args.addons,args.rig_tools]:
         if path:
             sys.path.insert(1,str(path.resolve()))
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -294,7 +280,8 @@ if __name__=='__main__':
     parser.add_argument('--detail',choices=['night','travel'],default='night')
     parser.add_argument('--travel',type=int,choices=range(0,101),default=55)
     parser.add_argument('--width',type=float,default=1.)
-    for key in ('godot','addons','crew'):
+    parser.add_argument('--rig-tools','--crew',type=Path)
+    for key in ('godot','addons'):
         parser.add_argument('--'+key,type=Path)
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     if not .94<=args.width<=1.06:

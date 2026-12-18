@@ -45,6 +45,20 @@ Blender MCP가 붙어 있으면 모델링·머티리얼 세팅·리깅/애니메
 - 애니메이션 클립 이름이 붙고 트림돼 있다.
 - 엔진 안 스크린샷으로 스케일·라이팅을 확인했다.
 
+GLB/glTF를 내보낸 후 [Khronos validator](https://github.com/KhronosGroup/glTF-Validator)로 파일과 참조 리소스를 검사한다.
+프로젝트에서 아래 명령을 실행한다. 버전과 원본 해시를 담은 JSON이 stdout에 남는다.
+
+```sh
+npm install --no-save --no-package-lock gltf-validator@2.0.0-dev.3.10
+node skills/asset-3d-pipeline/scripts/gltf-check.mjs model.glb > gltf-report.json
+```
+
+`art-gate.json`의 선택 항목 `"gltf": "model.glb"`로 공동 게이트에 연결할 수 있다.
+종료 코드 0은 Khronos 오류 0건, 1은 파일 검증 오류, 3은 입력이나 도구를 읽지 못한 경우다.
+경고는 보고서에 남긴다. 엔진 임포트·스케일·피벗·리그 검사는 위 절차로 확인한다.
+
+메시를 정리하거나 텍스처를 굽는 작업은 [공용 Blender UV·베이킹 레퍼런스](references/blender-uv-baking.md)를 참고한다.
+
 ## 방법이 여러 개면 후보로 비교한다
 - 리타깃·리깅·가중치·줄이기 비율·굽기·임포트 설정처럼 결과를 수치·렌더로 비교할 수 있으면, 하나를 바로 고르지 않는다.
 - 후보 2~3개를 같은 입력·카메라·프레임으로 돌리고 같은 지표 표로 비교한다(`scripts/blender-dump-frames.py` → `scripts/probe-metrics.py`).

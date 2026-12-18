@@ -22,7 +22,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { CONTRACT, loadSequence, inspectSequence, inputRecord, parseTightCrop, measureCrop } from './lib-sprite-sequence.mjs';
+import { CONTRACT, loadSequence, loadAsepriteTag, inspectSequence, inputRecord, parseTightCrop, measureCrop } from './lib-sprite-sequence.mjs';
 import { toLab } from '../../../scripts/lib-color.mjs';
 import { textTable, pct, mean, quantile } from '../../../scripts/lib-stats.mjs';
 
@@ -30,8 +30,9 @@ const args = process.argv.slice(2);
 const src = args[0];
 const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
 if (!src || src.startsWith('--')) {
-  console.error('usage: node sprite-qa.mjs <프레임폴더|시트.png> [옵션]');
+  console.error('usage: node sprite-qa.mjs <프레임폴더|시트.png|Aseprite sheet.json> [옵션]');
   console.error('  --frames N     시트를 줄 때 프레임 수');
+  console.error('  --aseprite-tag NAME  Aseprite sheet.json에서 검사할 태그');
   console.error('  --atlas a.json atlas-pack 이 낸 json — 점유율을 함께 판정한다');
   console.error('  --aerial       점프·공중 동작. baseline 이동을 정상으로 본다');
   console.error('  --out dir      리포트 저장');
@@ -67,14 +68,39 @@ const T = {
 };
 
 // ── 프레임 로드 ──────────────────────────────────────────────────────────────
-let frames, inspected, tightCrop;
+function readAtlas(file) {
+  const a = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const W = a.width ?? a.size?.w ?? a.meta?.size?.w;
+  const H = a.height ?? a.size?.h ?? a.meta?.size?.h;
+  const sprites = a.sprites ?? a.frames;
+  const positive = n => Number.isSafeInteger(n) && n > 0;
+  if (!positive(W) || !positive(H) || !Array.isArray(sprites) || !sprites.length) {
+    throw new Error(`아틀라스 크기 또는 프레임 목록 오류: ${file}`);
+  }
+  const used = sprites.reduce((area, item, i) => {
+    const r = item?.frame ?? item;
+    const w = r?.w ?? r?.width, h = r?.h ?? r?.height;
+    const x = r?.x ?? 0, y = r?.y ?? 0;
+    if (!positive(w) || !positive(h) || !Number.isSafeInteger(x) || !Number.isSafeInteger(y) ||
+        x < 0 || y < 0 || x + w > W || y + h > H) throw new Error(`아틀라스 프레임 오류: ${file} [${i}]`);
+    return area + w * h;
+  }, 0);
+  if (used > W * H) throw new Error(`아틀라스 면적 초과: ${file}`);
+  return { W, H, count: sprites.length, fill: used / (W * H) };
+}
+
+const atlasPath = opt('--atlas', null);
+let frames, inspected, tightCrop, atlas = null;
 try {
-  for (const key of ['--tight-crop', '--frames', '--out']) {
+  for (const key of ['--tight-crop', '--frames', '--aseprite-tag', '--atlas', '--out']) {
     if (args.includes(key) && (!opt(key) || opt(key).startsWith('--'))) throw new Error(`${key}에 값이 필요하다.`);
   }
   tightCrop = parseTightCrop(opt('--tight-crop'));
-  frames = loadSequence(src, opt('--frames'));
+  const asepriteTag = opt('--aseprite-tag');
+  if (asepriteTag && args.includes('--frames')) throw new Error('--aseprite-tag와 --frames는 함께 쓸 수 없다.');
+  frames = asepriteTag ? loadAsepriteTag(src, asepriteTag) : loadSequence(src, opt('--frames'));
   inspected = inspectSequence(frames);
+  if (inspected.valid && atlasPath) atlas = readAtlas(atlasPath);
 } catch (error) {
   inspected = { valid: false, issues: [{ code: 'input', message: error.message }], measurements: [] };
 }
@@ -347,22 +373,9 @@ if (dim.length) {
 }
 
 // ── 7) 아틀라스 점유율 ─────────────────────────────────────────────────────
-let atlas = null;
-const atlasPath = opt('--atlas', null);
-if (atlasPath) {
-  try {
-    const a = JSON.parse(fs.readFileSync(atlasPath, 'utf8'));
-    const W = a.width || a.size?.w, H = a.height || a.size?.h;
-    const sprites = a.sprites || a.frames || [];
-    if (W && H && sprites.length) {
-      const used = sprites.reduce((s, x) => s + (x.w || x.width || 0) * (x.h || x.height || 0), 0);
-      const fill = used / (W * H);
-      atlas = { W, H, count: sprites.length, fill };
-      if (fill < T.atlasFillMin) {
-        fails.push({ kind: '아틀라스', where: path.basename(atlasPath), msg: `점유율 ${pct(fill)} < 하한 ${pct(T.atlasFillMin)} — ${W}x${H} 중 ${pct(1 - fill)} 가 낭비된다. \`atlas-pack --trim\` 을 쓰거나 --max 를 줄여라` });
-      }
-    }
-  } catch (e) { warns.push({ kind: '아틀라스', where: atlasPath, msg: `읽기 실패: ${e.message}` }); }
+if (atlas && atlas.fill < T.atlasFillMin) {
+  const { W, H, fill } = atlas;
+  fails.push({ kind: '아틀라스', where: path.basename(atlasPath), msg: `점유율 ${pct(fill)} < 하한 ${pct(T.atlasFillMin)} — ${W}x${H} 중 ${pct(1 - fill)} 가 낭비된다. \`atlas-pack --trim\` 을 쓰거나 --max 를 줄여라` });
 }
 
 // ── 판정 ────────────────────────────────────────────────────────────────────

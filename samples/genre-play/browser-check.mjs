@@ -1,9 +1,11 @@
+import {chromeBin} from '../../scripts/qa-environment.mjs';
 import {chromium} from 'playwright-core';
 import {strict as assert} from 'node:assert';
 import {pathToFileURL} from 'node:url';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import fs from 'node:fs';
-import {starter,prepareGenres} from '../../scripts/genre-play.mjs';
+import {starter,prepareGenres,verifyGenres,buildGenres} from '../../scripts/genre-play.mjs';
 import {createRun} from '../../scripts/genre-core.mjs';
 import {makeRng,runSeed} from '../../skills/balance-sim/scripts/templates/rng.mjs';
 function safePath(s,goal){
@@ -27,7 +29,10 @@ function safePath(s,goal){
 const output=process.argv[2];
 if(!output)throw Error('결과를 저장할 새 폴더를 지정하세요.');
 fs.mkdirSync(output,{recursive:false});
-const browser=await chromium.launch({executablePath:process.env.CHROME_PATH || (process.platform==='win32'?'C:/Program Files/Google/Chrome/Application/chrome.exe':'/usr/bin/google-chrome'),headless:true});
+const hash=file=>createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+const app='samples/genre-play/index.html';
+const records=[];
+const browser=await chromium.launch({executablePath:chromeBin(),headless:true});
 try {
  const p=await browser.newPage({viewport:{width:1380,height:860}});
  p.setDefaultTimeout(4500);
@@ -52,7 +57,15 @@ try {
        await p.clock.runFor(1600);
        await p.keyboard.press('Space');
        await p.clock.runFor(320);
-       await sel('#controls',2);
+       if(v===1)await shot('action-jump');
+       if(v===1){
+         await p.evaluate(()=>{
+           Object.defineProperty(document,'hidden',{value:true,configurable:true});
+           document.dispatchEvent(new Event('visibilitychange'));
+           delete document.hidden;
+           document.dispatchEvent(new Event('visibilitychange'));
+         });
+       }else await sel('#controls',2);
        assert.match(await txt('#status'),/일시정지/);
      }
      if(i===2){
@@ -110,6 +123,17 @@ try {
      }
    }
    if(i>0)assert.match(await txt('#status'),/성공/);
+   await shot(game.genre+'-end');
+   await click('#retry');
+   assert.match(await txt('#status'),/준비/);
+   records.push({genre:game.genre,outcome:i===0?'lost':'won',restart:true});
+   if(game.genre==='puzzle'){
+     for(let k=0;k<game.settings.scramble;k++)await sel('#grid',1);
+     assert.match(await txt('#status'),/실패/);
+     await shot('puzzle-loss');
+     await click('#retry');assert.match(await txt('#status'),/준비/);
+     records.push({genre:game.genre,outcome:'lost',restart:true});
+   }
  }
  await click('#retry');await click('#next');assert.match(await txt('#seed'),/2번째/);
  const download=p.waitForEvent('download');await click('#save');
@@ -119,7 +143,39 @@ try {
    await sel('nav',i);
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
    if(i===3){await click('#retry');await sel('#grid',4);await shot('mobile');}
+   await shot(plan.games[i-1].genre+'-mobile');
  }
  assert.deepEqual(errors,[]);
- console.log('PASS 12 variants, four endings, 4 comparisons, keyboard, pause, restart, next round, download, 360px, no browser errors');
+ const replay=verifyGenres(plan,JSON.parse(fs.readFileSync(path.join(output,'log.json'),'utf8')));
+ for(const r of records)assert.ok(replay.some(a=>a.genre===r.genre&&a.end===r.outcome));
+ const evidence=file=>({file,sha256:hash(path.join(output,file))});
+ fs.copyFileSync('samples/genre-play/VISUAL_DESIGN.md',path.join(output,'visual.md'));
+ fs.writeFileSync(path.join(output,'smoke.json'),JSON.stringify({records,build:hash(app),replay:evidence('log.json'),
+   viewport:[360,800],background:'simulated visibilitychange',errors},null,2));
+ // Test the cost of one data-only variation independently of the original play log.
+ const start=performance.now();
+ const extra=structuredClone(starter);
+ extra.games=extra.games.filter(g=>g.genre==='puzzle');
+ extra.games[0].settings.scramble++;
+ const extraPlan=prepareGenres(extra),puzzle=extraPlan.games[0];
+ const extraFile=path.join(output,'extra-puzzle.html');
+ fs.writeFileSync(extraFile,buildGenres(extraPlan));
+ await p.goto(pathToFileURL(path.resolve(extraFile)).href);
+ const run=createRun(puzzle,puzzle.cards[0],makeRng(runSeed(extraPlan.seed,0)));
+ const inputs=[];
+ while(!run.s.end){
+   const cell=31-Math.clz32(run.s.solution);
+   inputs.push(cell);run.send('flip'+cell);await sel('#grid',cell+1);
+ }
+ assert.match(await txt('#status'),/성공/);
+ assert.deepEqual(errors,[]);
+ const durationMs=performance.now()-start;
+ fs.writeFileSync(path.join(output,'production.json'),JSON.stringify({extra,inputs,durationMs,
+   output:evidence('extra-puzzle.html'),outcome:run.s.end,measurement:'automated build and play only'},null,2));
+ const report={version:1,production:{...evidence('production.json'),item:'추가 퍼즐 자동 생성과 플레이',minutes:durationMs/60000,newCodeLines:0,manualSteps:[]},build:hash(app),platform:'Web / Chromium '+browser.version(),scope:'prototype',
+   capabilities:{save:false,background:true,update:false},records,
+   checks:Object.fromEntries(['launch','firstPlay','win','loss','restart','smallScreen','background'].map(k=>[k,{result:'pass',...evidence('smoke.json')}])),
+   captures:fs.readdirSync(output).filter(f=>f.endsWith('.png')).map(evidence),reference:evidence('visual.md')};
+ fs.writeFileSync(path.join(output,'quality.json'),JSON.stringify(report,null,2));
+ console.log('PASS additional puzzle, 12 variants, five endings, 4 comparisons, keyboard, pause, restart, next round, download, 360px, no browser errors');
 } finally {await browser.close()}

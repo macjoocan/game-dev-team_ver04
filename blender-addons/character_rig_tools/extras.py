@@ -1130,24 +1130,23 @@ class CRT_OT_pose_mirror(bpy.types.Operator):
 
 
 
+import re
+
+def bone_role(name):
+    name = name.split(':')[-1].lower()
+    name = re.sub(r'^(def[._-]|mixamorig|left|right|[lr][._-])', '', name)
+    name = re.sub(r'[._-][lr]$', '', name)
+    return re.sub(r'[._ -]|[0-9]+$', '', name)
+
+SHOULDER = {'shoulder','clavicle','arm','upperarm'}
+SPINE = {'spine','chest','upperchest'}
 SOFTEN_GROUPS = {
-
-    'UPPER': ("팔·어깨·허리", {"LeftShoulder", "RightShoulder", "LeftArm", "RightArm", "Spine", "Spine01", "Spine02"}),
-
-    'ARMS': ("팔 전체", {"LeftShoulder", "RightShoulder", "LeftArm", "RightArm", "LeftForeArm", "RightForeArm",
-
-                         "LeftHand", "RightHand"}),
-
-    'SPINE': ("허리·목", {"Spine", "Spine01", "Spine02", "neck", "Head"}),
-
-    'LEGS': ("다리", {"LeftUpLeg", "RightUpLeg", "LeftLeg", "RightLeg", "LeftFoot", "RightFoot"}),
-
-    'ALL': ("전체(골반 이동 제외)", None),
-
+    'UPPER': ('팔·어깨·허리', SHOULDER | SPINE),
+    'ARMS': ('팔 전체', SHOULDER | {'forearm','lowerarm','hand'}),
+    'SPINE': ('허리·목', SPINE | {'neck','head'}),
+    'LEGS': ('다리', {'upleg','upperleg','thigh','leg','lowerleg','shin','calf','foot'}),
+    'ALL': ('전체(골반 이동 제외)', None),
 }
-
-
-
 
 
 class CRT_OT_soften(bpy.types.Operator):
@@ -1186,7 +1185,11 @@ class CRT_OT_soften(bpy.types.Operator):
 
         else:
 
-            bones = SOFTEN_GROUPS[x.soften_target][1] or {pb.name for pb in arm.pose.bones}
+            roles = SOFTEN_GROUPS[x.soften_target][1]
+            bones = {pb.name for pb in arm.pose.bones if not roles or bone_role(pb.name) in roles}
+            if not bones:
+                self.report({'WARNING'}, '해당하는 뼈가 없습니다. 직접 선택하세요')
+                return {'CANCELLED'}
 
         quat, other = {}, []
 
@@ -1206,7 +1209,7 @@ class CRT_OT_soften(bpy.types.Operator):
 
                 quat.setdefault(b, [None] * 4)[fc.array_index] = fc
 
-            elif fc.data_path.endswith(("rotation_euler", "location")) and not (b == "Hips" and fc.data_path.endswith("location")):
+            elif fc.data_path.endswith(("rotation_euler", "location")) and not (bone_role(b) in {"hips","pelvis","root"} and fc.data_path.endswith("location")):
 
                 other.append(fc)  # 골반 이동은 걷기·점프 높이라 그대로 둔다
 

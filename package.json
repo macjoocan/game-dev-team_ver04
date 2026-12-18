@@ -7,12 +7,17 @@
   "scripts": {
     "test:grip": "node --test skills/asset-3d-pipeline/tests/weapon-attachment.test.mjs",
     "qa:motion": "node scripts/run-tests.mjs --motion",
-    "qa:courier": "node scripts/courier-replay.mjs"
+    "qa:courier": "node scripts/courier-replay.mjs",
+    "qa:env": "node scripts/qa-environment.mjs",
+    "qa:benchmark": "node scripts/team-benchmark.mjs",
+    "qa:game": "node scripts/game-quality.mjs",
+    "qa:strict": "node scripts/run-tests.mjs --require-all && node scripts/run-tests.mjs --motion --require-all"
   },
   "dependencies": {
     "three": "0.186.1"
   },
   "devDependencies": {
-    "playwright-core": "1.65.2"
+    "playwright-core": "1.65.2",
+    "gltf-validator": "2.0.0-dev.3.10"
   }
 }

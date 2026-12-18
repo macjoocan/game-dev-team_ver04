@@ -1,5 +1,5 @@
 {
-  "_note": "아트 게이트 설정. 없는 항목은 건너뛴다(건너뛴 항목은 [공백]에 남는다).",
+  "_note": "저장소 샘플 검사. 걷기 25장의 정합성과 별도 캐스트 아틀라스의 점유율을 측정한다. 게임별 승인 기준은 각 프로젝트에서 지정한다.",
   "palette": null,
   "pairs": null,
   "strings": null,
@@ -10,6 +10,6 @@
   "generated": null,
   "feel": null,
   "fxManifest": null,
-  "sprites": "samples/hex-blender-sprite/walk",
-  "spriteAtlas": "samples/hex-blender-sprite/hex_hero_walk_sheet.json"
+  "sprites": "samples/art-comparison-2026-10-16/baseline/walk",
+  "spriteAtlas": "samples/cast-v2/cast-atlas.json"
 }

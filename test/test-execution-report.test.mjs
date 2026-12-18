@@ -12,6 +12,7 @@ function fixture(t){
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'test-execution-'));
   t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
   for(const sub of ['scripts','test'])fs.mkdirSync(path.join(root,sub));
+  fs.copyFileSync(path.join(path.dirname(runner),'qa-environment.mjs'),path.join(root,'scripts/qa-environment.mjs'));
   fs.copyFileSync(runner,path.join(root,'scripts/run-tests.mjs'));
   return root;
 }

@@ -137,7 +137,7 @@ console.log(`\n# 결과: ${results.length - failed.length}/${results.length} 통
 if (failed.length) {
   for (const f of failed) console.log(`#   실패 ${f.n}. ${f.name} (exit ${f.code})`);
   console.log(`#\n# 주의: 로컬 통과가 CI 통과를 보장하지는 않는다.`);
-  console.log(`#   여기는 ${process.platform}, CI 는 ubuntu-latest 다 (경로·도구 버전이 다를 수 있다).`);
+  console.log(`#   여기는 ${process.platform}, CI 대상은 ubuntu·macOS·Windows다 (경로·도구 버전이 다를 수 있다).`);
   process.exit(1);
 }
-console.log(`# 주의: 여기는 ${process.platform}, CI 는 ubuntu-latest 다 — 플랫폼 차이는 여전히 남는다.`);
+console.log(`# 주의: 여기는 ${process.platform}, CI 대상은 ubuntu·macOS·Windows다 — 플랫폼 차이는 여전히 남는다.`);

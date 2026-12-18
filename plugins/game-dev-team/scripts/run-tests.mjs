@@ -35,9 +35,8 @@ if (flags.motion) {
 }
 if (!jobs.length) { console.error('실행할 테스트를 찾지 못했습니다.'); process.exit(3); }
 if (flags.list) { console.log(jobs.flatMap(job => job.files).join('\n')); process.exit(0); }
-const pyCandidates = process.env.PYTHON_BIN ? [process.env.PYTHON_BIN] : ['python3','python'];
-const python = jobs.some(job => job.type==='python') && pyCandidates.find(exe =>
-  spawnSync(exe, ['--version'], {stdio:'ignore'}).status === 0);
+const {pythonBin,blenderBin}=await import('./qa-environment.mjs');
+const python = jobs.some(job => job.type==='python') && pythonBin();
 const readCount = (log, regex) => Number(regex.exec(log)?.[1] ?? 0);
 async function run(job) {
   const absent = reason => ({...job,status:'unavailable',reason,passed:0,failed:0,skipped:0});
@@ -50,7 +49,7 @@ async function run(job) {
   if (!exe) return absent('Python 실행 파일 누락');
   const args = node ? ['--test','--test-reporter=tap',...job.files] : job.files;
   console.log('\n'+job.id+' · '+job.files.length+'개 파일');
-  const env={...process.env,PYTHONIOENCODING:'utf-8',PYTHONDONTWRITEBYTECODE:'1'};
+  const env={...process.env,BLENDER_BIN:blenderBin(),PYTHONIOENCODING:'utf-8',PYTHONDONTWRITEBYTECODE:'1'};
   // This subprocess is a separate top-level run, including when a caller is itself a Node test.
   if(node)delete env.NODE_TEST_CONTEXT;
   const child = spawn(exe, args, {cwd:root, stdio:['ignore','pipe','pipe'],

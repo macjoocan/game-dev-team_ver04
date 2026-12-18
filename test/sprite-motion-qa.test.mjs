@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { writePNG } from '../scripts/lib-png.mjs';
+import { packStrip, writePNG } from '../scripts/lib-png.mjs';
 import { inspectSequence, loadSequence, measureCrop, measureMotion, parseTightCrop } from '../skills/sprite-pipeline/scripts/lib-sprite-sequence.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -38,6 +38,26 @@ function cli(tool, source, out, extra = []) {
   assert.equal(result.error, undefined);
   return { ...result, report: JSON.parse(fs.readFileSync(path.join(out, `${tool}.json`), 'utf8')) };
 }
+
+test('atlas-pack output is measured and an unreadable atlas cannot pass', t => {
+  const { dir, source } = fixture(t);
+  const out = path.join(dir, 'qa'), png = path.join(dir, 'sheet.png'), atlas = path.join(dir, 'sheet.json');
+  const pack = spawnSync(process.execPath, ['skills/char-art-system/scripts/atlas-pack.mjs', source,
+    '--out', png, '--pad', '0'], { cwd: root, encoding: 'utf8' });
+  assert.equal(pack.status, 0, pack.stderr);
+  const run = () => cli('sprite-qa', source, out, ['--atlas', atlas]);
+  const data = JSON.parse(fs.readFileSync(atlas, 'utf8'));
+  const { w, h } = data.meta.size;
+  assert.deepEqual(run().report.atlas, { W: w, H: h, count: 4, fill: 4 * 32 * 32 / (w * h) });
+  fs.writeFileSync(atlas, JSON.stringify({ width: 100, height: 100, sprites: [{ w: 10, h: 10 }] }));
+  assert.equal(run().status, 1);
+  for (const invalid of [{}, { width: 10, height: 10, frames: [{}] }, { ...data, frames: [] }]) {
+    fs.writeFileSync(atlas, JSON.stringify(invalid));
+    assert.equal(run().status, 3);
+  }
+  fs.unlinkSync(atlas);
+  assert.equal(run().status, 3);
+});
 
 test('alpha 128 belongs to foreground; alpha 19 belongs to background; alpha 20 does not', () => {
   assert.equal(inspectSequence(sequence({ alpha: 128, background: 19 })).valid, true);
@@ -98,6 +118,21 @@ test('natural frame ordering, hashes, and exact sheet division', t => {
   for (const n of [undefined, 3, 2.5, -2, Infinity, 100]) assert.throws(() => loadSequence(sheet, n));
   assert.equal(loadSequence(sheet, 2)[0].width, 16);
   assert.throws(() => loadSequence(source, 2));
+});
+test('sprite-qa measures only the requested Aseprite animation tag', t => {
+  const { dir } = fixture(t);
+  const frames = sequence(i => ({ alpha: i === 0 ? 0 : 255 }));
+  const metadata = path.join(dir, 'sheet.json');
+  const { w, h, buf } = packStrip(frames.map(f => f.data), 32, 32);
+  writePNG(path.join(dir, 'sheet.png'), w, h, buf);
+  fs.writeFileSync(metadata, JSON.stringify({
+    frames: frames.map((_, i) => ({ frame: { x: i * 32, y: 0, w: 32, h: 32 } })),
+    meta: { image: 'sheet.png', frameTags: [{ name: 'walk', from: 1, to: 2 }] },
+  }));
+  const result = cli('sprite-qa', metadata, path.join(dir, 'walk'), ['--aseprite-tag', 'walk']);
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.deepEqual(result.report.input.frames.map(f => f.name), ['f1', 'f2']);
+  assert.equal(cli('sprite-qa', metadata, path.join(dir, 'missing'), ['--aseprite-tag', 'run']).status, 3);
 });
 test('lower contour is an observation: static feet with moving cloth still raises liftRange', () => {
   const still = sequence({ x0: 8, x1: 23, y0: 8, y1: 27 });

@@ -1,7 +1,7 @@
 # Character Rig 캐릭터 리그 도구 (Blender 애드온)
 # 캐릭터 FBX를 불러와 뼈 위치(기본 자세)·가중치·동작을 고치고, Unity가 같은 이름으로 읽는 FBX로 내보낸다.
 # - 원본 FBX는 덮어쓰지 않는다. 내보내기는 항상 별도 파일(접미사)로 한다.
-# - 뼈 이름·계층이 원본과 다르면 내보내지 않는다. Unity 프리팹은 이름·계층으로 뼈를 찾는다(ExistingCrewV6Builder).
+# - 뼈 이름·계층이 원본과 다르면 내보내지 않는다. Unity 프리팹은 이름·계층으로 뼈를 찾는다.
 # - 내보내기 설정은 원본을 그대로 왕복했을 때 뼈·정점 차이 0.001mm 이하로 확인한 값이다.
 import json
 import os
@@ -13,12 +13,13 @@ from bpy.props import BoolProperty, EnumProperty, IntProperty, StringProperty
 from bpy_extras import view3d_utils
 from gpu_extras.batch import batch_for_shader
 from mathutils import Vector
-from mathutils.kdtree import KDTree
+from . import general
+from .general import find_rig, mirror_name, rig_actions
 
 bl_info = {
     "name": "Character Rig 캐릭터 리그 도구",
     "author": "Character Rig Art",
-    "version": (0, 2, 0),
+    "version": (0, 3, 0),
     "blender": (4, 2, 0),
     "location": "3D 뷰 > 사이드바(N) > Character Rig",
     "description": "FBX·GLB·Blend의 리그·가중치·동작 편집 및 GLB·FBX 내보내기",
@@ -44,22 +45,6 @@ EXPORT_SETTINGS = dict(
 
 
 # ---------------------------------------------------------------- 공용
-
-def find_rig(context):
-    """편집 중인 캐릭터 아마추어와 메시를 찾는다. 불러오기로 만든 아마추어(스냅샷 있음)만 대상이다."""
-    obj = context.active_object
-    if obj and obj.type == 'MESH' and obj.parent and obj.parent.type == 'ARMATURE':
-        obj = obj.parent
-    if not (obj and obj.type == 'ARMATURE' and SNAPSHOT_KEY in obj):
-        obj = next((o for o in context.scene.objects if o.type == 'ARMATURE' and SNAPSHOT_KEY in o), None)
-    if not obj:
-        return None, []
-    meshes = [o for o in context.scene.objects if o.type == 'MESH' and o.parent == obj]
-    # 뼈 가중치로 움직이는 메시(몸·손)를 앞에, 뼈에 그냥 붙은 물체(술래잡기 손가락 마디 측정 메시 등)를 뒤에 둔다.
-    # 손 도구는 meshes[0]을 대상으로 쓴다. 마디 메시가 앞에 오면 손가락을 못 찾는다(2026-10-30).
-    meshes.sort(key=lambda m: (not is_skinned(m, obj), -len(m.data.vertices)))
-    return obj, meshes
-
 
 def is_skinned(me, arm):
     """뼈 가중치로 움직이는 메시인가(아마추어 모디파이어가 이 아마추어를 가리키고, 뼈에 직접 붙지 않음)."""
@@ -93,17 +78,6 @@ def moved_bones(arm):
         if dh > MOVE_EPS or dt > MOVE_EPS:
             out.append((name, dh, dt))
     return out
-
-
-def rig_actions(arm):
-    return [a for a in bpy.data.actions if a.get(TAKE_KEY) is not None and a.get("crt_rig") == arm.name]
-
-
-def mirror_name(name):
-    for a, b in (("Left", "Right"), ("Right", "Left")):
-        if name.startswith(a):
-            return b + name[len(a):]
-    return None
 
 
 def bad_vertices(me, bone_names, max_influence):
@@ -371,66 +345,8 @@ class CRT_OT_import(bpy.types.Operator):
     bl_description = "새 장면을 만들어 캐릭터 FBX를 불러오고, 지금 뼈 자세를 원본으로 기록한다"
 
     def execute(self, context):
-        s = context.scene.crt_rig
-        path = bpy.path.abspath(s.source_path)
-        if not os.path.isfile(path):
-            self.report({'ERROR'}, f"파일이 없음: {path}")
-            return {'CANCELLED'}
-        if os.path.getsize(path) < 1024:
-            self.report({'ERROR'}, "LFS 포인터 파일로 보임. git lfs pull 후 다시 시도")
-            return {'CANCELLED'}
-        if context.window:
-            scene = bpy.data.scenes.new("CRT_" + os.path.splitext(os.path.basename(path))[0])
-            scene.crt_rig.source_path = s.source_path
-            scene.crt_rig.export_dir = s.export_dir
-            scene.crt_rig.export_suffix = s.export_suffix
-            context.window.scene = scene
-        else:
-            scene = context.scene  # 화면 없이 돌 때는 지금 장면에 불러온다
-        before = set(bpy.data.actions)
-        bpy.ops.import_scene.fbx(filepath=path, automatic_bone_orientation=False, ignore_leaf_bones=False)
-        arm = next((o for o in scene.objects if o.type == 'ARMATURE'), None)
-        if not arm:
-            self.report({'ERROR'}, "아마추어가 없는 FBX")
-            return {'CANCELLED'}
-        arm[SNAPSHOT_KEY] = json.dumps({b.name: [list(b.head_local), list(b.tail_local), 0.0] for b in arm.data.bones})
-        arm[HIERARCHY_KEY] = json.dumps([[b.name, b.parent.name if b.parent else ""] for b in arm.data.bones])
-        arm[SOURCE_KEY] = path
-        # roll은 편집 모드에서만 읽힌다.
-        context.view_layer.objects.active = arm
-        bpy.ops.object.mode_set(mode='EDIT')
-        snap = json.loads(arm[SNAPSHOT_KEY])
-        for b in arm.data.edit_bones:
-            snap[b.name][2] = b.roll
-        bpy.ops.object.mode_set(mode='OBJECT')
-        arm[SNAPSHOT_KEY] = json.dumps(snap)
-        # FBX 불러오기는 동작 이름 앞에 "Armature|"를 붙인다. take 이름이 늘어나지 않게 짧은 이름을 따로 둔다.
-        for act in bpy.data.actions:
-            if act in before:
-                continue
-            act[TAKE_KEY] = act.name.split("|")[-1]
-            act[EXPORT_KEY] = True
-            act["crt_rig"] = arm.name
-            act.use_fake_user = True
-        arm.show_in_front = True
-        arm.data.display_type = 'OCTAHEDRAL'
-        meshes = [o for o in scene.objects if o.type == 'MESH' and o.parent == arm]
-        make_ghost(context, arm, meshes)
-        for o in scene.objects:
-            o.select_set(o == arm)
-        context.view_layer.objects.active = arm
-        scene.frame_start, scene.frame_end = 1, 1
-        acts = rig_actions(arm)
-        idle = next((a for a in acts if a[TAKE_KEY] == "Idle"), acts[0] if acts else None)
-        if idle:
-            scene.crt_rig.action = idle.name
-            bpy.ops.crt_rig.play_action()
-        apply_ghost(context)
-        self.report({'INFO'}, f"뼈 {len(arm.data.bones)}개, 동작 {len(acts)}개를 불러옴")
-        return {'FINISHED'}
+        return bpy.ops.crt_rig.import_model()
 
-
-# ---------------------------------------------------------------- 뼈 위치
 
 class CRT_OT_edit_bones(bpy.types.Operator):
     bl_idname = "crt_rig.edit_bones"
@@ -440,7 +356,7 @@ class CRT_OT_edit_bones(bpy.types.Operator):
     def execute(self, context):
         arm, _ = find_rig(context)
         if not arm:
-            self.report({'ERROR'}, "먼저 캐릭터 FBX를 불러오세요")
+            self.report({'ERROR'}, "먼저 대상 리그를 연결하세요")
             return {'CANCELLED'}
         if context.mode != 'OBJECT':
             bpy.ops.object.mode_set(mode='OBJECT')
@@ -448,7 +364,7 @@ class CRT_OT_edit_bones(bpy.types.Operator):
             o.select_set(o == arm)
         context.view_layer.objects.active = arm
         arm.data.pose_position = 'REST'
-        arm.data.use_mirror_x = context.scene.crt_rig.mirror
+        arm.data.use_mirror_x = context.scene.crt_rig.mirror and general.mirror_axis(arm, context) == 0
         bpy.ops.object.mode_set(mode='EDIT')
         set_tool(context, "builtin.move")
         apply_ghost(context)
@@ -555,7 +471,7 @@ class CRT_OT_weight_paint(bpy.types.Operator):
         active_bone = arm.data.bones.active
         if active_bone and me.vertex_groups.get(active_bone.name):
             me.vertex_groups.active_index = me.vertex_groups[active_bone.name].index
-        me.data.use_mirror_x = context.scene.crt_rig.mirror
+        me.data.use_mirror_x = context.scene.crt_rig.mirror and general.mirror_axis(arm, context) == 0
         return {'FINISHED'}
 
 
@@ -604,48 +520,8 @@ class CRT_OT_mirror_weights(bpy.types.Operator):
     direction: EnumProperty(items=[('L2R', "왼쪽 → 오른쪽", ""), ('R2L', "오른쪽 → 왼쪽", "")], default='L2R')
 
     def execute(self, context):
-        _, meshes = find_rig(context)
-        if context.mode != 'OBJECT':
-            bpy.ops.object.mode_set(mode='OBJECT')
-        # 아마추어 로컬 X가 좌우다(LeftArm X>0). 메시는 아마추어 자식이라 같은 축을 쓴다.
-        src_sign = 1.0 if self.direction == 'L2R' else -1.0
-        tol = context.scene.crt_rig.mirror_tolerance_cm / 100.0
-        report = []
-        for me in meshes:
-            verts = me.data.vertices
-            mw = me.matrix_world
-            to_m = mw.to_scale().x
-            name_of = {g.index: g.name for g in me.vertex_groups}
-            # 짝은 보내는 쪽(가운데 포함) 정점에서만 찾고, 값은 고치기 전에 떠 둔다.
-            # 받는 쪽 정점까지 후보에 넣으면 가운데 근처에서 방금 비운 정점을 짝으로 골라 가중치가 사라진다.
-            sources = [v for v in verts if v.co.x * src_sign >= -1e-6]
-            saved = {v.index: [(name_of[g.group], g.weight) for g in v.groups if g.weight > 0] for v in sources}
-            tree = KDTree(len(sources))
-            for v in sources:
-                tree.insert(v.co, v.index)
-            tree.balance()
-            copied, missed = 0, 0
-            for v in verts:
-                if v.co.x * src_sign >= -1e-6:
-                    continue  # 받는 쪽 정점만
-                target = Vector((-v.co.x, v.co.y, v.co.z))
-                co, idx, dist = tree.find(target)
-                if idx is None or dist * to_m > tol or not saved[idx]:
-                    missed += 1
-                    continue
-                for g in list(v.groups):
-                    me.vertex_groups[g.group].remove([v.index])
-                for n, weight in saved[idx]:
-                    dst = mirror_name(n) or n
-                    vg = me.vertex_groups.get(dst) or me.vertex_groups.new(name=dst)
-                    vg.add([v.index], weight, 'REPLACE')
-                copied += 1
-            report.append(f"{me.name}: {copied}개 복사, 짝 없음 {missed}개")
-        self.report({'INFO'}, " / ".join(report))
-        return {'FINISHED'}
+        return general.mirror_weights(self, context)
 
-
-# ---------------------------------------------------------------- 동작
 
 def action_items(self, context):
     arm, _ = find_rig(context)
@@ -762,6 +638,8 @@ class CRT_OT_import_motions(bpy.types.Operator):
             act[TAKE_KEY] = take
             act[EXPORT_KEY] = False  # 다른 파일 동작은 기본으로 캐릭터 FBX에 넣지 않는다
             act["crt_rig"] = arm.name
+            if arm.get("crt_uuid"):
+                act["crt_owner"] = arm["crt_uuid"]
             act["crt_from"] = os.path.basename(self.filepath)
             act.use_fake_user = True
             added.append(act)
@@ -802,7 +680,8 @@ class CRT_UL_actions(bpy.types.UIList):
     def filter_items(self, context, data, propname):
         arm, _ = find_rig(context)
         items = getattr(data, propname)
-        flags = [self.bitflag_filter_item if (arm and a.get("crt_rig") == arm.name and a.get(TAKE_KEY) is not None) else 0 for a in items]
+        owned = set(rig_actions(arm)) if arm else set()
+        flags = [self.bitflag_filter_item if a in owned else 0 for a in items]
         return flags, []
 
 
@@ -827,14 +706,14 @@ class CRT_OT_check(bpy.types.Operator):
 
 class CRT_OT_export(bpy.types.Operator):
     bl_idname = "crt_rig.export_fbx"
-    bl_label = "Unity용 FBX 내보내기"
+    bl_label = "FBX 내보내기"
     bl_description = "점검을 통과하면 원본과 다른 이름으로 FBX를 내보내고, 바꾼 내용을 같은 이름의 .json에 남긴다"
 
     def execute(self, context):
         s = context.scene.crt_rig
         arm, meshes = find_rig(context)
         if not arm:
-            self.report({'ERROR'}, "먼저 캐릭터 FBX를 불러오세요")
+            self.report({'ERROR'}, "먼저 대상 리그를 연결하세요")
             return {'CANCELLED'}
         if context.mode != 'OBJECT':
             bpy.ops.object.mode_set(mode='OBJECT')
@@ -848,13 +727,24 @@ class CRT_OT_export(bpy.types.Operator):
         out_dir = bpy.path.abspath(s.export_dir) if s.export_dir else DEFAULT_EXPORT_DIR
         base = os.path.splitext(os.path.basename(source))[0]
         suffix = s.export_suffix.strip() or EDIT_SUFFIX
-        out = os.path.join(out_dir, base + suffix + ".fbx")
+        if any(ch in suffix for ch in ("/", chr(92))):
+            self.report({'ERROR'}, "접미사에는 경로를 넣을 수 없습니다")
+            return {'CANCELLED'}
+        stem = os.path.join(out_dir, base + suffix)
+        out = stem + ".fbx"
+        index = 1
+        while os.path.exists(out) or os.path.exists(os.path.splitext(out)[0] + ".json"):
+            out = f"{stem}_{index:02d}.fbx"
+            index += 1
         if os.path.normcase(os.path.abspath(out)) == os.path.normcase(os.path.abspath(source)):
             self.report({'ERROR'}, "원본 FBX는 덮어쓰지 않습니다. 접미사를 넣으세요")
             return {'CANCELLED'}
         os.makedirs(out_dir, exist_ok=True)
 
         acts = [a for a in rig_actions(arm) if a.get(EXPORT_KEY, True)] if s.include_actions else []
+        if len({a[TAKE_KEY] for a in acts}) != len(acts):
+            self.report({'ERROR'}, "동작 이름을 서로 다르게 지정하세요")
+            return {'CANCELLED'}
         # "모든 동작" 내보내기는 파일 안의 맞는 동작을 전부 넣는다(체크 해제한 것, 다른 장면 것까지).
         # 그래서 고른 동작마다 임시 NLA 트랙을 만들어 strip 단위로 내보낸다. take 이름 = strip 이름 = "Armature|<짧은 이름>".
         if not arm.animation_data:
@@ -863,6 +753,8 @@ class CRT_OT_export(bpy.types.Operator):
         prev_action = ad.action
         prev_slot = getattr(ad, "action_slot", None)
         pose_pos = arm.data.pose_position
+        active = context.view_layer.objects.active
+        selected = set(context.selected_objects)
         muted = [t for t in ad.nla_tracks if not t.mute]
         temp_tracks = []
         try:
@@ -872,22 +764,28 @@ class CRT_OT_export(bpy.types.Operator):
                 t.mute = True
             for a in acts:
                 track = ad.nla_tracks.new()
+                temp_tracks.append(track)
                 track.name = "CRT_EXPORT"
                 strip = track.strips.new("Armature|" + a[TAKE_KEY], int(a.frame_range[0]), a)
                 strip.name = "Armature|" + a[TAKE_KEY]
                 slots = getattr(a, "slots", None)
                 if slots and hasattr(strip, "action_slot") and strip.action_slot is None and len(slots):
                     strip.action_slot = slots[0]
-                temp_tracks.append(track)
             for o in context.scene.objects:
                 o.select_set(o == arm or o in meshes)
             context.view_layer.objects.active = arm
             # 면 줄이기가 켜져 있으면 수정자를 적용해 내보낸다(FBX 내보내기는 Armature 수정자는 빼고 적용한다).
             from . import extras
             use_mods = any(m.show_viewport for m in extras.decimate_mods(meshes))
-            bpy.ops.export_scene.fbx(filepath=out, bake_anim=bool(acts), bake_anim_use_all_actions=False,
+            result = bpy.ops.export_scene.fbx(filepath=out, bake_anim=bool(acts), bake_anim_use_all_actions=False,
                                      **dict(EXPORT_SETTINGS, bake_anim_use_nla_strips=bool(acts), use_mesh_modifiers=use_mods))
+            if result != {'FINISHED'}:
+                self.report({'ERROR'}, 'FBX 내보내기가 완료되지 않았습니다')
+                return {'CANCELLED'}
         finally:
+            for o in context.view_layer.objects:
+                o.select_set(o in selected)
+            context.view_layer.objects.active = active
             for t in temp_tracks:
                 ad.nla_tracks.remove(t)
             for t in muted:
@@ -982,20 +880,7 @@ class CRT_PT_main(bpy.types.Panel):
     bl_category = "Character Rig"
 
     def draw(self, context):
-        s = context.scene.crt_rig
-        arm, meshes = find_rig(context)
-        col = self.layout.column()
-        col.operator(CRT_OT_open_guide.bl_idname, icon='HELP')
-
-        box = col.box()
-        box.label(text="1. 불러오기", icon='IMPORT')
-        box.prop(s, "source_path", text="")
-        box.operator(CRT_OT_import.bl_idname, icon='ARMATURE_DATA')
-        if not arm:
-            box.label(text="캐릭터 FBX를 고르고 불러오세요")
-            return
-        box.label(text=f"{arm.name}: 뼈 {len(arm.data.bones)}개 · 메시 {len(meshes)}개")
-        col.label(text="아래 메뉴는 제목을 눌러 펴고 접습니다", icon='DOWNARROW_HLT')
+        general.draw_main(self, context)
 
 
 class _RigSub:
@@ -1098,6 +983,7 @@ class CRT_PT_export(_RigSub, bpy.types.Panel):
         row = box.row(align=True)
         row.operator(CRT_OT_check.bl_idname, icon='VIEWZOOM')
         row.operator(CRT_OT_export.bl_idname, icon='EXPORT')
+        row.operator('crt_rig.export_glb', icon='EXPORT')
         if s.check_result:
             res = json.loads(s.check_result)
             sub = box.column(align=True)
@@ -1110,26 +996,11 @@ class CRT_PT_export(_RigSub, bpy.types.Panel):
 
 
 GUIDE_STEPS = (
-    ("1. 불러오기", ["캐릭터 FBX를 고르고 [캐릭터 FBX 불러오기]", "새 장면이 생기고 원본은 그대로 남는다"]),
-    ("2. 뼈 위치", ["[뼈 위치 편집 시작] → 뼈 클릭 → 화살표 끌기", "회색 = 원래 자리, 주황 = 옮긴 거리",
-                  "팔 전체를 옮기려면 [자식 뼈도 선택]", "[동작으로 확인]으로 원본과 나란히 비교"]),
-    ("3. 가중치", ["[가중치 칠하기] → Ctrl+클릭으로 뼈 고르기", "빨강 = 100% 따라감, 검정 = 안 따라감",
-                 "끝나면 [제한·정규화] → [문제 정점 보기]"]),
-    ("4. 동작", ["동작 고르기 → [편집본 만들기]", "뼈를 돌리면 자동으로 키가 들어감", "철사 모양 = 원본 동작"]),
-    ("3+. 늘어나는 곳", ["[늘어나는 곳 찾기] → 빨강이 심한 곳", "목록을 누르면 그 장면으로 이동·주변 선택",
-                      "[선택 부위 가중치 정리] → 전후 수치 확인"]),
-    ("4+. 동작 편집", ["편집본에서 키 넣기·지우기·좌우 반전", "[반복 끝 맞추기]로 반복 동작 이음새 정리",
-                    "속도 배율·구간으로 길이 조정"]),
-    ("4++. 손가락", ["손가락 있는 캐릭터를 고르고 [손 검사 자세 재기]", "[Delta Mush로 손 가중치 굽기] → 다시 손 검사",
-                   "[동작 손 검사]로 집게 손(엄지·검지 2.5cm) 찾기", "손 자세 버튼으로 보고 [손 포즈 키 넣기]"]),
-    ("5. 메시 정리", ["[열린 모서리 세기] → [정점 합치기 → 노멀 다시]", "면 줄이기보다 먼저 한다(깨짐·실선 방지)"]),
-    ("5-2. 면 수", ["[면 줄이기 켜기] → 비율 고르기(기본 50%)", "원본 메시는 그대로, 내보낼 때만 적용"]),
-    ("5+. 후보 비교", ["설정을 바꿔 가며 같은 동작으로 [후보로 저장]", "표에서 비교 → [표 저장] → [교훈 기록]",
-                    "기준은 임시 표시. 외형 승인은 따로"]),
-    ("6. 내보내기", ["[점검] → [Unity용 FBX 내보내기]", "원본 이름 뒤에 접미사가 붙은 새 파일이 생김"]),
-    ("6+. Unity 미리보기", ["Unity 메뉴 Character Rig > Crew v6 > Blender 수정본 미리보기", "[최신] → [불러오기] → 원본과 나란히 재생",
-                         "Play 중 [내 캐릭터에 입히기]로 게임 안에서 확인"]),
-)
+        ('1. 불러오기',['FBX / GLB / Blend 파일을 고르고 [모델·씬 불러오기]','Blend에 씬이 여럿이면 씬 이름을 지정']),
+        ('2. 기존 모델',['대상 리그를 고르고 [선택한 리그로 작업 시작]','현재 씬의 스킨 메시에서도 시작 가능']),
+        ('3. 편집',['아래 패널에서 뼈·가중치·동작 편집','Y/Z 대칭은 [선택 뼈를 반대쪽에 복사] 사용']),
+        ('4. 손가락',['손가락 뼈가 있는 리그에서 손 패널 사용','자동 맞춤 후에는 손 자세를 직접 확인']),
+        ('5. 저장',['작업 중인 씬은 Blender의 다른 이름으로 저장','엔진 전달은 점검 후 GLB 또는 FBX 내보내기']))
 
 
 class CRT_PT_guide(bpy.types.Panel):
@@ -1151,6 +1022,13 @@ class CRT_PT_guide(bpy.types.Panel):
 
 
 class CRT_RigSettings(bpy.types.PropertyGroup):
+    target: bpy.props.PointerProperty(name="대상 리그", type=bpy.types.Object,
+        poll=lambda self, o: o.type == 'ARMATURE' and not o.get("crt_ghost") and not o.get("lc_ghost"))
+    blend_scene: StringProperty(name="Blend 씬 이름")
+    blend_all_actions: BoolProperty(name="파일의 호환 동작도 가져오기", default=False,
+        description="뼈 이름이 맞는 동작을 등록합니다. 다른 캐릭터의 동작이 섞인 파일에서는 끄세요")
+    mirror_axis: EnumProperty(name="좌우 축", items=[(s, s, "") for s in ("AUTO", "X", "Y", "Z")], default="AUTO")
+    extra_action: bpy.props.PointerProperty(name="추가 동작", type=bpy.types.Action)
     show_overlay: BoolProperty(name="바뀐 곳 화면에 표시", default=True,
                                description="옮긴 뼈의 원래 자리·이동 거리와 단계 안내를 3D 화면에 그린다")
     ghost_mode: EnumProperty(name="원본 비교", items=[('OFF', "끔", "원본을 숨긴다"),
@@ -1187,9 +1065,35 @@ def sub_panels():
             hand.CRT_PT_hand, probe.CRT_PT_clean, extras.CRT_PT_decimate, probe.CRT_PT_probe, CRT_PT_export, CRT_PT_guide)
 
 
+class glTF2ExportUserExtension:
+    """Limit only Character Rig exports to the tracks created for this call."""
+    is_critical = True
+    selection = None
+
+    def gather_tracks_hook(self, obj, tracks_data, export_settings):
+        if self.selection is None:
+            return
+        arm, selected = self.selection
+        # The exporter re-enables muted tracks for baking. Names can also
+        # collide with imported tracks, so identify the temporary ones by index.
+        groups = []
+        if obj == arm:
+            for group in tracks_data.tracks:
+                if group.on_type != 'OBJECT' or len(group.tracks) != 1:
+                    continue
+                index = group.tracks[0].idx
+                if index in selected:
+                    group.name = selected[index]
+                    groups.append(group)
+            if len(groups) != len(selected):
+                raise RuntimeError("선택한 동작과 내보낼 NLA 트랙이 일치하지 않습니다")
+        else:
+            # Preserve mesh and shape-key channels belonging to the selected takes.
+            groups = [group for group in tracks_data.tracks if group.name in selected.values()]
+        tracks_data.tracks[:] = groups
+
+
 def register():
-    from . import general
-    general.prepare()
     from . import extras, hand, probe
     for c in classes:
         bpy.utils.register_class(c)
@@ -1205,7 +1109,6 @@ def register():
 
 
 def unregister():
-    from . import general
     general.unregister()
     for h in _handles:
         bpy.types.SpaceView3D.draw_handler_remove(h, 'WINDOW')

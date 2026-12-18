@@ -566,7 +566,7 @@ def run_metrics(d, ref):
 
     m, notes = pm.raw_metrics(d, ref, SimpleNamespace(ground=0.0, contact_eps=0.03))
 
-    # 캐릭터 v6 Idle은 Blender 원시 동작에서 13cm 가라앉는다(기본 자세 발바닥은 0). Unity Humanoid가 발 높이를 다시 맞춘다
+    # 원시 동작의 발 높이는 엔진에서 리타기팅한 결과와 다를 수 있다.
 
     notes.append("바닥 관통·뜸은 Blender 원시 동작 기준. Unity Humanoid 결과와 섞어 비교하지 않음")
 
@@ -1212,7 +1212,7 @@ class CRT_ProbeSettings(bpy.types.PropertyGroup):
 
     lesson_reason: StringProperty(name="이유", default="")
 
-    lesson_scope: StringProperty(name="적용 범위", default="캐릭터 v6 리그")
+    lesson_scope: StringProperty(name="적용 범위", default="현재 리그")
 
     last_file: StringProperty(default="")
 
